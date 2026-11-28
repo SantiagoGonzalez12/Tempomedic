@@ -30,9 +30,12 @@
 
   ## Soluciones para los fallos e inconsistencias en `main`
 
-### 1. Corregir el reinicio visual y el estado interno en `Password.kt`
-* **Problema:** Al fallar la validación, `passwordValidada` conservaba el valor anterior válido porque llamar a `passwordValidada = ""` sobrescribía el texto del usuario con `"Contraseña"`.
-* **Solución:** Separar la actualización de la propiedad interna del formateo del *placeholder* (o usar un parámetro interno) para que `field` sí quede vacío (`""`) al fallar, sin borrar lo que escribió el usuario mientras el campo está en rojo:
+
+### 1. Inconsistencias en el manejo de errores y propiedades
+
+* **`Password.kt` vs. el resto (`Hora`, `Fecha`, `Correo`):**
+  * **Problema:** En `Hora.kt`, cuando la validación falla (`validarYFormatear()`), se limpia la propiedad (`this.hora = ""`) y se cambia el fondo a rojo. En `Password.kt`, si se asigna `passwordValidada = ""` directamente, el *setter* sobrescribe el campo visual con `"Contraseña"` (`TEXTO_POR_DEFECTO`). Para evitar borrar lo que el usuario escribió mal al perder el foco, `Password.kt` recurrió a `actualizarEstadoInternoSinResetVisual("", passwordAnterior)`, disparando `PropertyChange` con `""` **sin actualizar realmente la variable interna `field`** (conservando el último valor válido anterior).
+  * **Solución:** Separar la actualización de la propiedad interna del formateo del *placeholder* para que `passwordValidada` sí quede vacía (`""`) al fallar sin borrar el texto introducido por el usuario mientras el campo está en rojo:
 
 ```kotlin
 var passwordValidada: String = ""
@@ -59,8 +62,106 @@ private fun validarPassword(textoActual: String) {
         passwordValidada = textoActual
         background = COLOR_FONDO
     } else {
-        passwordValidada = "" // Ahora sí limpia el valor interno sin tocar el texto visual
+        passwordValidada = ""
         background = COLOR_ERROR
     }
     firePropertyChange(PROP_PASSWORD, anterior, passwordValidada)
 }
+```
+
+* **Duplicación de `firePropertyChange` al fallar validación en `Hora.kt`:**
+  * **Problema:** En `validarYFormatear()`, al asignar `this.hora = ""` ya se dispara `PropertyChange` dentro de su *setter*, y la siguiente línea volvía a llamar a `firePropertyChange(PROP_HORA, this.hora, "")` con `oldValue == newValue == ""`.
+  * **Solución:** Dejar que el *setter* de `hora` gestione únicamente la notificación de cambio de propiedad:
+
+```kotlin
+private fun validarYFormatear() {
+    val textoActual = text.trim()
+
+    if (REGEX_HORA.matches(textoActual)) {
+        this.hora = textoActual
+        background = COLOR_FONDO
+    } else {
+        background = COLOR_ERROR
+        this.hora = ""
+    }
+
+    revalidate()
+    repaint()
+}
+```
+
+### 2. Fallos o limitaciones detectadas en el código de `main`
+
+* **Archivo `Hora.kt` truncado originalmente:**
+  * **Problema:** El archivo original de `Hora.kt` estaba cortado a mitad de la expresión regular (`REGEX_HORA = Regex("^([01]?[0-9]|2[0-3]):[0-5]`), impidiendo compilar el proyecto.
+  * **Solución:** Reconstruir la expresión regular completa (`Regex("^([01]?[0-9]|2[0-3]):[0-5][0-9]$")`) y el resto de métodos (`validarYFormatear()`, `hora`) a partir de la especificación de `Hora.java`.
+
+* **Autoformateo de `Hora.kt` al borrar los dos puntos:**
+  * **Problema:** En `DocumentFilter.replace()`, si el usuario escribe `14:3` y borra `:3` quedándose con `14`, la condición `if (currentText.length == 2 && !currentText.contains(":"))` vuelve a insertar `:` automáticamente (`14:`), dificultando el borrado hacia atrás.
+  * **Solución:** Insertar los dos puntos únicamente cuando se están añadiendo caracteres (`text.isNotEmpty()` y `length == 0`):
+
+```kotlin
+currentText = fb.document.getText(0, fb.document.length)
+if (text.isNotEmpty() && length == 0 && currentText.length == 2 && !currentText.contains(":")) {
+    super.insertString(fb, 2, ":", SimpleAttributeSet())
+}
+```
+
+* **Comportamiento al borrar texto en `VerificarPassword.kt`:**
+  * **Problema:** En `checkMatch()`, la guarda `if (textoActual.isEmpty()) return` provoca que, si las contraseñas coincidían (`verificacionCorrecta = true`) y el usuario borra todo el contenido sin perder el foco, la propiedad permanezca en `true`.
+  * **Solución:** Resetear inmediatamente el estado a `false` y restaurar el fondo neutro de foco (`COLOR_FOCO`) cuando el campo quede vacío:
+
+```kotlin
+private fun checkMatch() {
+    if (textoPorDefecto) return
+
+    val textoActual = String(password)
+    if (textoActual.isEmpty()) {
+        updateVerificacion(false)
+        background = COLOR_FOCO
+        return
+    }
+
+    if (textoActual == passwordOriginal && passwordOriginal.isNotEmpty()) {
+        updateVerificacion(true)
+        background = COLOR_FONDO
+    } else {
+        updateVerificacion(false)
+        background = COLOR_ERROR
+    }
+}
+```
+
+* **Validación por código y filtrado en `Pin.kt`:**
+  * **Problema:** El *setter* de `pin` solo comprobaba `value.length != 4`, aceptando letras si se asignaba por código (por ejemplo, `pin = "12a4"`), y depender solo de `KeyListener` no bloquea el pegado de texto con ratón (`Ctrl+V`).
+  * **Solución:** Validar con `Regex("^\\d{4}$")` en el *setter* y combinar un `DocumentFilter` de 1 dígito por caja con el `KeyListener` de navegación:
+
+```kotlin
+var pin: String = ""
+    set(value) {
+        val pinAnterior = field
+
+        if (!value.matches(Regex("^\\d{4}$"))) {
+            cajas.forEach { it.text = "" }
+            field = ""
+        } else {
+            field = value
+            cajas.forEachIndexed { i, caja ->
+                caja.text = value[i].toString()
+            }
+        }
+
+        firePropertyChange(PROP_PIN, pinAnterior, field)
+    }
+```
+
+---
+
+### 3. Diferencias de estilo y convenciones JavaBeans entre archivos
+
+* **Nomenclatura de propiedades en `BeanInfo`:**
+  * **Problema:** En `Password.kt` la propiedad se llama `passwordValidada`, mientras que en `PasswordBeanInfo` se expone como `"password"`. En `VerificarPassword.kt` fue necesario anotar `@get:JvmName("isVerificacionCorrecta")` para cumplir con la convención *getter* booleana de JavaBeans.
+  * **Solución:** Unificar los nombres de propiedad entre las clases de componente y sus `BeanInfo`, y mantener `@get:JvmName("is...")` en todas las propiedades booleanas expuestas.
+* **Estrategia de filtrado de entrada:**
+  * **Problema:** `Hora`, `Fecha` y `Correo` usan `AbstractDocument.DocumentFilter`, `Pin` usa `KeyListener` y `VerificarPassword` usa `DocumentListener`.
+  * **Solución:** Estandarizar `DocumentFilter` en todos los componentes que restringen caracteres de entrada para cubrir tanto teclado como portapapeles.
