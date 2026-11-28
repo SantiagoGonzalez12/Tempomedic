@@ -27,3 +27,40 @@
   * En `VerificarPassword.kt`, para que `VerificarPasswordBeanInfo` encontrara el *getter* booleano estándar de JavaBeans, fue necesario añadir explícitamente `@get:JvmName("isVerificacionCorrecta")`, ya que Kotlin por defecto lo habría compilado como `getVerificacionCorrecta()`.
 * **Estrategia de filtrado de entrada**:
   * Los componentes de texto formateado (`Hora`, `Fecha`, `Correo`) utilizan `AbstractDocument.setDocumentFilter(...)`, mientras que `Pin` utiliza `KeyListener` (`keyTyped` / `keyReleased`) y `VerificarPassword` utiliza `DocumentListener`. Esto obligó a adaptar las pruebas unitarias para simular `Document.insertString` en unos, `KeyEvent` en otro y cambios de texto directo en el resto.
+
+  ## Soluciones para los fallos e inconsistencias en `main`
+
+### 1. Corregir el reinicio visual y el estado interno en `Password.kt`
+* **Problema:** Al fallar la validación, `passwordValidada` conservaba el valor anterior válido porque llamar a `passwordValidada = ""` sobrescribía el texto del usuario con `"Contraseña"`.
+* **Solución:** Separar la actualización de la propiedad interna del formateo del *placeholder* (o usar un parámetro interno) para que `field` sí quede vacío (`""`) al fallar, sin borrar lo que escribió el usuario mientras el campo está en rojo:
+
+```kotlin
+var passwordValidada: String = ""
+    private set
+
+fun setPassword(value: String) {
+    val anterior = passwordValidada
+    passwordValidada = value
+    if (value.isEmpty()) {
+        text = TEXTO_POR_DEFECTO
+        echoChar = 0.toChar()
+        textoPorDefecto = true
+    } else {
+        text = value
+        echoChar = '•'
+        textoPorDefecto = false
+    }
+    firePropertyChange(PROP_PASSWORD, anterior, passwordValidada)
+}
+
+private fun validarPassword(textoActual: String) {
+    val anterior = passwordValidada
+    if (textoActual.length >= LONGITUD_MINIMA && ' ' !in textoActual) {
+        passwordValidada = textoActual
+        background = COLOR_FONDO
+    } else {
+        passwordValidada = "" // Ahora sí limpia el valor interno sin tocar el texto visual
+        background = COLOR_ERROR
+    }
+    firePropertyChange(PROP_PASSWORD, anterior, passwordValidada)
+}
