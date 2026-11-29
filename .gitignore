@@ -2,4 +2,6 @@
 /Interfaz/LibreriaComponentesTempomedic/build/
 /Interfaz/LibreriaComponentesTempomedic/dist/
 /Interfaz/Tempomedic_App/dist/
-
+/Interfaz/Tempomedic_App/nbproject/private/
+/Interfaz/Tempomedic_App/build/
+db.properties

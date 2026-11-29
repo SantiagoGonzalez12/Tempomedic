@@ -1,0 +1,16 @@
+Para que ConexionBD.java funcione perfectamente y no haya una 
+brecha de seguridad, se deben de hacer los siguientes pasos:
+
+1. Crear en la raíz de Tempomedic_App el archivo de texto
+    bd.properties este debe de contener la siguiente estructura
+db.url=jdbc:postgresql://url
+db.usuario=usuario_neon
+db.password=CONTRASEÑA_AQUI
+
+2. Para sacar los datos de bd.properties te vas a la BBDD de 
+
+
+
+URL = "jdbc:postgresql://ep-fancy-king-bgwlbyg9-pooler.c-9.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require";
+USUARIO = "neondb_owner";
+CONTRASENIA = "npg_EW7P2GxVZHNc";
