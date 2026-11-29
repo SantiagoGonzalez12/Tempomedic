@@ -21,10 +21,14 @@ import javax.swing.JPanel;
  */
 public class Medicamento extends JPanel implements Serializable {
 
+    
     /** Constante para notificar cambios en el estado del medicamento. */
     public static final String PROP_ESTADO = "estado";
     /** Constante para notificar cambios en los datos del medicamento. */
     public static final String PROP_DATOS = "datos";
+    
+    /** Constante para notificar cambios en el identificador de la toma. */
+    public static final String PROP_ID_TOMA = "idRegistroToma";
 
     /** Estado: La toma está pendiente. */
     public static final String ESTADO_PENDIENTE = "Pendiente";
@@ -59,6 +63,9 @@ public class Medicamento extends JPanel implements Serializable {
     /** Botón para marcar como Omitida. */
     private JButton btnOmitida;
 
+    /** Identificador oculto que relaciona este componente con la fila de la BD. */
+    private String idRegistroToma;
+    
     /** Nombre del medicamento. */
     private String nombreMedicamento;
     /** Dosis del medicamento. */
@@ -79,6 +86,7 @@ public class Medicamento extends JPanel implements Serializable {
         this.hora = "00:00";
         this.frecuencia = "";
         this.estado = ESTADO_PENDIENTE;
+        this.idRegistroToma = "";
         inicializarComponente();
     }
 
@@ -283,5 +291,25 @@ public class Medicamento extends JPanel implements Serializable {
         this.estado = estado;
         actualizarVista();
         this.firePropertyChange(PROP_ESTADO, anterior, estado);
+    }
+    
+    /**
+     * Obtiene el identificador único de la toma asociado a este componente.
+     * 
+     * @return el UUID de la toma o cadena vacía si no está asignado.
+     */
+    public String getIdRegistroToma() {
+        return idRegistroToma;
+    }
+
+    /**
+     * Establece el identificador único de la toma (normalmente cargado desde la BD).
+     * 
+     * @param idRegistroToma el UUID de la toma.
+     */
+    public void setIdRegistroToma(String idRegistroToma) {
+        String anterior = this.idRegistroToma;
+        this.idRegistroToma = idRegistroToma;
+        this.firePropertyChange(PROP_ID_TOMA, anterior, idRegistroToma);
     }
 }

@@ -1,15 +1,19 @@
 package com.tempomedic.dao;
 
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.Properties;
 
 /**
  * Gestiona la conexión con la base de datos PostgreSQL alojada en Neon.
  * <p>
- * Implementa el patrón Singleton para reutilizar una única conexión y evitar
- * la sobrecarga de abrir y cerrar conexiones constantemente. La clase
- * proporciona métodos para obtener y cerrar la conexión de forma controlada.
+ * Implementa un enfoque híbrido de configuración: primero intenta leer las
+ * credenciales desde variables de entorno (ideal para producción) y, si no
+ * existen, las busca en un archivo {@code bd.properties} local (ideal para desarrollo).
  * 
  * @author Jorge Espejo Martínez
  * @version 1.0
@@ -41,24 +45,45 @@ public class ConexionBD {
     public static Connection getConexion() {
         if (conexion == null) {
             try {
+                String url = System.getenv("BD_URL");
+                String usuario = System.getenv("BD_USER");
+                String pass = System.getenv("BD_PASSWORD");
+                
+                //Si no hay variables de entorno, carga archivo local
+                if (url == null || usuario == null || pass == null) {
+                    Properties props = new Properties();
+                    FileInputStream fis = null;
+                    try {
+                        fis = new FileInputStream("bd.properties");
+                        props.load(fis);
+                        
+                        url = props.getProperty("bd.url");
+                        usuario = props.getProperty("bd.usuario");
+                        pass = props.getProperty("bd.password");
+                    } catch (IOException ioe) {
+                        System.err.println("Error al leer el archivo bd.properties: " + ioe.getMessage());
+                    } finally {
+                        //Cierre del archivo manualmente
+                        if (fis != null) {
+                            try {
+                                fis.close();
+                            } catch (IOException e) {
+                                System.err.println("Error al cerrar el archivo: " + e.getMessage());
+                            }
+                        }
+                    }
+                }
+                
                 //Cargar el driver de PostgreSQL
                 Class.forName("org.postgresql.Driver");
                 //Establecer la conexión
-                conexion = DriverManager.getConnection(URL, USUARIO, CONTRASENIA);
+                conexion = DriverManager.getConnection(url, usuario, pass
+                );
                 System.out.println("Conexión establecida con Neon.");
             } catch (ClassNotFoundException cnfe) {
                 System.err.println("Error: no se encontró el driver de PostgreSQL.");
             } catch (SQLException sqle) {
                 System.err.println("Error al conectar con la base de datos: " + sqle.getMessage());
-            }
-        } else {
-            try {
-                if (conexion.isClosed()) {
-                    conexion = DriverManager.getConnection(URL, USUARIO, CONTRASENIA);
-                    System.out.println("Conexión reabierta con Neon.");
-                }
-            } catch (SQLException sqle) {
-                System.err.println("Error al reabrir la conexión: " + sqle.getMessage());
             }
         }
         return conexion;
@@ -76,8 +101,8 @@ public class ConexionBD {
             try {
                 conexion.close();
                 System.out.println("Conexión cerrada.");
-            } catch (SQLException e) {
-                System.err.println("Error al cerrar la conexión: " + e.getMessage());
+            } catch (SQLException sqle) {
+                System.err.println("Error al cerrar la conexión: " + sqle.getMessage());
             }
         }
     }

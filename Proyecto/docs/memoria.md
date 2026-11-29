@@ -91,7 +91,7 @@ Java - Swing - NetBeans Matisse - MVC - salud digital - Health - recordatorios d
     - [5.5.1. Autenticación y autorización](#551-autenticación-y-autorización)
     - [5.5.2. Protección de datos](#552-protección-de-datos)
     - [5.5.3. Gestión de errores y validaciones](#553-gestión-de-errores-y-validaciones)
-  - [5.6. Diseño de integraciones y APIs externas](#56-diseño-de-integraciones-y-apis-externas)
+  - [5.6. Diseño de integraciones y s externas](#56-diseño-de-integraciones-y-s-externas)
 - [6. DESARROLLO E IMPLEMENTACIÓN](#6-desarrollo-e-implementación)
   - [6.1. Tecnologías, lenguajes y frameworks utilizados](#61-tecnologías-lenguajes-y-frameworks-utilizados)
   - [6.6. Implementación de la interfaz de usuario](#66-implementación-de-la-interfaz-de-usuario)
@@ -154,7 +154,7 @@ Para definir el alcance de la app, lo ideal es estructurarla en tres fases que v
 
 - Primera fase: recopilar la información de los usuarios. Una vez completado, desarrollar un programa de recordatorios de medicación con notificaciones, alarmas o registros de tomas. Posibilidad de asociarlo a aplicaciones nativas del móvil como Apple Calendar o Google.
 - Segunda fase: fidelizar a los usuarios sin complicar en exceso la tecnología. Aquí se incluye el control de inventario de pastillas para avisar cuando toque ir a la farmacia, la opción de gestionar perfiles de familiares dependientes, el guardado de fotos de recetas o informes médicos y la generación de un PDF con el historial de tomas para enseñárselo al médico (opcional).
-- Tercera fase: se intentará conectar la app con bases de datos oficiales de medicamentos para buscar la medicina y detectar interacciones entre ellos. Poder integrar APIS con clínicas para reservar citas desde la app y añadir seguimiento de la medicación.
+- Tercera fase: se intentará conectar la app con bases de datos oficiales de medicamentos para buscar la medicina y detectar interacciones entre ellos. Poder integrar S con clínicas para reservar citas desde la app y añadir seguimiento de la medicación.
 
 Los medicamentos tienen que estar protegidos legalmente por la normativa RGPD.
 
@@ -200,7 +200,7 @@ En segundo lugar, limitaciones del sistema:
 En tercer lugar, exclusiones del proyecto que están fuera de su alcance:
 
 - Asistencia médica: no se proporciona diagnóstico ni asesoramiento
-- Integración externa: sin conexión a historial clínico oficiales, APIS de salud pública.
+- Integración externa: sin conexión a historial clínico oficiales, S de salud pública.
 - Hardware y comercio: sin soporte para un pastillero inteligente ni gestión de compra/envío de medicamentos.
 - Urgencias: no incluye botones de pánico ni protocolos de emergencia médica.
 
@@ -567,7 +567,7 @@ La elección del *stack* se ha realizado priorizando la robustez, el conocimient
 
 - **Equipos de desarrollo:** ordenadores personales con Windows/Linux, 8GB de RAM mínimo (recomendado 16GB) y JDK instalado.
 - **Equipos cliente (Prototipo actual):** cualquier equipo de escritorio con JRE instalado. Al ser Swing, el consumo de recursos es bajo, lo que garantiza su funcionamiento en equipos antiguos de centros de salud o de usuarios finales.
-- **Equipos cliente (Producto final):** dispositivos móviles con Android 8.0 o superior (API 26+), garantizando cobertura para más del 90% de los dispositivos del mercado.
+- **Equipos cliente (Producto final):** dispositivos móviles con Android 8.0 o superior ( 26+), garantizando cobertura para más del 90% de los dispositivos del mercado.
 
 ##### 2.5.2.3 Curva de aprendizaje y madurez técnica
 
@@ -601,7 +601,7 @@ El desarrollo de Tempomedic es **técnicamente viable**. El uso de Java, Swing y
 
 Antes conviene decidir que debe demostrar el siguiente desembolso: problema existente, solución, integración viable, que un cliente pagará o que el servicio pueda crecer sin desbordar la operación. Cuando estás preguntas ya están resuelta, se pasa a una propuesta verificable. 
 
-En primer lugar se utilizaría la autofinanciación. Permite decidir con rapidez y conservar el control ya que es adecuada para entrevistas, definición de producto, prototipo o prueba técnica acotada. El error que tiene es que aparece cuando se usa el ahorro personal para construir durante meses sin una condición clara de continuidad. 
+En primer lugar se utilizaría la autofinanciación. Permite decidir con rdez y conservar el control ya que es adecuada para entrevistas, definición de producto, prototipo o prueba técnica acotada. El error que tiene es que aparece cuando se usa el ahorro personal para construir durante meses sin una condición clara de continuidad. 
 
 Una ayuda puede financiar innovación sin diluir la participación de los fundadores, pero no tidas las aplicaciones son proyectos subvencionables. 
 
@@ -658,7 +658,7 @@ Amortización mensual por equipo = Valor medio del equipo (800 €)/48 meses = 1
 ##### Suscripciones a Servicios Cloud
 Siguiendo los principios de Privacy by Design e inclusión local, la versión actual de Tempomedic almacena los datos de salud de forma 100% local en el dispositivo del usuario. 
 
-* **Servidores backend (BBDD / API Cloud):** **0,00 €** (No requiere infraestructura de pago en la nube en esta fase).
+* **Servidores backend (BBDD /  Cloud):** **0,00 €** (No requiere infraestructura de pago en la nube en esta fase).
 * **Hosting y Dominio Web Informativo (Soporte RGPD):** Registro de dominio `.es` y servidor estático básico para publicar la política de privacidad obligatoria y dar soporte técnico **36,00 €/año**.
 
 ##### Certificados Digitales y Firma de Código
@@ -888,27 +888,142 @@ Para dar respuesta a los riesgos evaluados en el proyecto **Tempomedic**, se est
 ![matrizGestionDeRiesgos](img/matrizGestionDeRiesgos.png)
 
 
-## 3. PLANIFICACIÓN Y GESTIÓN DEL PROYECTO
+## 3. Planificación y Gestión del Proyecto — Sprint 3 (Tempomedic)
 
 ### 3.1. Metodología de desarrollo empleada
 
-### 3.2. Organización del equipo y reparto de responsabilidades
+Para llevar a cabo el **Sprint 3** de **Tempomedic**, el equipo ha utilizado una combinación de dos metodologías: **Scrum** y **Waterfall (Cascada)**, un enfoque conocido como **Water-Scrum-Fall**. 
 
-### 3.3. Roles del proyecto
+De esta forma, unimos lo mejor de cada una:
+* **Scrum (para organizarnos como equipo):** Nos permite repartir las tareas de forma flexible, revisar cómo vamos avanzando cada pocos días y solucionar rápido cualquier problema que surja.
+* **Waterfall o Cascada (para programar los componentes):** Nos obliga a seguir unos pasos ordenados al crear cada elemento de la interfaz (`Correo`, `Fecha`, `Hora`, `Password`, `Pin`, `BuscadorCentro` y `Medicamento`). Así, no pasamos al siguiente paso hasta que el anterior esté terminado y probado, evitando errores y tener que rehacer trabajo.
 
-### 3.4. Plan de trabajo
+---
 
-### 3.5. Cronograma e hitos
+### 3.2. Operativa de trabajo (SCRUM)
 
-### 3.6. Estimación de recursos
+Durante el **Sprint 3**, el equipo se organiza siguiendo las normas y roles básicos de Scrum adaptados a nuestro calendario de trabajo:
 
-### 3.7. Presupuesto estimado
+#### Roles del equipo
+* **Product Owner:** Es quien define qué necesita la aplicación Tempomedic, decide qué tareas son más importantes y comprueba al final que cada componente funcione como se esperaba.
+* **Scrum Master:** Se encarga de organizar el tablero de tareas, controlar que se respete la forma de trabajo, ayudar a resolver bloqueos y vigilar que el código y la documentación estén bien hechos.
+* **Equipo de Desarrollo (Development Team):** Somos los encargados de diseñar, programar en Kotlin/Swing los componentes visuales, preparar sus archivos de configuración (`BeanInfo`) y comprobar que todo funcione correctamente.
 
-### 3.8. Gestión de riesgos
+#### Herramientas y seguimiento
+* **Lista de tareas (Backlog):** Todas las tareas del sprint están anotadas y ordenadas en el tablero del proyecto, indicando qué hay que hacer, quién es el responsable de cada parte y en qué estado se encuentra (pendiente, en curso o terminada).
+* **Resultado del Sprint (Incremento):** Al terminar el Sprint 3, entregamos todos los componentes visuales listos, probados y preparados para usarse en las pantallas principales de Tempomedic.
 
-### 3.9. Herramientas de comunicación, coordinación y seguimiento
+#### Reuniones del Sprint 3
+| Reunión | Cuándo se hace | Para qué sirve en Tempomedic |
+| :--- | :--- | :--- |
+| **Sprint Planning** | Al empezar el Sprint | Repartimos los componentes entre los miembros del equipo, calculamos cuánto tiempo llevará cada uno y decidimos el orden en que hay que hacerlos. |
+| **Daily Scrum** | Seguimiento periódico | Hacemos una puesta en común rápida para contar qué hemos hecho, qué vamos a hacer y si estamos atascados con algún fallo de código. |
+| **Sprint Review** | Al terminar el trabajo técnico | Enseñamos los componentes funcionando (validación de textos, colores de error, botones de medicamentos, etc.) para comprobar que cumplen lo pedido. |
+| **Sprint Retrospective** | Al cerrar el Sprint | Revisamos qué ha ido bien y qué podemos mejorar en la forma de organizarnos para el próximo sprint. |
 
-### 3.10. Gestión de versiones y repositorio de código
+---
+
+### 3.3. Desarrollo técnico interno (Modelo Waterfall / Cascada)
+
+Dentro del Sprint 3, cada componente visual se programa siguiendo un modelo en **Cascada (Waterfall)**, es decir, paso a paso y en un orden fijo que no se puede saltar:
+
+1. **Paso 1 — Diseño del componente:**
+   Antes de escribir código, decidimos cómo se va a ver el componente (colores, letra, bordes, texto de ayuda) y qué reglas debe cumplir (por ejemplo, que la fecha tenga formato `dd/mm/aaaa`, la hora `HH:mm` o la contraseña al menos 6 caracteres).
+2. **Paso 2 — Programación de la base y sus propiedades:**
+   Creamos la clase visual en Kotlin/Swing y definimos sus datos principales (como el texto del correo, la fecha, la hora o el estado del medicamento) junto con sus métodos para leerlos y cambiarlos.
+3. **Paso 3 — Eventos y avisos (Listeners):**
+   Una vez creada la parte visual, programamos los eventos que detectan lo que hace el usuario (escribir, pulsar un botón o salir de un campo) y avisan al resto de la aplicación de que algo ha cambiado, sin mezclar aquí la lógica interna del programa.
+4. **Paso 4 — Configuración visual (`BeanInfo`):**
+   Creamos los archivos descriptores (`*BeanInfo`) para que herramientas de diseño visual como NetBeans reconozcan nuestros componentes y muestren sus propiedades de forma clara.
+5. **Paso 5 — Pruebas y documentación:**
+   Probamos cada componente por separado para asegurarnos de que no falla, comprobamos que envía bien los avisos y dejamos todo explicado en la documentación del proyecto.
+
+#### ¿Por qué usamos Waterfall?
+Aplicar este orden paso a paso tiene tres ventajas claras para nuestro proyecto:
+* **Un paso depende del anterior:** No se pueden programar los eventos de validación (Paso 3) si todavía no hemos creado las cajas de texto ni sus propiedades (Paso 2).
+* **Código más limpio y ordenado:** Al separar el diseño visual de los eventos, evitamos mezclar el aspecto de la pantalla con el funcionamiento interno de la aplicación.
+* **Evita errores de integración:** Al dejar cerrados y probados los nombres de las propiedades antes de crear los archivos `BeanInfo`, nos aseguramos de que los componentes encajen sin fallos en las pantallas finales de Tempomedic.
+
+## Especificación y API pública de TarjetaToma
+
+### 1. Propósito
+
+Componente visual que representa una toma de medicación en la vista `Hoy` y permite marcarla como tomada, pospuesta u omitida.
+
+No accede a repositorio ni base de datos: muestra datos, captura la interacción y notifica al exterior. El controlador persiste.
+
+### 2. Anatomía
+
+- Título: `<medicamento> <dosis> - <hora>` (ej. Paracetamol 650 mg - 14:00)
+- Estado: texto con color representativo
+- Tres botones: Tomada · Posponer · Omitida
+
+### 3. Estados (enum EstadoToma)
+
+| Estado | Texto | Color texto | Ratio sobre `#BAD1D9` |
+| --- | --- | --- | --- |
+| PENDIENTE | Pendiente | `#8F3E00` | 4,9:1 |
+| TOMADA | Tomada | `#16642A` | 5,2:1 |
+| POSPUESTA | Pospuesta | `#5B2C83` | 6,2:1 |
+| OMITIDA | Omitida | `#A80004` | 5,0:1 |
+
+Cálculo verificado con [WebAIM](https://webaim.org/resources/contrastchecker/).
+
+### 4. Declaración de clase
+`TarjetaToma extends JPanel implements Serializable`
+Paquete: [COMPLETAR]
+
+### 5. Constructores
+
+| Firma | Nota |
+| --- | --- |
+| `public TarjetaToma()` | Obligatorio JavaBean. Estado inicial PENDIENTE |
+| `public TarjetaToma(String medicamento, String hora, EstadoToma estado)` | Opcional, para uso desde código |
+
+### 6. Propiedades
+
+| Propiedad | Tipo | Por defecto | Getter / Setter | Bound |
+| --- | --- | --- | --- | --- |
+| medicamento | String | "Medicamento" | getMedicamento / setMedicamento | Sí |
+| dosis | String | "" | getDosis / setDosis | Sí |
+| hora | String ("HH:mm") | "00:00" | getHora / setHora | Sí |
+| estado | EstadoToma | PENDIENTE | getEstado / setEstado | Sí |
+| tamanoTexto | TamanoTexto (NORMAL, GRANDE, MUY_GRANDE) | NORMAL | getTamanoTexto / setTamanoTexto | Sí |
+| textoEstado | String | derivado de estado | getTextoEstado (solo lectura) | No |
+
+Decisión: `hora` es String porque el panel Properties de Matisse no ofrece editor para LocalTime. Validación de formato en el setter.
+
+### 7. Eventos
+
+- `addActionListener` / `removeActionListener`: se dispara al pulsar un botón.
+- `addPropertyChangeListener` / `removePropertyChangeListener`
+  (PropertyChangeSupport): notifica cambios de propiedades.
+
+| Botón | Estado resultante | actionCommand |
+| --- | --- | --- |
+| Tomada | TOMADA | "TOMADA" |
+| Posponer | POSPUESTA | "POSPONER" |
+| Omitida | OMITIDA | "OMITIDA" |
+
+Flujo al pulsar: la tarjeta ejecuta `setEstado(...)` -> se dispara el `PropertyChangeEvent` de "estado" -> se dispara el `ActionEvent`.
+
+Tras pulsar, los botones siguen activos según cuál pulses: 
+Si pulsas `Tomada` los botones desaparecen, en los otros casos no.
+
+### 8. Accesibilidad
+
+- Objetivo WCAG 2.2 AA y UNE-EN 301 549.
+- Estado siempre con texto. Contraste ≥ 4,5:1 en texto; borde de botones ≥ 3:1.
+- Navegación por teclado (Tab, Enter, Espacio, Esc) con foco visible.
+- AccessibleContext: `Paracetamol 650 mg, 14:00, Pendiente`.
+- Botones de altura amplia; texto escalable (Normal, Grande, Muy grande).
+
+### 9. Cumplimiento JavaBean
+
+- [x] Constructor público sin argumentos
+- [x] Serializable
+- [x] Getters/setters con convención get/set/is
+- [x] Propiedades bound con PropertyChangeSupport
 
 ## 4. ANÁLISIS DE REQUISITOS
 
@@ -966,7 +1081,7 @@ Para dar respuesta a los riesgos evaluados en el proyecto **Tempomedic**, se est
 
 #### 5.5.3. Gestión de errores y validaciones
 
-### 5.6. Diseño de integraciones y APIs externas
+### 5.6. Diseño de integraciones y s externas
 
 ## 6. DESARROLLO E IMPLEMENTACIÓN
 
@@ -977,7 +1092,7 @@ Para dar respuesta a los riesgos evaluados en el proyecto **Tempomedic**, se est
 
 ## REFERENCIAS
 
-[1] Centro FP Superior Campus Cámara Comercio Sevilla, *Guía Didáctica AEE Sprint Review 02: Análisis del Contexto y Viabilidad (Capítulo II)*, Módulo 0492 Proyecto Intermodular, Sevilla, España, 2026.
+[1] Centro FP Superior Campus Cámara Comercio Sevilla, *Guía Didáctica AEE Sprint Review 02: Análisis del Contexto y Viabilidad (Ctulo II)*, Módulo 0492 Proyecto Intermodular, Sevilla, España, 2026.
 
 [2] Comunidad de Madrid, "La Tarjeta Sanitaria Virtual alcanza cerca de 57 millones de accesos en 2025" *Nota de Prensa Institucional*, Madrid, España, 2025, <https://www.telemadrid.es/noticias/madrid/La-Tarjeta-Sanitaria-Virtual-supera-los-57-millones-de-accesos-en-Madrid-en-2025-0-2847015272--20251226071127.html>.
 
