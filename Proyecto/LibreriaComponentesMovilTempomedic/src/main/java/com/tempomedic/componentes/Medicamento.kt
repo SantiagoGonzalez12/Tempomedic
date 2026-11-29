@@ -2,6 +2,9 @@ package com.tempomedic.componentes
 
 import java.awt.BorderLayout
 import java.awt.Color
+import java.awt.Cursor
+import java.awt.Dimension
+import java.awt.FlowLayout
 import java.awt.Font
 import java.awt.GridLayout
 import java.io.Serializable
@@ -9,221 +12,205 @@ import javax.swing.BorderFactory
 import javax.swing.JButton
 import javax.swing.JLabel
 import javax.swing.JPanel
+import javax.swing.SwingConstants
 
 /**
- * Componente visual reutilizable que representa una tarjeta de medicamento interactiva.
- *
- * Muestra el nombre, la dosis, la hora y la frecuencia. Incluye un sistema
- * de "semáforo" con botones para marcar la toma como Tomada, Pospuesta u Omitida.
+ * Componente visual reutilizable que representa una tarjeta de medicación
+ * con indicador de estado tipo semáforo y controles de acción desacoplados.
  *
  * @author Alba Durán Bernal
- * @version 1.0
+ * @version 1.1
  */
 class Medicamento : JPanel(), Serializable {
 
     companion object {
-        /** Constante para notificar cambios en el estado del medicamento. */
+        /** Constante para notificar cambios en el identificador de la toma. */
+        const val PROP_ID_TOMA = "idRegistroToma"
+
+        /** Constante para notificar cambios en el nombre del medicamento. */
+        const val PROP_NOMBRE = "nombre"
+
+        /** Constante para notificar cambios en la dosis. */
+        const val PROP_DOSIS = "dosis"
+
+        /** Constante para notificar cambios en la hora programada. */
+        const val PROP_HORA = "hora"
+
+        /** Constante para notificar cambios en el estado de la toma. */
         const val PROP_ESTADO = "estado"
 
-        /** Constante para notificar cambios en los datos del medicamento. */
-        const val PROP_DATOS = "datos"
+        /** Estados posibles de la toma. */
+        const val ESTADO_PENDIENTE = "PENDIENTE"
+        const val ESTADO_TOMADA = "TOMADA"
+        const val ESTADO_POSPUESTA = "POSPUESTA"
+        const val ESTADO_OMITIDA = "OMITIDA"
 
-        /** Estado: La toma está pendiente. */
-        const val ESTADO_PENDIENTE = "Pendiente"
-
-        /** Estado: La toma se ha tomado. */
-        const val ESTADO_TOMADA = "Tomada"
-
-        /** Estado: La toma se ha pospuesto. */
-        const val ESTADO_POSPUESTA = "Pospuesta"
-
-        /** Estado: La toma se ha omitido. */
-        const val ESTADO_OMITIDA = "Omitida"
-
-        /** Color de fondo de la tarjeta. */
-        private val COLOR_FONDO = Color(186, 209, 217)
-
-        /** Color del texto principal. */
-        private val COLOR_TEXTO = Color(59, 106, 118)
-
-        /** Color verde para el estado "Tomada". */
-        private val COLOR_VERDE = Color(37, 133, 61)
-
-        /** Color naranja/amarillo para "Pendiente" o "Pospuesta". */
-        private val COLOR_NARANJA = Color(255, 140, 26)
-
-        /** Color rojo para "Omitida". */
-        private val COLOR_ROJO = Color(234, 0, 4)
+        private val COLOR_FONDO = Color(235, 243, 246)
+        private val COLOR_PENDIENTE = Color(255, 193, 7)
+        private val COLOR_TOMADA = Color(76, 175, 80)
+        private val COLOR_POSPUESTA = Color(33, 150, 243)
+        private val COLOR_OMITIDA = Color(244, 67, 54)
     }
 
-    /** Etiqueta para el título del medicamento. */
-    private lateinit var lblTitulo: JLabel
-
-    /** Etiqueta para mostrar el estado actual (semáforo). */
-    private lateinit var lblEstado: JLabel
-
-    /** Panel que contiene los botones de acción. */
-    private lateinit var pnlBotones: JPanel
-
-    /** Botón para marcar como Tomada. */
+    private lateinit var indicadorEstado: JPanel
+    private lateinit var lblNombre: JLabel
+    private lateinit var lblDetalle: JLabel
     private lateinit var btnTomada: JButton
-
-    /** Botón para posponer la toma. */
     private lateinit var btnPosponer: JButton
+    private lateinit var btnOmitir: JButton
 
-    /** Botón para marcar como Omitida. */
-    private lateinit var btnOmitida: JButton
+    /**
+     * Listener desacoplado para notificar cambios de estado de la toma a capas externas.
+     */
+    var onEstadoCambiadoListener: ((idRegistroToma: String, nuevoEstado: String) -> Unit)? = null
 
-    /** Nombre del medicamento. */
-    var nombreMedicamento: String? = "Nombre"
+    /**
+     * Identificador único de la toma (normalmente cargado desde la BD)
+     * que relaciona este componente con la fila correspondiente.
+     *
+     * @return el UUID de la toma o cadena vacía si no está asignado.
+     */
+    var idRegistroToma: String = ""
         set(value) {
             val anterior = field
             field = value
-            if (::lblTitulo.isInitialized) actualizarVista()
-            firePropertyChange(PROP_DATOS, anterior, value)
+            firePropertyChange(PROP_ID_TOMA, anterior, field)
         }
 
-    /** Dosis del medicamento. */
-    var dosis: String? = "0 mg"
+    /** Nombre del medicamento mostrado en la tarjeta. */
+    var nombre: String = "Medicamento"
         set(value) {
             val anterior = field
             field = value
-            if (::lblTitulo.isInitialized) actualizarVista()
-            firePropertyChange(PROP_DATOS, anterior, value)
+            lblNombre.text = value
+            firePropertyChange(PROP_NOMBRE, anterior, field)
         }
 
-    /** Hora de la toma. */
-    var hora: String? = "00:00"
+    /** Dosis del medicamento (ej. "600 mg"). */
+    var dosis: String = "0 mg"
         set(value) {
             val anterior = field
             field = value
-            if (::lblTitulo.isInitialized) actualizarVista()
-            firePropertyChange(PROP_DATOS, anterior, value)
+            actualizarDetalle()
+            firePropertyChange(PROP_DOSIS, anterior, field)
         }
 
-    /** Frecuencia de la toma. */
-    var frecuencia: String? = ""
+    /** Hora programada de la toma (ej. "08:00"). */
+    var hora: String = "--:--"
         set(value) {
             val anterior = field
             field = value
-            if (::lblTitulo.isInitialized) actualizarVista()
-            firePropertyChange(PROP_DATOS, anterior, value)
+            actualizarDetalle()
+            firePropertyChange(PROP_HORA, anterior, field)
         }
 
-    /** Estado actual del medicamento. */
-    var estado: String? = ESTADO_PENDIENTE
+    /** Estado actual de la toma (PENDIENTE, TOMADA, POSPUESTA, OMITIDA). */
+    var estado: String = ESTADO_PENDIENTE
         set(value) {
             val anterior = field
             field = value
-            if (::lblEstado.isInitialized) actualizarVista()
-            firePropertyChange(PROP_ESTADO, anterior, value)
+            actualizarColorEstado()
+            firePropertyChange(PROP_ESTADO, anterior, field)
+            onEstadoCambiadoListener?.invoke(idRegistroToma, field)
         }
 
     init {
         inicializarComponente()
+        inicializarEventos()
     }
 
     /**
-     * Configura la interfaz gráfica y los eventos del componente.
+     * Configura la estructura gráfica y apariencia visual de la tarjeta.
      */
     private fun inicializarComponente() {
-        layout = BorderLayout(5, 5)
+        layout = BorderLayout(12, 8)
         background = COLOR_FONDO
-        border = BorderFactory.createEmptyBorder(10, 12, 10, 12)
+        border = BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(Color(186, 209, 217), 2, true),
+            BorderFactory.createEmptyBorder(10, 12, 10, 12)
+        )
+        preferredSize = Dimension(420, 82)
 
-        // Panel superior para los textos
-        val pnlTextos = JPanel(GridLayout(2, 1, 0, 2)).apply {
+        // Barra lateral indicadora de estado (semáforo)
+        indicadorEstado = JPanel().apply {
+            preferredSize = Dimension(10, 60)
+            background = COLOR_PENDIENTE
+        }
+        add(indicadorEstado, BorderLayout.WEST)
+
+        // Panel central con nombre, dosis y hora
+        val panelInfo = JPanel(GridLayout(2, 1, 0, 2)).apply {
             isOpaque = false
         }
 
-        lblTitulo = JLabel().apply {
-            font = Font("SansSerif", Font.BOLD, 18)
-            foreground = COLOR_TEXTO
+        lblNombre = JLabel(nombre).apply {
+            font = Font("SansSerif", Font.BOLD, 16)
+            foreground = Color.BLACK
+            horizontalAlignment = SwingConstants.LEFT
         }
 
-        lblEstado = JLabel().apply {
-            font = Font("SansSerif", Font.BOLD, 14)
+        lblDetalle = JLabel("$dosis  •  $hora").apply {
+            font = Font("SansSerif", Font.PLAIN, 13)
+            foreground = Color.DARK_GRAY
+            horizontalAlignment = SwingConstants.LEFT
         }
 
-        pnlTextos.add(lblTitulo)
-        pnlTextos.add(lblEstado)
+        panelInfo.add(lblNombre)
+        panelInfo.add(lblDetalle)
+        add(panelInfo, BorderLayout.CENTER)
 
-        // Panel inferior para los botones
-        pnlBotones = JPanel(GridLayout(1, 3, 10, 0)).apply {
+        // Panel derecho con botones de acción
+        val panelBotones = JPanel(FlowLayout(FlowLayout.RIGHT, 6, 12)).apply {
             isOpaque = false
         }
 
-        btnTomada = crearBoton("Tomada")
-        btnPosponer = crearBoton("Posponer")
-        btnOmitida = crearBoton("Omitida")
+        btnTomada = crearBotonAccion("Tomada", COLOR_TOMADA)
+        btnPosponer = crearBotonAccion("Posponer", COLOR_POSPUESTA)
+        btnOmitir = crearBotonAccion("Omitir", COLOR_OMITIDA)
 
-        pnlBotones.add(btnTomada)
-        pnlBotones.add(btnPosponer)
-        pnlBotones.add(btnOmitida)
-
-        // Añadir al panel principal
-        add(pnlTextos, BorderLayout.NORTH)
-        add(pnlBotones, BorderLayout.SOUTH)
-
-        // Eventos de botones
-        btnTomada.addActionListener { estado = ESTADO_TOMADA }
-        btnPosponer.addActionListener { estado = ESTADO_POSPUESTA }
-        btnOmitida.addActionListener { estado = ESTADO_OMITIDA }
-
-        // Actualizar vista inicial
-        actualizarVista()
+        panelBotones.add(btnTomada)
+        panelBotones.add(btnPosponer)
+        panelBotones.add(btnOmitir)
+        add(panelBotones, BorderLayout.EAST)
     }
 
     /**
-     * Método auxiliar para crear los botones con el mismo estilo.
-     *
-     * @param texto el texto del botón.
-     * @return el botón configurado.
+     * Registra los eventos internos de los botones delegando la lógica al exterior.
      */
-    private fun crearBoton(texto: String): JButton {
+    private fun inicializarEventos() {
+        btnTomada.addActionListener {
+            estado = ESTADO_TOMADA
+        }
+
+        btnPosponer.addActionListener {
+            estado = ESTADO_POSPUESTA
+        }
+
+        btnOmitir.addActionListener {
+            estado = ESTADO_OMITIDA
+        }
+    }
+
+    private fun crearBotonAccion(texto: String, colorFondo: Color): JButton {
         return JButton(texto).apply {
-            font = Font("SansSerif", Font.BOLD, 14)
-            foreground = COLOR_TEXTO
-            isContentAreaFilled = false
-            border = BorderFactory.createLineBorder(COLOR_TEXTO, 2, true)
+            font = Font("SansSerif", Font.BOLD, 11)
+            background = colorFondo
+            foreground = Color.WHITE
             isFocusPainted = false
+            cursor = Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
         }
     }
 
-    /**
-     * Actualiza el título y el estado visual (color y visibilidad de botones)
-     * basándose en las propiedades actuales.
-     */
-    private fun actualizarVista() {
-        // Actualizar título
-        lblTitulo.text = "$nombreMedicamento $dosis - $hora"
+    private fun actualizarDetalle() {
+        lblDetalle.text = "$dosis  •  $hora"
+    }
 
-        // Actualizar semáforo
-        when (estado) {
-            ESTADO_TOMADA -> {
-                lblEstado.text = ESTADO_TOMADA
-                lblEstado.foreground = COLOR_VERDE
-                pnlBotones.isVisible = false // Se ocultan los botones
-            }
-            ESTADO_POSPUESTA -> {
-                lblEstado.text = "- $ESTADO_POSPUESTA"
-                lblEstado.foreground = COLOR_NARANJA
-                pnlBotones.isVisible = true // Se muestran los botones
-            }
-            ESTADO_OMITIDA -> {
-                lblEstado.text = "- $ESTADO_OMITIDA"
-                lblEstado.foreground = COLOR_ROJO
-                pnlBotones.isVisible = true // Se muestran los botones
-            }
-            else -> {
-                // Estado por defecto (Pendiente)
-                lblEstado.text = "- $ESTADO_PENDIENTE"
-                lblEstado.foreground = COLOR_NARANJA
-                pnlBotones.isVisible = true
-            }
+    private fun actualizarColorEstado() {
+        indicadorEstado.background = when (estado.uppercase()) {
+            ESTADO_TOMADA -> COLOR_TOMADA
+            ESTADO_POSPUESTA -> COLOR_POSPUESTA
+            ESTADO_OMITIDA -> COLOR_OMITIDA
+            else -> COLOR_PENDIENTE
         }
-
-        revalidate()
-        repaint()
     }
 }
