@@ -4,6 +4,7 @@
  */
 package com.tempomedic.vista;
 
+import com.tempomedic.vista.eventos.EfectosVisuales;
 import com.tempomedic.vista.eventos.InteraccionListener;
 import com.tempomedic.vista.eventos.NotificadorInteracciones;
 import com.tempomedic.vista.eventos.TipoInteraccion;
@@ -44,7 +45,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         lblTempomedic = new javax.swing.JLabel();
         lblDescripcion = new javax.swing.JLabel();
         lblCorreo = new javax.swing.JLabel();
-        txtCorreo = new javax.swing.JTextField();
+        txtCorreo = new com.tempomedic.componentes.Correo();
         lblContrasena = new javax.swing.JLabel();
         pwdContrasena = new javax.swing.JPasswordField();
         btnIniciarSesion = new javax.swing.JButton();
@@ -106,42 +107,12 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 4, 0);
         pnlFormulario.add(lblCorreo, gridBagConstraints);
-
-        txtCorreo.setBackground(new java.awt.Color(186, 209, 217));
-        txtCorreo.setFont(new java.awt.Font("SansSerif", 0, 18)); // NOI18N
-        txtCorreo.setText("nombre@correo.com");
-        txtCorreo.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(59, 106, 118), 2, true), javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 12)));
-        txtCorreo.setPreferredSize(new java.awt.Dimension(563, 41));
-        txtCorreo.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                txtCorreoFocusGained(evt);
-            }
-            public void focusLost(java.awt.event.FocusEvent evt) {
-                txtCorreoFocusLost(evt);
-            }
-        });
-        txtCorreo.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                txtCorreoMouseClicked(evt);
-            }
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                txtCorreoMouseEntered(evt);
-            }
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                txtCorreoMouseExited(evt);
-            }
-        });
-        txtCorreo.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                txtCorreoKeyPressed(evt);
-            }
-        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.ipadx = 666;
-        gridBagConstraints.ipady = 13;
+        gridBagConstraints.ipady = 20;
         gridBagConstraints.weightx = 1.0;
         pnlFormulario.add(txtCorreo, gridBagConstraints);
 
@@ -321,30 +292,6 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         notificador.removeInteraccionListener(l);
     }
     
-    private void txtCorreoMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtCorreoMouseEntered
-        notificador.notificar(this, TipoInteraccion.RATON_ENTRA, "txtCorreo");
-    }//GEN-LAST:event_txtCorreoMouseEntered
-
-    private void txtCorreoMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtCorreoMouseExited
-        notificador.notificar(this, TipoInteraccion.RATON_SALE, "txtCorreo");
-    }//GEN-LAST:event_txtCorreoMouseExited
-
-    private void txtCorreoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtCorreoMouseClicked
-        notificador.notificar(this, TipoInteraccion.RATON_CLIC, "txtCorreo");
-    }//GEN-LAST:event_txtCorreoMouseClicked
-
-    private void txtCorreoFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCorreoFocusGained
-        notificador.notificar(this, TipoInteraccion.FOCO_GANADO, "txtCorreo");
-    }//GEN-LAST:event_txtCorreoFocusGained
-
-    private void txtCorreoFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCorreoFocusLost
-        notificador.notificar(this, TipoInteraccion.FOCO_PERDIDO, "txtCorreo");
-    }//GEN-LAST:event_txtCorreoFocusLost
-
-    private void txtCorreoKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCorreoKeyPressed
-        notificador.notificar(this, TipoInteraccion.TECLA_PULSADA, "txtCorreo");
-    }//GEN-LAST:event_txtCorreoKeyPressed
-
     private void pwdContrasenaMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pwdContrasenaMouseEntered
         notificador.notificar(this, TipoInteraccion.RATON_ENTRA, "pwdContrasena");
     }//GEN-LAST:event_pwdContrasenaMouseEntered
@@ -359,10 +306,12 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
 
     private void pwdContrasenaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_pwdContrasenaFocusGained
         notificador.notificar(this, TipoInteraccion.FOCO_GANADO, "pwdContrasena");
+        EfectosVisuales.ganarFoco(pwdContrasena);
     }//GEN-LAST:event_pwdContrasenaFocusGained
 
     private void pwdContrasenaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_pwdContrasenaFocusLost
         notificador.notificar(this, TipoInteraccion.FOCO_PERDIDO, "pwdContrasena");
+        EfectosVisuales.perderFoco(pwdContrasena);
     }//GEN-LAST:event_pwdContrasenaFocusLost
 
     private void pwdContrasenaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_pwdContrasenaKeyPressed
@@ -371,50 +320,62 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
 
     private void btnIniciarSesionMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnIniciarSesionMouseEntered
         notificador.notificar(this, TipoInteraccion.RATON_ENTRA, "btnIniciarSesion");
+        EfectosVisuales.entrar(btnIniciarSesion);
     }//GEN-LAST:event_btnIniciarSesionMouseEntered
 
     private void btnIniciarSesionMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnIniciarSesionMouseExited
         notificador.notificar(this, TipoInteraccion.RATON_SALE, "btnIniciarSesion");
+        EfectosVisuales.salir(btnIniciarSesion);
     }//GEN-LAST:event_btnIniciarSesionMouseExited
 
     private void btnIniciarSesionFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnIniciarSesionFocusGained
         notificador.notificar(this, TipoInteraccion.FOCO_GANADO, "btnIniciarSesion");
+        EfectosVisuales.ganarFoco(btnIniciarSesion);
     }//GEN-LAST:event_btnIniciarSesionFocusGained
 
     private void btnIniciarSesionFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnIniciarSesionFocusLost
         notificador.notificar(this, TipoInteraccion.FOCO_PERDIDO, "btnIniciarSesion");
+        EfectosVisuales.perderFoco(btnIniciarSesion);
     }//GEN-LAST:event_btnIniciarSesionFocusLost
 
     private void btnOlvidaContrasenaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnOlvidaContrasenaFocusGained
         notificador.notificar(this, TipoInteraccion.FOCO_GANADO, "btnOlvidaContrasena");
+        EfectosVisuales.ganarFoco(btnOlvidaContrasena);
     }//GEN-LAST:event_btnOlvidaContrasenaFocusGained
 
     private void btnOlvidaContrasenaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnOlvidaContrasenaFocusLost
         notificador.notificar(this, TipoInteraccion.FOCO_PERDIDO, "btnOlvidaContrasena");
+        EfectosVisuales.perderFoco(btnOlvidaContrasena);
     }//GEN-LAST:event_btnOlvidaContrasenaFocusLost
 
     private void btnOlvidaContrasenaMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnOlvidaContrasenaMouseEntered
         notificador.notificar(this, TipoInteraccion.RATON_ENTRA, "btnOlvidaContrasena");
+        EfectosVisuales.entrar(btnOlvidaContrasena);
     }//GEN-LAST:event_btnOlvidaContrasenaMouseEntered
 
     private void btnOlvidaContrasenaMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnOlvidaContrasenaMouseExited
         notificador.notificar(this, TipoInteraccion.RATON_SALE, "btnOlvidaContrasena");
+        EfectosVisuales.salir(btnOlvidaContrasena);
     }//GEN-LAST:event_btnOlvidaContrasenaMouseExited
 
     private void btnCrearCuentaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnCrearCuentaFocusGained
         notificador.notificar(this, TipoInteraccion.FOCO_GANADO, "btnCrearCuenta");
+        EfectosVisuales.ganarFoco(btnCrearCuenta);
     }//GEN-LAST:event_btnCrearCuentaFocusGained
 
     private void btnCrearCuentaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnCrearCuentaFocusLost
         notificador.notificar(this, TipoInteraccion.FOCO_PERDIDO, "btnCrearCuenta");
+        EfectosVisuales.perderFoco(btnCrearCuenta);
     }//GEN-LAST:event_btnCrearCuentaFocusLost
 
     private void btnCrearCuentaMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnCrearCuentaMouseEntered
         notificador.notificar(this, TipoInteraccion.RATON_ENTRA, "btnCrearCuenta");
+        EfectosVisuales.entrar(btnCrearCuenta);
     }//GEN-LAST:event_btnCrearCuentaMouseEntered
 
     private void btnCrearCuentaMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnCrearCuentaMouseExited
         notificador.notificar(this, TipoInteraccion.RATON_SALE, "btnCrearCuenta");
+        EfectosVisuales.salir(btnCrearCuenta);
     }//GEN-LAST:event_btnCrearCuentaMouseExited
 
     private void btnIniciarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarSesionActionPerformed
@@ -468,6 +429,6 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
     private javax.swing.JPanel pnlContenido;
     private javax.swing.JPanel pnlFormulario;
     private javax.swing.JPasswordField pwdContrasena;
-    private javax.swing.JTextField txtCorreo;
+    private com.tempomedic.componentes.Correo txtCorreo;
     // End of variables declaration//GEN-END:variables
 }
