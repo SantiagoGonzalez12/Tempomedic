@@ -4,10 +4,15 @@
  */
 package com.tempomedic.vista;
 
+import com.tempomedic.componentes.Medicamento;
+import com.tempomedic.dao.RegistroTomaDAO;
+import com.tempomedic.dao.RegistroTomaDTO;
 import com.tempomedic.vista.eventos.EfectosVisuales;
 import com.tempomedic.vista.eventos.InteraccionListener;
 import com.tempomedic.vista.eventos.NotificadorInteracciones;
 import com.tempomedic.vista.eventos.TipoInteraccion;
+import java.util.List;
+import javax.swing.SwingWorker;
 
 /**
  *
@@ -26,6 +31,8 @@ public class VentanaHoy extends javax.swing.JFrame {
         // Observador de prueba (temporal)
         addInteraccionListener(evt ->
             System.out.println(evt.getTipo() + " en " + evt.getNombreControl()));
+        
+        cargarTomasDesdeBD();
     }
 
     /**
@@ -705,4 +712,88 @@ public class VentanaHoy extends javax.swing.JFrame {
     private javax.swing.JPanel pnlTarjetaToma2;
     private javax.swing.JScrollPane sclHoy;
     // End of variables declaration//GEN-END:variables
+
+    /**
+     * Carga las tomas de medicamentos desde la base de datos en segundo plano 
+     * y actualiza la interfaz gráfica cuando termina.
+     */
+    private void cargarTomasDesdeBD() {
+        SwingWorker<List<RegistroTomaDTO>, Void> worker = new SwingWorker<List<RegistroTomaDTO>, Void>() {
+            
+            @Override
+            protected List<RegistroTomaDTO> doInBackground() {
+                //Ejecución de hilo secundario
+                RegistroTomaDAO dao = new RegistroTomaDAO();
+                return dao.obtenerTodasLasTomas();
+            }
+
+            @Override
+            protected void done() {
+                //Esto se ejecuta en el hilo de la UI (EDT) cuando doInBackground termina
+                try {
+                    List<RegistroTomaDTO> listaTomas = get();
+                    pnlHoy.removeAll(); //Limpiar el panel antes de pintar
+
+                    for (RegistroTomaDTO dto : listaTomas) {
+                        Medicamento tarjeta = new Medicamento();
+                        
+                        //Inyección de datos
+                        tarjeta.setIdRegistroToma(dto.getIdRegistroToma());
+                        tarjeta.setNombreMedicamento(dto.getNombreMedicamento());
+                        tarjeta.setDosis(dto.getDosis());
+                        tarjeta.setHora(dto.getHoraProgramada());
+                        tarjeta.setEstado(dto.getEstado());
+
+                        //Escuchar si se pulsa un botón en la tarjeta
+                        tarjeta.addPropertyChangeListener(Medicamento.PROP_ESTADO, evt -> {
+                            String nuevoEstado = (String) evt.getNewValue();
+                            actualizarEstadoEnBD(tarjeta.getIdRegistroToma(), nuevoEstado);
+                        });
+
+                        //Añadir la tarjeta al panel de la ventana
+                        pnlHoy.add(tarjeta);
+                    }
+                    
+                    //Refrescar el panel para ver las nuevas tarjetas
+                    pnlHoy.revalidate();
+                    pnlHoy.repaint();
+
+                } catch (Exception e) {
+                    System.err.println("Error al cargar las tomas: " + e.getMessage());
+                }
+            }
+        };
+        worker.execute(); //Arranque del worker
+    }
+
+    /**
+     * Actualiza el estado de la toma en la base de datos en segundo plano.
+     * 
+     * @param idRegistro el ID único de la toma.
+     * @param nuevoEstado el nuevo estado a guardar.
+     */
+    private void actualizarEstadoEnBD(String idRegistro, String nuevoEstado) {
+        SwingWorker<Boolean, Void> worker = new SwingWorker<Boolean, Void>() {
+            @Override
+            protected Boolean doInBackground() {
+                RegistroTomaDAO dao = new RegistroTomaDAO();
+                return dao.actualizarEstadoToma(idRegistro, nuevoEstado);
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    if (get()) {
+                        System.out.println("Interfaz y Base de Datos sincronizadas.");
+                    } else {
+                        System.err.println("Error al guardar en la BD.");
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        };
+        worker.execute();
+    }
+
 }
