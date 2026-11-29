@@ -36,10 +36,10 @@ class MedicamentoBeanInfo : SimpleBeanInfo() {
     override fun getPropertyDescriptors(): Array<PropertyDescriptor> {
         return try {
             val propNombre = PropertyDescriptor(
-                "nombreMedicamento",
+                "nombre",
                 Medicamento::class.java,
-                "getNombreMedicamento",
-                "setNombreMedicamento"
+                "getNombre",
+                "setNombre"
             ).apply {
                 displayName = "Nombre del Fármaco"
                 isPreferred = true
