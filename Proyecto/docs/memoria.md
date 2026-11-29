@@ -888,27 +888,61 @@ Para dar respuesta a los riesgos evaluados en el proyecto **Tempomedic**, se est
 ![matrizGestionDeRiesgos](img/matrizGestionDeRiesgos.png)
 
 
-## 3. PLANIFICACIÓN Y GESTIÓN DEL PROYECTO
+## 3. Planificación y Gestión del Proyecto — Sprint 3 (Tempomedic)
 
 ### 3.1. Metodología de desarrollo empleada
 
-### 3.2. Organización del equipo y reparto de responsabilidades
+Para llevar a cabo el **Sprint 3** de **Tempomedic**, el equipo ha utilizado una combinación de dos metodologías: **Scrum** y **Waterfall (Cascada)**, un enfoque conocido como **Water-Scrum-Fall**. 
 
-### 3.3. Roles del proyecto
+De esta forma, unimos lo mejor de cada una:
+* **Scrum (para organizarnos como equipo):** Nos permite repartir las tareas de forma flexible, revisar cómo vamos avanzando cada pocos días y solucionar rápido cualquier problema que surja.
+* **Waterfall o Cascada (para programar los componentes):** Nos obliga a seguir unos pasos ordenados al crear cada elemento de la interfaz (`Correo`, `Fecha`, `Hora`, `Password`, `Pin`, `BuscadorCentro` y `Medicamento`). Así, no pasamos al siguiente paso hasta que el anterior esté terminado y probado, evitando errores y tener que rehacer trabajo.
 
-### 3.4. Plan de trabajo
+---
 
-### 3.5. Cronograma e hitos
+### 3.2. Operativa de trabajo (SCRUM)
 
-### 3.6. Estimación de recursos
+Durante el **Sprint 3**, el equipo se organiza siguiendo las normas y roles básicos de Scrum adaptados a nuestro calendario de trabajo:
 
-### 3.7. Presupuesto estimado
+#### Roles del equipo
+* **Product Owner:** Es quien define qué necesita la aplicación Tempomedic, decide qué tareas son más importantes y comprueba al final que cada componente funcione como se esperaba.
+* **Scrum Master:** Se encarga de organizar el tablero de tareas, controlar que se respete la forma de trabajo, ayudar a resolver bloqueos y vigilar que el código y la documentación estén bien hechos.
+* **Equipo de Desarrollo (Development Team):** Somos los encargados de diseñar, programar en Kotlin/Swing los componentes visuales, preparar sus archivos de configuración (`BeanInfo`) y comprobar que todo funcione correctamente.
 
-### 3.8. Gestión de riesgos
+#### Herramientas y seguimiento
+* **Lista de tareas (Backlog):** Todas las tareas del sprint están anotadas y ordenadas en el tablero del proyecto, indicando qué hay que hacer, quién es el responsable de cada parte y en qué estado se encuentra (pendiente, en curso o terminada).
+* **Resultado del Sprint (Incremento):** Al terminar el Sprint 3, entregamos todos los componentes visuales listos, probados y preparados para usarse en las pantallas principales de Tempomedic.
 
-### 3.9. Herramientas de comunicación, coordinación y seguimiento
+#### Reuniones del Sprint 3
+| Reunión | Cuándo se hace | Para qué sirve en Tempomedic |
+| :--- | :--- | :--- |
+| **Sprint Planning** | Al empezar el Sprint | Repartimos los componentes entre los miembros del equipo, calculamos cuánto tiempo llevará cada uno y decidimos el orden en que hay que hacerlos. |
+| **Daily Scrum** | Seguimiento periódico | Hacemos una puesta en común rápida para contar qué hemos hecho, qué vamos a hacer y si estamos atascados con algún fallo de código. |
+| **Sprint Review** | Al terminar el trabajo técnico | Enseñamos los componentes funcionando (validación de textos, colores de error, botones de medicamentos, etc.) para comprobar que cumplen lo pedido. |
+| **Sprint Retrospective** | Al cerrar el Sprint | Revisamos qué ha ido bien y qué podemos mejorar en la forma de organizarnos para el próximo sprint. |
 
-### 3.10. Gestión de versiones y repositorio de código
+---
+
+### 3.3. Desarrollo técnico interno (Modelo Waterfall / Cascada)
+
+Dentro del Sprint 3, cada componente visual se programa siguiendo un modelo en **Cascada (Waterfall)**, es decir, paso a paso y en un orden fijo que no se puede saltar:
+
+1. **Paso 1 — Diseño del componente:**
+   Antes de escribir código, decidimos cómo se va a ver el componente (colores, letra, bordes, texto de ayuda) y qué reglas debe cumplir (por ejemplo, que la fecha tenga formato `dd/mm/aaaa`, la hora `HH:mm` o la contraseña al menos 6 caracteres).
+2. **Paso 2 — Programación de la base y sus propiedades:**
+   Creamos la clase visual en Kotlin/Swing y definimos sus datos principales (como el texto del correo, la fecha, la hora o el estado del medicamento) junto con sus métodos para leerlos y cambiarlos.
+3. **Paso 3 — Eventos y avisos (Listeners):**
+   Una vez creada la parte visual, programamos los eventos que detectan lo que hace el usuario (escribir, pulsar un botón o salir de un campo) y avisan al resto de la aplicación de que algo ha cambiado, sin mezclar aquí la lógica interna del programa.
+4. **Paso 4 — Configuración visual (`BeanInfo`):**
+   Creamos los archivos descriptores (`*BeanInfo`) para que herramientas de diseño visual como NetBeans reconozcan nuestros componentes y muestren sus propiedades de forma clara.
+5. **Paso 5 — Pruebas y documentación:**
+   Probamos cada componente por separado para asegurarnos de que no falla, comprobamos que envía bien los avisos y dejamos todo explicado en la documentación del proyecto.
+
+#### ¿Por qué usamos Waterfall?
+Aplicar este orden paso a paso tiene tres ventajas claras para nuestro proyecto:
+* **Un paso depende del anterior:** No se pueden programar los eventos de validación (Paso 3) si todavía no hemos creado las cajas de texto ni sus propiedades (Paso 2).
+* **Código más limpio y ordenado:** Al separar el diseño visual de los eventos, evitamos mezclar el aspecto de la pantalla con el funcionamiento interno de la aplicación.
+* **Evita errores de integración:** Al dejar cerrados y probados los nombres de las propiedades antes de crear los archivos `BeanInfo`, nos aseguramos de que los componentes encajen sin fallos en las pantallas finales de Tempomedic.
 
 ## 4. ANÁLISIS DE REQUISITOS
 
