@@ -91,7 +91,7 @@ Java - Swing - NetBeans Matisse - MVC - salud digital - Health - recordatorios d
     - [5.5.1. Autenticación y autorización](#551-autenticación-y-autorización)
     - [5.5.2. Protección de datos](#552-protección-de-datos)
     - [5.5.3. Gestión de errores y validaciones](#553-gestión-de-errores-y-validaciones)
-  - [5.6. Diseño de integraciones y APIs externas](#56-diseño-de-integraciones-y-apis-externas)
+  - [5.6. Diseño de integraciones y s externas](#56-diseño-de-integraciones-y-s-externas)
 - [6. DESARROLLO E IMPLEMENTACIÓN](#6-desarrollo-e-implementación)
   - [6.1. Tecnologías, lenguajes y frameworks utilizados](#61-tecnologías-lenguajes-y-frameworks-utilizados)
   - [6.6. Implementación de la interfaz de usuario](#66-implementación-de-la-interfaz-de-usuario)
@@ -154,7 +154,7 @@ Para definir el alcance de la app, lo ideal es estructurarla en tres fases que v
 
 - Primera fase: recopilar la información de los usuarios. Una vez completado, desarrollar un programa de recordatorios de medicación con notificaciones, alarmas o registros de tomas. Posibilidad de asociarlo a aplicaciones nativas del móvil como Apple Calendar o Google.
 - Segunda fase: fidelizar a los usuarios sin complicar en exceso la tecnología. Aquí se incluye el control de inventario de pastillas para avisar cuando toque ir a la farmacia, la opción de gestionar perfiles de familiares dependientes, el guardado de fotos de recetas o informes médicos y la generación de un PDF con el historial de tomas para enseñárselo al médico (opcional).
-- Tercera fase: se intentará conectar la app con bases de datos oficiales de medicamentos para buscar la medicina y detectar interacciones entre ellos. Poder integrar APIS con clínicas para reservar citas desde la app y añadir seguimiento de la medicación.
+- Tercera fase: se intentará conectar la app con bases de datos oficiales de medicamentos para buscar la medicina y detectar interacciones entre ellos. Poder integrar S con clínicas para reservar citas desde la app y añadir seguimiento de la medicación.
 
 Los medicamentos tienen que estar protegidos legalmente por la normativa RGPD.
 
@@ -200,7 +200,7 @@ En segundo lugar, limitaciones del sistema:
 En tercer lugar, exclusiones del proyecto que están fuera de su alcance:
 
 - Asistencia médica: no se proporciona diagnóstico ni asesoramiento
-- Integración externa: sin conexión a historial clínico oficiales, APIS de salud pública.
+- Integración externa: sin conexión a historial clínico oficiales, S de salud pública.
 - Hardware y comercio: sin soporte para un pastillero inteligente ni gestión de compra/envío de medicamentos.
 - Urgencias: no incluye botones de pánico ni protocolos de emergencia médica.
 
@@ -567,7 +567,7 @@ La elección del *stack* se ha realizado priorizando la robustez, el conocimient
 
 - **Equipos de desarrollo:** ordenadores personales con Windows/Linux, 8GB de RAM mínimo (recomendado 16GB) y JDK instalado.
 - **Equipos cliente (Prototipo actual):** cualquier equipo de escritorio con JRE instalado. Al ser Swing, el consumo de recursos es bajo, lo que garantiza su funcionamiento en equipos antiguos de centros de salud o de usuarios finales.
-- **Equipos cliente (Producto final):** dispositivos móviles con Android 8.0 o superior (API 26+), garantizando cobertura para más del 90% de los dispositivos del mercado.
+- **Equipos cliente (Producto final):** dispositivos móviles con Android 8.0 o superior ( 26+), garantizando cobertura para más del 90% de los dispositivos del mercado.
 
 ##### 2.5.2.3 Curva de aprendizaje y madurez técnica
 
@@ -601,7 +601,7 @@ El desarrollo de Tempomedic es **técnicamente viable**. El uso de Java, Swing y
 
 Antes conviene decidir que debe demostrar el siguiente desembolso: problema existente, solución, integración viable, que un cliente pagará o que el servicio pueda crecer sin desbordar la operación. Cuando estás preguntas ya están resuelta, se pasa a una propuesta verificable. 
 
-En primer lugar se utilizaría la autofinanciación. Permite decidir con rapidez y conservar el control ya que es adecuada para entrevistas, definición de producto, prototipo o prueba técnica acotada. El error que tiene es que aparece cuando se usa el ahorro personal para construir durante meses sin una condición clara de continuidad. 
+En primer lugar se utilizaría la autofinanciación. Permite decidir con rdez y conservar el control ya que es adecuada para entrevistas, definición de producto, prototipo o prueba técnica acotada. El error que tiene es que aparece cuando se usa el ahorro personal para construir durante meses sin una condición clara de continuidad. 
 
 Una ayuda puede financiar innovación sin diluir la participación de los fundadores, pero no tidas las aplicaciones son proyectos subvencionables. 
 
@@ -658,7 +658,7 @@ Amortización mensual por equipo = Valor medio del equipo (800 €)/48 meses = 1
 ##### Suscripciones a Servicios Cloud
 Siguiendo los principios de Privacy by Design e inclusión local, la versión actual de Tempomedic almacena los datos de salud de forma 100% local en el dispositivo del usuario. 
 
-* **Servidores backend (BBDD / API Cloud):** **0,00 €** (No requiere infraestructura de pago en la nube en esta fase).
+* **Servidores backend (BBDD /  Cloud):** **0,00 €** (No requiere infraestructura de pago en la nube en esta fase).
 * **Hosting y Dominio Web Informativo (Soporte RGPD):** Registro de dominio `.es` y servidor estático básico para publicar la política de privacidad obligatoria y dar soporte técnico **36,00 €/año**.
 
 ##### Certificados Digitales y Firma de Código
@@ -944,6 +944,87 @@ Aplicar este orden paso a paso tiene tres ventajas claras para nuestro proyecto:
 * **Código más limpio y ordenado:** Al separar el diseño visual de los eventos, evitamos mezclar el aspecto de la pantalla con el funcionamiento interno de la aplicación.
 * **Evita errores de integración:** Al dejar cerrados y probados los nombres de las propiedades antes de crear los archivos `BeanInfo`, nos aseguramos de que los componentes encajen sin fallos en las pantallas finales de Tempomedic.
 
+## Especificación y API pública de TarjetaToma
+
+### 1. Propósito
+
+Componente visual que representa una toma de medicación en la vista `Hoy` y permite marcarla como tomada, pospuesta u omitida.
+
+No accede a repositorio ni base de datos: muestra datos, captura la interacción y notifica al exterior. El controlador persiste.
+
+### 2. Anatomía
+
+- Título: `<medicamento> <dosis> - <hora>` (ej. Paracetamol 650 mg - 14:00)
+- Estado: texto con color representativo
+- Tres botones: Tomada · Posponer · Omitida
+
+### 3. Estados (enum EstadoToma)
+
+| Estado | Texto | Color texto | Ratio sobre `#BAD1D9` |
+| --- | --- | --- | --- |
+| PENDIENTE | Pendiente | `#8F3E00` | 4,9:1 |
+| TOMADA | Tomada | `#16642A` | 5,2:1 |
+| POSPUESTA | Pospuesta | `#5B2C83` | 6,2:1 |
+| OMITIDA | Omitida | `#A80004` | 5,0:1 |
+
+Cálculo verificado con [WebAIM](https://webaim.org/resources/contrastchecker/).
+
+### 4. Declaración de clase
+`TarjetaToma extends JPanel implements Serializable`
+Paquete: [COMPLETAR]
+
+### 5. Constructores
+
+| Firma | Nota |
+| --- | --- |
+| `public TarjetaToma()` | Obligatorio JavaBean. Estado inicial PENDIENTE |
+| `public TarjetaToma(String medicamento, String hora, EstadoToma estado)` | Opcional, para uso desde código |
+
+### 6. Propiedades
+
+| Propiedad | Tipo | Por defecto | Getter / Setter | Bound |
+| --- | --- | --- | --- | --- |
+| medicamento | String | "Medicamento" | getMedicamento / setMedicamento | Sí |
+| dosis | String | "" | getDosis / setDosis | Sí |
+| hora | String ("HH:mm") | "00:00" | getHora / setHora | Sí |
+| estado | EstadoToma | PENDIENTE | getEstado / setEstado | Sí |
+| tamanoTexto | TamanoTexto (NORMAL, GRANDE, MUY_GRANDE) | NORMAL | getTamanoTexto / setTamanoTexto | Sí |
+| textoEstado | String | derivado de estado | getTextoEstado (solo lectura) | No |
+
+Decisión: `hora` es String porque el panel Properties de Matisse no ofrece editor para LocalTime. Validación de formato en el setter.
+
+### 7. Eventos
+
+- `addActionListener` / `removeActionListener`: se dispara al pulsar un botón.
+- `addPropertyChangeListener` / `removePropertyChangeListener`
+  (PropertyChangeSupport): notifica cambios de propiedades.
+
+| Botón | Estado resultante | actionCommand |
+| --- | --- | --- |
+| Tomada | TOMADA | "TOMADA" |
+| Posponer | POSPUESTA | "POSPONER" |
+| Omitida | OMITIDA | "OMITIDA" |
+
+Flujo al pulsar: la tarjeta ejecuta `setEstado(...)` -> se dispara el `PropertyChangeEvent` de "estado" -> se dispara el `ActionEvent`.
+
+Tras pulsar, los botones siguen activos según cuál pulses: 
+Si pulsas `Tomada` los botones desaparecen, en los otros casos no.
+
+### 8. Accesibilidad
+
+- Objetivo WCAG 2.2 AA y UNE-EN 301 549.
+- Estado siempre con texto. Contraste ≥ 4,5:1 en texto; borde de botones ≥ 3:1.
+- Navegación por teclado (Tab, Enter, Espacio, Esc) con foco visible.
+- AccessibleContext: `Paracetamol 650 mg, 14:00, Pendiente`.
+- Botones de altura amplia; texto escalable (Normal, Grande, Muy grande).
+
+### 9. Cumplimiento JavaBean
+
+- [x] Constructor público sin argumentos
+- [x] Serializable
+- [x] Getters/setters con convención get/set/is
+- [x] Propiedades bound con PropertyChangeSupport
+
 ## 4. ANÁLISIS DE REQUISITOS
 
 ### 4.1. Identificación de usuarios y perfiles
@@ -1000,7 +1081,7 @@ Aplicar este orden paso a paso tiene tres ventajas claras para nuestro proyecto:
 
 #### 5.5.3. Gestión de errores y validaciones
 
-### 5.6. Diseño de integraciones y APIs externas
+### 5.6. Diseño de integraciones y s externas
 
 ## 6. DESARROLLO E IMPLEMENTACIÓN
 
@@ -1011,7 +1092,7 @@ Aplicar este orden paso a paso tiene tres ventajas claras para nuestro proyecto:
 
 ## REFERENCIAS
 
-[1] Centro FP Superior Campus Cámara Comercio Sevilla, *Guía Didáctica AEE Sprint Review 02: Análisis del Contexto y Viabilidad (Capítulo II)*, Módulo 0492 Proyecto Intermodular, Sevilla, España, 2026.
+[1] Centro FP Superior Campus Cámara Comercio Sevilla, *Guía Didáctica AEE Sprint Review 02: Análisis del Contexto y Viabilidad (Ctulo II)*, Módulo 0492 Proyecto Intermodular, Sevilla, España, 2026.
 
 [2] Comunidad de Madrid, "La Tarjeta Sanitaria Virtual alcanza cerca de 57 millones de accesos en 2025" *Nota de Prensa Institucional*, Madrid, España, 2025, <https://www.telemadrid.es/noticias/madrid/La-Tarjeta-Sanitaria-Virtual-supera-los-57-millones-de-accesos-en-Madrid-en-2025-0-2847015272--20251226071127.html>.
 
