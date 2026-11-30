@@ -165,3 +165,47 @@ var pin: String = ""
 * **Estrategia de filtrado de entrada:**
   * **Problema:** `Hora`, `Fecha` y `Correo` usan `AbstractDocument.DocumentFilter`, `Pin` usa `KeyListener` y `VerificarPassword` usa `DocumentListener`.
   * **Solución:** Estandarizar `DocumentFilter` en todos los componentes que restringen caracteres de entrada para cubrir tanto teclado como portapapeles.
+
+## Arquitectura y Stack Tecnológico
+
+| Tecnología / Herramienta | Versión / Detalle | Función en el proyecto |
+| :--- | :--- | :--- |
+| **Lenguaje** | Kotlin (JVM Target 11) | Implementación de componentes, descriptores `BeanInfo` y tests unitarios. |
+| **Framework UI** | Java Swing / AWT | Herencia de `JTextField`, `JPasswordField` y `JPanel` con soporte `Serializable`. |
+| **Estándar JavaBeans** | `java.beans.SimpleBeanInfo` | Introspección, descripción de propiedades y notificación con `PropertyChangeSupport`. |
+| **Sistema de Build** | Gradle (Kotlin DSL) | Gestión de dependencias, empaquetado JAR y automatización de tareas. |
+| **Documentación** | JetBrains Dokka (`dokkaJavadoc`) | Generación automática de documentación HTML en formato JavaDoc estándar. |
+| **Testing** | JUnit 4 (`4.13.2`) | Verificación unitaria de estados iniciales, filtros de entrada, validaciones y eventos. |
+
+### Estructura del Proyecto
+
+```text
+LibreriaComponentesMovilTempomedic/
+├── build.gradle.kts                          # Configuración de compilación, JAR, Dokka y JUnit
+├── settings.gradle.kts                       # Nombre del proyecto y repositorios
+├── src/
+│   ├── main/kotlin/com/tempomedic/componentes/
+│   │   ├── BuscadorCentro.kt                 # Componente compuesto de búsqueda de centros
+│   │   ├── BuscadorCentroBeanInfo.kt         # Descriptor JavaBean de BuscadorCentro
+│   │   ├── Correo.kt                         # Campo de texto con validación de email
+│   │   ├── CorreoBeanInfo.kt                 # Descriptor JavaBean de Correo
+│   │   ├── Fecha.kt                          # Campo de texto con autoformateo dd/mm/aaaa
+│   │   ├── FechaBeanInfo.kt                  # Descriptor JavaBean de Fecha
+│   │   ├── Hora.kt                           # Campo de texto con autoformateo HH:mm
+│   │   ├── HoraBeanInfo.kt                   # Descriptor JavaBean de Hora
+│   │   ├── Medicamento.kt                    # Tarjeta visual de medicación con semáforo de estado
+│   │   ├── MedicamentoBeanInfo.kt            # Descriptor JavaBean de Medicamento
+│   │   ├── Password.kt                       # Campo de contraseña con botón mostrar/ocultar
+│   │   ├── PasswordBeanInfo.kt               # Descriptor JavaBean de Password
+│   │   ├── Pin.kt                            # Panel de 4 dígitos numéricos con salto de foco
+│   │   ├── PinBeanInfo.kt                    # Descriptor JavaBean de Pin
+│   │   ├── VerificarPassword.kt              # Validación cruzada de coincidencia de contraseñas
+│   │   └── VerificarPasswordBeanInfo.kt      # Descriptor JavaBean de VerificarPassword
+│   └── test/kotlin/com/tempomedic/componentes/
+│       └── *Test.kt                          # Suite de pruebas unitarias JUnit 4
+└── build/
+    ├── libs/
+    │   ├── TempoMedicComponentes-1.0.0.jar          # Artefacto principal para NetBeans Matisse
+    │   └── TempoMedicComponentes-1.0.0-javadoc.jar  # Documentación JavaDoc empaquetada
+    ├── dokka/javadoc/index.html                     # Documentación técnica navegable en web
+    └── reports/tests/test/index.html                # Informe HTML de ejecución de tests
