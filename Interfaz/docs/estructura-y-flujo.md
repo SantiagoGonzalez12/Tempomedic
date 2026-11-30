@@ -35,8 +35,6 @@ A continuación se documentan los atajos implementados en el sistema:
 | `Ctrl + 2` | Ir a "Medicamentos" | Global (Navegación) |
 | `Ctrl + 3` | Ir a "Citas" | Global (Navegación) |
 | `Ctrl + 4` | Ir a "Ajustes" | Global (Navegación) |
-| `Ctrl + N` | Abrir formulario de "Nuevo medicamento" | Vista Medicamentos |
-| `Ctrl + P` | Abrir formulario de "Pedir cita" | Vista Citas |
 | `Enter` | Confirmar acción principal (Guardar, Iniciar sesión) | Formularios y Diálogos |
 | `Esc` | Cancelar / Cerrar ventana actual | Formularios y Diálogos |
 
