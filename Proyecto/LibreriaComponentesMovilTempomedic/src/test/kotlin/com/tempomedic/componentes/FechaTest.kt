@@ -1,6 +1,7 @@
 package com.tempomedic.componentes
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import java.awt.Color
@@ -112,4 +113,57 @@ class FechaTest {
 
         // Intentar añadir más dígitos más allá de los 10 caracteres
         doc.insertString(doc.length, "99", null)
-        assert
+        assertEquals("15/08/2026", campoFecha.text)
+    }
+
+    /**
+     * Comprueba que una fecha válida y dentro del rango permitido (1900-2100)
+     * se guarda en la propiedad y restaura el color de fondo normal.
+     */
+    @Test
+    fun validarFecha_fechaValida_guardaPropiedadYRestauraFondo() {
+        simularGanarFoco()
+        campoFecha.text = "29/02/2024" // Año bisiesto válido
+        simularPerderFoco()
+
+        assertEquals("29/02/2024", campoFecha.fecha)
+        assertEquals(colorFondo, campoFecha.background)
+    }
+
+    /**
+     * Verifica que fechas inexistentes en el calendario (31 de febrero, 29 de febrero
+     * en año no bisiesto) o fuera del rango de años marcan error visual y limpian la propiedad.
+     */
+    @Test
+    fun validarFecha_fechasInvalidasOFueraDeRango_marcaErrorYLimpiaPropiedad() {
+        val fechasInvalidas = listOf("31/02/2026", "29/02/2026", "32/01/2026", "10/13/2026", "10/05/1899", "10/05/2101")
+
+        for (invalida in fechasInvalidas) {
+            simularGanarFoco()
+            campoFecha.text = invalida
+            simularPerderFoco()
+
+            assertEquals("", campoFecha.fecha)
+            assertEquals(colorError, campoFecha.background)
+        }
+    }
+
+    /**
+     * Comprueba que asignar la fecha mediante [Fecha.fecha] actualiza la vista
+     * y dispara el evento `PropertyChangeListener`.
+     */
+    @Test
+    fun propiedadFecha_alAsignarse_actualizaVistaYNotificaCambio() {
+        var notificado = false
+
+        campoFecha.addPropertyChangeListener(Fecha.PROP_FECHA) {
+            notificado = true
+        }
+
+        campoFecha.fecha = "01/01/2026"
+
+        assertTrue(notificado)
+        assertEquals("01/01/2026", campoFecha.text)
+        assertEquals(colorFondo, campoFecha.background)
+    }
+}

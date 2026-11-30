@@ -1,6 +1,7 @@
 package com.tempomedic.componentes
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import java.awt.Color
@@ -135,4 +136,57 @@ class HoraTest {
         simularGanarFoco()
         campoHora.text = "00:00"
         simularPerderFoco()
-        assert
+        assertEquals("00:00", campoHora.hora)
+        assertEquals(colorFondo, campoHora.background)
+
+        simularGanarFoco()
+        campoHora.text = "23:59"
+        simularPerderFoco()
+        assertEquals("23:59", campoHora.hora)
+        assertEquals(colorFondo, campoHora.background)
+
+        simularGanarFoco()
+        campoHora.text = "8:05"
+        simularPerderFoco()
+        assertEquals("08:05", campoHora.hora)
+        assertEquals("08:05", campoHora.text)
+        assertEquals(colorFondo, campoHora.background)
+    }
+
+    /**
+     * Comprueba que horas fuera de rango (24:00, 12:60) o con formato incompleto
+     * marcan error visual y limpian la propiedad [Hora.hora].
+     */
+    @Test
+    fun validarYFormatear_horasInvalidas_marcaErrorYLimpiaPropiedad() {
+        val horasInvalidas = listOf("24:00", "12:60", "99:99", "12:")
+
+        for (invalida in horasInvalidas) {
+            simularGanarFoco()
+            campoHora.text = invalida
+            simularPerderFoco()
+
+            assertEquals("", campoHora.hora)
+            assertEquals(colorError, campoHora.background)
+        }
+    }
+
+    /**
+     * Verifica que asignar la hora mediante [Hora.hora] actualiza la vista
+     * y dispara `PropertyChangeListener`.
+     */
+    @Test
+    fun propiedadHora_alAsignarse_actualizaVistaYNotificaCambio() {
+        var notificado = false
+
+        campoHora.addPropertyChangeListener(Hora.PROP_HORA) {
+            notificado = true
+        }
+
+        campoHora.hora = "18:30"
+
+        assertTrue(notificado)
+        assertEquals("18:30", campoHora.text)
+        assertEquals(colorFondo, campoHora.background)
+    }
+}

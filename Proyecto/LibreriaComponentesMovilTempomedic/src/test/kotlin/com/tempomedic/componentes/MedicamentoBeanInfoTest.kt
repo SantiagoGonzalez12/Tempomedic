@@ -6,6 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import java.beans.Introspector
+import java.beans.PropertyDescriptor
 
 /**
  * Pruebas unitarias para la clase descriptora [MedicamentoBeanInfo].
@@ -52,7 +53,7 @@ class MedicamentoBeanInfoTest {
      */
     @Test
     fun getPropertyDescriptors_gestionaIntrospeccionDePropiedades() {
-        val propiedades = beanInfo.propertyDescriptors
+        val propiedades: Array<PropertyDescriptor>? = beanInfo.propertyDescriptors
 
         if (propiedades != null) {
             assertTrue(propiedades.any { it.name == "dosis" })

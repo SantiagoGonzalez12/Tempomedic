@@ -1,6 +1,7 @@
 package com.tempomedic.componentes
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import java.awt.Color
@@ -115,4 +116,49 @@ class CorreoTest {
         simularPerderFoco()
 
         assertEquals("user.name+test_01@hospital.andalucia.gob.es", campoCorreo.correo)
-        assertEquals(colorFondo, campoCorreo
+        assertEquals(colorFondo, campoCorreo.background)
+    }
+
+    /**
+     * Verifica que formatos de correo inválidos (sin arroba, sin dominio o sin TLD)
+     * marcan el campo en color rojo de error y limpian la propiedad [Correo.correo].
+     */
+    @Test
+    fun validarCorreo_formatoInvalido_marcaColorErrorYLimpiaPropiedad() {
+        val correosInvalidos = listOf("usuario.sin.arroba", "usuario@", "usuario@dominio", "@dominio.com")
+
+        for (invalido in correosInvalidos) {
+            simularGanarFoco()
+            campoCorreo.text = invalido
+            simularPerderFoco()
+
+            assertEquals("", campoCorreo.correo)
+            assertEquals(colorError, campoCorreo.background)
+        }
+    }
+
+    /**
+     * Comprueba que asignar el correo programáticamente mediante [Correo.correo]
+     * actualiza el texto visual, restaura el fondo y dispara `PropertyChangeListener`.
+     */
+    @Test
+    fun propiedadCorreo_alAsignarse_actualizaVistaYNotificaCambio() {
+        var eventoDisparado = false
+        var valorAnterior: Any? = null
+        var valorNuevo: Any? = null
+
+        campoCorreo.addPropertyChangeListener(Correo.PROP_CORREO) { evt ->
+            eventoDisparado = true
+            valorAnterior = evt.oldValue
+            valorNuevo = evt.newValue
+        }
+
+        campoCorreo.correo = "admin@tempomedic.com"
+
+        assertTrue(eventoDisparado)
+        assertEquals("", valorAnterior)
+        assertEquals("admin@tempomedic.com", valorNuevo)
+        assertEquals("admin@tempomedic.com", campoCorreo.text)
+        assertEquals(colorFondo, campoCorreo.background)
+    }
+}

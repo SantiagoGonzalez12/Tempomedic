@@ -43,6 +43,9 @@ class BuscadorCentro : JPanel(), Serializable {
     /** Modelo de datos que contiene todos los centros. */
     private lateinit var modeloLista: DefaultListModel<String>
 
+    /** Bandera interna para evitar bucles recursivos entre DocumentListener y ListSelectionListener. */
+    private var actualizandoInternamente = false
+
     /** Array con los centros por defecto. */
     private val centrosPorDefecto = arrayOf(
         "Hospital Virgen del Rocío",
@@ -61,13 +64,19 @@ class BuscadorCentro : JPanel(), Serializable {
             val anterior = field
             field = value
 
-            if (value != null) {
-                txtBusqueda.text = value
-                // Intentamos seleccionarlo en la lista si existe
-                listaCentros.setSelectedValue(value, true)
-            } else {
-                txtBusqueda.text = ""
-                listaCentros.clearSelection()
+            if (!actualizandoInternamente) {
+                actualizandoInternamente = true
+                try {
+                    if (value != null) {
+                        txtBusqueda.text = value
+                        listaCentros.setSelectedValue(value, true)
+                    } else {
+                        txtBusqueda.text = ""
+                        listaCentros.clearSelection()
+                    }
+                } finally {
+                    actualizandoInternamente = false
+                }
             }
 
             firePropertyChange(PROP_CENTRO_SELECCIONADO, anterior, value)
@@ -84,7 +93,6 @@ class BuscadorCentro : JPanel(), Serializable {
         layout = BorderLayout(0, 5) // 5px de separación entre campo y lista
         isOpaque = false // Hereda el color de fondo del contenedor padre
 
-        // Configuraciones
         // Campo de texto
         txtBusqueda = JTextField().apply {
             background = COLOR_FONDO
@@ -119,21 +127,29 @@ class BuscadorCentro : JPanel(), Serializable {
         // Eventos
         // Filtración en tiempo real
         txtBusqueda.document.addDocumentListener(object : DocumentListener {
-            override fun insertUpdate(e: DocumentEvent) = filtrarLista()
-            override fun removeUpdate(e: DocumentEvent) = filtrarLista()
-            override fun changedUpdate(e: DocumentEvent) = filtrarLista()
+            override fun insertUpdate(e: DocumentEvent) {
+                if (!actualizandoInternamente) filtrarLista()
+            }
+            override fun removeUpdate(e: DocumentEvent) {
+                if (!actualizandoInternamente) filtrarLista()
+            }
+            override fun changedUpdate(e: DocumentEvent) {
+                if (!actualizandoInternamente) filtrarLista()
+            }
         })
 
-        // Selección de lista (SAM conversion / lambda)
+        // Selección de lista
         listaCentros.addListSelectionListener { e ->
-            if (!e.valueIsAdjusting) {
+            if (!e.valueIsAdjusting && !actualizandoInternamente) {
                 val seleccionado = listaCentros.selectedValue
                 if (seleccionado != null) {
-                    txtBusqueda.text = seleccionado
-                    // Notificar cambio a Matisse
-                    val anterior = centroSeleccionado
+                    actualizandoInternamente = true
+                    try {
+                        txtBusqueda.text = seleccionado
+                    } finally {
+                        actualizandoInternamente = false
+                    }
                     centroSeleccionado = seleccionado
-                    firePropertyChange(PROP_CENTRO_SELECCIONADO, anterior, centroSeleccionado)
                 }
             }
         }
@@ -155,9 +171,18 @@ class BuscadorCentro : JPanel(), Serializable {
 
         filtrados.forEach { modeloLista.addElement(it) }
 
-        // Si solo queda un elemento y coincide exactamente, se selecciona
+        // Si solo queda un elemento, se selecciona sin mutar el DocumentListener activo
         if (modeloLista.size == 1) {
-            listaCentros.selectedIndex = 0
+            actualizandoInternamente = true
+            try {
+                listaCentros.selectedIndex = 0
+                val unico = modeloLista.getElementAt(0)
+                val anterior = centroSeleccionado
+                centroSeleccionado = unico
+                firePropertyChange(PROP_CENTRO_SELECCIONADO, anterior, unico)
+            } finally {
+                actualizandoInternamente = false
+            }
         }
     }
 

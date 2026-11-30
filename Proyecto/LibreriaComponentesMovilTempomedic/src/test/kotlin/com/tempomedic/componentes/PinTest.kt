@@ -2,9 +2,11 @@ package com.tempomedic.componentes
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import java.awt.Color
+import java.awt.event.FocusEvent
 import java.awt.event.KeyEvent
 import javax.swing.JTextField
 
@@ -86,3 +88,89 @@ class PinTest {
             assertEquals("", caja.text)
             assertEquals(colorFondo, caja.background)
         }
+    }
+
+    /**
+     * Verifica que el filtro `keyTyped` consume (rechaza) cualquier carácter
+     * que no sea un dígito numérico y permite los dígitos del 0 al 9.
+     */
+    @Test
+    fun keyTyped_rechazaCaracteresNoNumericosYPermiteDigitos() {
+        val eventoLetra = simularKeyTyped(cajas[0], 'a')
+        val eventoSimbolo = simularKeyTyped(cajas[0], '@')
+        val eventoDigito = simularKeyTyped(cajas[0], '7')
+
+        assertTrue(eventoLetra.isConsumed)
+        assertTrue(eventoSimbolo.isConsumed)
+        assertFalse(eventoDigito.isConsumed)
+    }
+
+    /**
+     * Comprueba que al pulsar un nuevo dígito sobre una caja que ya contiene
+     * una cifra, la caja la reemplaza limpiamente sin concatenar dos dígitos.
+     */
+    @Test
+    fun keyTyped_conDigitoExistente_reemplazaElValorAnterior() {
+        cajas[0].text = "3"
+        simularKeyTyped(cajas[0], '9')
+
+        assertEquals("", cajas[0].text)
+    }
+
+    /**
+     * Verifica que al rellenar las 4 cajas con dígitos y disparar `keyReleased`,
+     * la propiedad [Pin.pin] reconstruye el código completo de 4 cifras.
+     */
+    @Test
+    fun keyReleased_alCompletarLasCuatroCajas_actualizaPropiedadPin() {
+        val digitos = listOf('4', '8', '1', '5')
+
+        digitos.forEachIndexed { indice, digito ->
+            cajas[indice].text = digito.toString()
+            simularKeyReleased(cajas[indice], KeyEvent.VK_0 + digito.digitToInt(), digito)
+        }
+
+        assertEquals("4815", campoPin.pin)
+    }
+
+    /**
+     * Comprueba los cambios visuales de foco en las cajas: blanco al ganar el foco
+     * y retorno al color azul claro al perderlo.
+     */
+    @Test
+    fun focusListeners_cambiaColorAlGanarYPerderFoco() {
+        val caja = cajas[1]
+
+        val eventoGained = FocusEvent(caja, FocusEvent.FOCUS_GAINED)
+        caja.focusListeners.forEach { it.focusGained(eventoGained) }
+        assertEquals(Color.WHITE, caja.background)
+
+        val eventoLost = FocusEvent(caja, FocusEvent.FOCUS_LOST)
+        caja.focusListeners.forEach { it.focusLost(eventoLost) }
+        assertEquals(colorFondo, caja.background)
+    }
+
+    /**
+     * Verifica que asignar el código mediante [Pin.pin] distribuye los dígitos
+     * en las 4 cajas (o las vacía si la cadena es vacía) y notifica el cambio.
+     */
+    @Test
+    fun propiedadPin_alAsignarse_distribuyeDigitosYNotificaCambio() {
+        var notificado = false
+
+        campoPin.addPropertyChangeListener(Pin.PROP_PIN) {
+            notificado = true
+        }
+
+        campoPin.pin = "9021"
+
+        assertTrue(notificado)
+        assertEquals("9", cajas[0].text)
+        assertEquals("0", cajas[1].text)
+        assertEquals("2", cajas[2].text)
+        assertEquals("1", cajas[3].text)
+
+        campoPin.pin = ""
+        cajas.forEach { assertEquals("", it.text) }
+    }
+}

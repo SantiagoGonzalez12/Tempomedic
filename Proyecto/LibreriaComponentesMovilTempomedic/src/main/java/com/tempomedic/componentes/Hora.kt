@@ -48,14 +48,20 @@ class Hora : JTextField(), Serializable {
     /** Indica si el campo está mostrando el texto por defecto. */
     private var textoPorDefecto: Boolean = true
 
+    /** Bandera para evitar que la validación borre el texto erróneo al limpiar la propiedad. */
+    private var actualizandoDesdeValidacion: Boolean = false
+
     /** Almacena la hora validada en formato HH:mm. */
     var hora: String? = ""
         set(value) {
             val horaAnterior = field
             field = value
-            val esVacio = value.isNullOrEmpty()
-            text = if (esVacio) TEXTO_POR_DEFECTO else value
-            textoPorDefecto = esVacio
+            if (!actualizandoDesdeValidacion) {
+                val esVacio = value.isNullOrEmpty()
+                text = if (esVacio) TEXTO_POR_DEFECTO else value
+                textoPorDefecto = esVacio
+                background = COLOR_FONDO
+            }
             firePropertyChange(PROP_HORA, horaAnterior, field)
         }
 
@@ -97,6 +103,12 @@ class Hora : JTextField(), Serializable {
                     val newText = currentText.substring(0, offset) + text +
                             currentText.substring(offset + length)
 
+                    // Permitir explícitamente restaurar el texto por defecto "--:--"
+                    if (newText == TEXTO_POR_DEFECTO) {
+                        super.replace(fb, offset, length, text, attrs)
+                        return
+                    }
+
                     // Permite números, ':' y un máximo de 5 caracteres
                     if (!REGEX_SOLO_NUMEROS_Y_PUNTOS.matches(newText) || newText.length > 5) {
                         return
@@ -130,10 +142,7 @@ class Hora : JTextField(), Serializable {
 
             override fun focusLost(e: FocusEvent) {
                 if (text.isEmpty() || text == TEXTO_POR_DEFECTO) {
-                    text = TEXTO_POR_DEFECTO
-                    textoPorDefecto = true
                     hora = ""
-                    background = COLOR_FONDO
                 } else {
                     validarYFormatear()
                 }
@@ -142,20 +151,23 @@ class Hora : JTextField(), Serializable {
     }
 
     /**
-     * Valida si la hora cumple el formato y notifica los cambios.
+     * Valida si la hora cumple el formato, normaliza a HH:mm y notifica los cambios.
      */
     private fun validarYFormatear() {
         val textoActual = text.trim()
 
         if (REGEX_HORA.matches(textoActual)) {
-            val horaAnterior = this.hora
-            this.hora = textoActual
+            val horaFormateada = textoActual.padStart(5, '0')
+            this.hora = horaFormateada
             background = COLOR_FONDO
-            firePropertyChange(PROP_HORA, horaAnterior, this.hora)
         } else {
             background = COLOR_ERROR
-            this.hora = ""
-            firePropertyChange(PROP_HORA, this.hora, "")
+            actualizandoDesdeValidacion = true
+            try {
+                this.hora = ""
+            } finally {
+                actualizandoDesdeValidacion = false
+            }
         }
 
         revalidate()
