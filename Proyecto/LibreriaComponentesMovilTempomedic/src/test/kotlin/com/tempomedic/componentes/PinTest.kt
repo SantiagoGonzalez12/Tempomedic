@@ -2,11 +2,9 @@ package com.tempomedic.componentes
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import java.awt.Color
-import java.awt.event.FocusEvent
 import java.awt.event.KeyEvent
 import javax.swing.JTextField
 

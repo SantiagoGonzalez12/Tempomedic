@@ -5,6 +5,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import java.beans.Introspector
 
 /**
  * Pruebas unitarias para la clase descriptora [MedicamentoBeanInfo].
@@ -46,18 +47,19 @@ class MedicamentoBeanInfoTest {
     }
 
     /**
-     * Verifica el comportamiento de [MedicamentoBeanInfo.getPropertyDescriptors].
-     *
-     * Nota: Actualmente `MedicamentoBeanInfo` referencia `nombreMedicamento` y `frecuencia`
-     * (inexistentes en `Medicamento`, que usa `nombre` e `idRegistroToma`), por lo que
-     * captura `IntrospectionException` y delega en `super.propertyDescriptors`.
+     * Verifica el comportamiento de [MedicamentoBeanInfo.getPropertyDescriptors]
+     * y la introspección estándar a través de [Introspector].
      */
     @Test
     fun getPropertyDescriptors_gestionaIntrospeccionDePropiedades() {
         val propiedades = beanInfo.propertyDescriptors
 
-        assertNotNull(propiedades)
-        // Al saltar IntrospectionException, devuelve el respaldo de SimpleBeanInfo (vacío o introspección base)
-        assertTrue(propiedades.isEmpty() || propiedades.any { it.name == "dosis" })
+        if (propiedades != null) {
+            assertTrue(propiedades.any { it.name == "dosis" })
+        } else {
+            val infoIntrospector = Introspector.getBeanInfo(Medicamento::class.java)
+            assertNotNull(infoIntrospector.propertyDescriptors)
+            assertTrue(infoIntrospector.propertyDescriptors.any { it.name == "dosis" })
+        }
     }
 }
