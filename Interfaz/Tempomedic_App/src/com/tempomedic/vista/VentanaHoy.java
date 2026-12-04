@@ -65,15 +65,7 @@ public class VentanaHoy extends javax.swing.JFrame {
         pnlHoy = new javax.swing.JPanel();
         lblFecha = new javax.swing.JLabel();
         lblMedicacionHoy = new javax.swing.JLabel();
-        pnlTarjetaToma1 = new javax.swing.JPanel();
-        lblTomaTitulo1 = new javax.swing.JLabel();
-        lblEstado1 = new javax.swing.JLabel();
-        btnTomada1 = new javax.swing.JButton();
-        btnPosponer1 = new javax.swing.JButton();
-        btnOmitida1 = new javax.swing.JButton();
-        pnlTarjetaToma2 = new javax.swing.JPanel();
-        lblTomaTitulo2 = new javax.swing.JLabel();
-        lblEstado2 = new javax.swing.JLabel();
+        pnlListaTomas = new javax.swing.JPanel();
         lblProximasCitas = new javax.swing.JLabel();
         pnlTarjetaCita1 = new javax.swing.JPanel();
         lblCitaTitulo1 = new javax.swing.JLabel();
@@ -307,125 +299,19 @@ public class VentanaHoy extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 4, 0);
         pnlHoy.add(lblMedicacionHoy, gridBagConstraints);
 
-        pnlTarjetaToma1.setBackground(new java.awt.Color(186, 209, 217));
-        pnlTarjetaToma1.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 12, 10, 12));
-        pnlTarjetaToma1.setAlignmentX(0.0F);
-        pnlTarjetaToma1.setMaximumSize(new java.awt.Dimension(32767, 121));
-        pnlTarjetaToma1.setMinimumSize(new java.awt.Dimension(100, 121));
-        pnlTarjetaToma1.setLayout(new java.awt.GridBagLayout());
-
-        lblTomaTitulo1.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
-        lblTomaTitulo1.setForeground(new java.awt.Color(59, 106, 118));
-        lblTomaTitulo1.setText("Paracetamol 650 mg - 14:00");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.gridwidth = 3;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.weightx = 1.0;
-        pnlTarjetaToma1.add(lblTomaTitulo1, gridBagConstraints);
-
-        lblEstado1.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
-        lblEstado1.setForeground(new java.awt.Color(255, 140, 26));
-        lblEstado1.setText("- Pendiente");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 1;
-        gridBagConstraints.gridwidth = 3;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(4, 0, 0, 0);
-        pnlTarjetaToma1.add(lblEstado1, gridBagConstraints);
-
-        btnTomada1.setBackground(new java.awt.Color(186, 209, 217));
-        btnTomada1.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
-        btnTomada1.setForeground(new java.awt.Color(59, 106, 118));
-        btnTomada1.setText("Tomada");
-        btnTomada1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(59, 106, 118), 2, true));
-        btnTomada1.setFocusPainted(false);
-        btnTomada1.setMargin(new java.awt.Insets(4, 14, 3, 14));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipady = 8;
-        gridBagConstraints.weightx = 0.33;
-        gridBagConstraints.insets = new java.awt.Insets(8, 0, 0, 6);
-        pnlTarjetaToma1.add(btnTomada1, gridBagConstraints);
-
-        btnPosponer1.setBackground(new java.awt.Color(186, 209, 217));
-        btnPosponer1.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
-        btnPosponer1.setForeground(new java.awt.Color(59, 106, 118));
-        btnPosponer1.setText("Posponer");
-        btnPosponer1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(59, 106, 118), 2, true));
-        btnPosponer1.setFocusPainted(false);
-        btnPosponer1.setMargin(new java.awt.Insets(4, 14, 3, 14));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipady = 8;
-        gridBagConstraints.weightx = 0.33;
-        gridBagConstraints.insets = new java.awt.Insets(8, 6, 0, 6);
-        pnlTarjetaToma1.add(btnPosponer1, gridBagConstraints);
-
-        btnOmitida1.setBackground(new java.awt.Color(186, 209, 217));
-        btnOmitida1.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
-        btnOmitida1.setForeground(new java.awt.Color(59, 106, 118));
-        btnOmitida1.setText("Omitida");
-        btnOmitida1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(59, 106, 118), 2, true));
-        btnOmitida1.setFocusPainted(false);
-        btnOmitida1.setMargin(new java.awt.Insets(4, 14, 3, 14));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipady = 8;
-        gridBagConstraints.weightx = 0.33;
-        gridBagConstraints.insets = new java.awt.Insets(8, 6, 0, 0);
-        pnlTarjetaToma1.add(btnOmitida1, gridBagConstraints);
-
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        pnlHoy.add(pnlTarjetaToma1, gridBagConstraints);
-
-        pnlTarjetaToma2.setBackground(new java.awt.Color(186, 209, 217));
-        pnlTarjetaToma2.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 12, 10, 12));
-        pnlTarjetaToma2.setAlignmentX(0.0F);
-        pnlTarjetaToma2.setMaximumSize(new java.awt.Dimension(32767, 121));
-        pnlTarjetaToma2.setMinimumSize(new java.awt.Dimension(100, 121));
-        pnlTarjetaToma2.setLayout(new java.awt.GridBagLayout());
-
-        lblTomaTitulo2.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
-        lblTomaTitulo2.setForeground(new java.awt.Color(59, 106, 118));
-        lblTomaTitulo2.setText("Omeprazol 20 mg - 09:00");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.weightx = 1.0;
-        pnlTarjetaToma2.add(lblTomaTitulo2, gridBagConstraints);
-
-        lblEstado2.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
-        lblEstado2.setForeground(new java.awt.Color(37, 133, 61));
-        lblEstado2.setText("Tomada");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 1;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.weightx = 1.0;
-        pnlTarjetaToma2.add(lblEstado2, gridBagConstraints);
-
+        pnlListaTomas.setBackground(new java.awt.Color(255, 255, 255));
+        pnlListaTomas.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 12, 10, 12));
+        pnlListaTomas.setAlignmentX(0.0F);
+        pnlListaTomas.setMaximumSize(new java.awt.Dimension(32767, 121));
+        pnlListaTomas.setMinimumSize(new java.awt.Dimension(100, 121));
+        pnlListaTomas.setLayout(new javax.swing.BoxLayout(pnlListaTomas, javax.swing.BoxLayout.Y_AXIS));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(12, 0, 0, 0);
-        pnlHoy.add(pnlTarjetaToma2, gridBagConstraints);
+        pnlHoy.add(pnlListaTomas, gridBagConstraints);
+        pnlListaTomas.getAccessibleContext().setAccessibleName("");
 
         lblProximasCitas.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
         lblProximasCitas.setText("PRÓXIMAS CITAS");
@@ -679,9 +565,6 @@ public class VentanaHoy extends javax.swing.JFrame {
     private javax.swing.JButton btnCitas;
     private javax.swing.JButton btnHoy;
     private javax.swing.JButton btnMedicamentos;
-    private javax.swing.JButton btnOmitida1;
-    private javax.swing.JButton btnPosponer1;
-    private javax.swing.JButton btnTomada1;
     private javax.swing.Box.Filler filler1;
     private javax.swing.Box.Filler filler10;
     private javax.swing.Box.Filler filler3;
@@ -692,24 +575,19 @@ public class VentanaHoy extends javax.swing.JFrame {
     private javax.swing.JLabel lblCitaHospital2;
     private javax.swing.JLabel lblCitaTitulo1;
     private javax.swing.JLabel lblCitaTitulo2;
-    private javax.swing.JLabel lblEstado1;
-    private javax.swing.JLabel lblEstado2;
     private javax.swing.JLabel lblFecha;
     private javax.swing.JLabel lblHoy;
     private javax.swing.JLabel lblMedicacionHoy;
     private javax.swing.JLabel lblProximasCitas;
     private javax.swing.JLabel lblTempomedic;
-    private javax.swing.JLabel lblTomaTitulo1;
-    private javax.swing.JLabel lblTomaTitulo2;
     private javax.swing.JLabel logo;
     private javax.swing.JPanel pnlContenido;
     private javax.swing.JPanel pnlEncabezado;
     private javax.swing.JPanel pnlHoy;
+    private javax.swing.JPanel pnlListaTomas;
     private javax.swing.JPanel pnlSidebar;
     private javax.swing.JPanel pnlTarjetaCita1;
     private javax.swing.JPanel pnlTarjetaCita2;
-    private javax.swing.JPanel pnlTarjetaToma1;
-    private javax.swing.JPanel pnlTarjetaToma2;
     private javax.swing.JScrollPane sclHoy;
     // End of variables declaration//GEN-END:variables
 
