@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="src" path="Interfaz/LibreriaComponentesTempomedic/src"/>
+	<classpathentry kind="src" path="Interfaz/LibreriaComponentesTempomedic/test"/>
+	<classpathentry kind="src" path="Interfaz/Tempomedic_App/src"/>
+	<classpathentry kind="lib" path="Interfaz/Tempomedic_App/librerias/flatlaf-3.7.2.jar"/>
+	<classpathentry kind="lib" path="Interfaz/Tempomedic_App/librerias/flatlaf-extras-3.7.2.jar"/>
+	<classpathentry kind="lib" path="Interfaz/Tempomedic_App/librerias/LibComponentesTempomedic.jar"/>
+	<classpathentry kind="lib" path="Interfaz/Tempomedic_App/librerias/postgresql-42.7.15.jar"/>
+	<classpathentry kind="lib" path="Interfaz/Tempomedic_App/librerias/swing-time-picker.jar"/>
+	<classpathentry kind="lib" path="Interfaz/Tempomedic_App/librerias/TimingFramework-0.55.jar"/>
+	<classpathentry kind="lib" path="Proyecto/LibreriaComponentesMovilTempomedic/gradle/wrapper/gradle-wrapper.jar"/>
+	<classpathentry kind="lib" path="Proyecto/TempomedicMovil/gradle/wrapper/gradle-wrapper.jar"/>
+	<classpathentry kind="output" path="Interfaz/LibreriaComponentesTempomedic/build/classes"/>
+</classpath>

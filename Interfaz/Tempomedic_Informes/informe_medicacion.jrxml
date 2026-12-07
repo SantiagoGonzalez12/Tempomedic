@@ -80,7 +80,7 @@ ORDER BY nombre]]>
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="48" splitType="Stretch">
+		<band height="28" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="StretchHeight">
 				<reportElement x="40" y="0" width="245" height="28" uuid="b8812920-8ba4-4eae-8341-79643af79ead">
@@ -135,6 +135,19 @@ ORDER BY nombre]]>
 		<band height="42" splitType="Stretch"/>
 	</summary>
 	<noData>
-		<band height="50"/>
+		<band height="60">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<staticText>
+				<reportElement x="0" y="10" width="554" height="40" uuid="7e88cd3e-bee8-4216-b789-e04d74c41295">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[No tienes medicamentos registrados.]]></text>
+			</staticText>
+		</band>
 	</noData>
 </jasperReport>
