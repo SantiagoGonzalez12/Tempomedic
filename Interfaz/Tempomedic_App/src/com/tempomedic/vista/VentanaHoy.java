@@ -65,6 +65,7 @@ public class VentanaHoy extends javax.swing.JFrame {
         pnlHoy = new javax.swing.JPanel();
         lblFecha = new javax.swing.JLabel();
         lblMedicacionHoy = new javax.swing.JLabel();
+        sclpnlListaTomas = new javax.swing.JScrollPane();
         pnlListaTomas = new javax.swing.JPanel();
         lblProximasCitas = new javax.swing.JLabel();
         pnlTarjetaCita1 = new javax.swing.JPanel();
@@ -299,19 +300,24 @@ public class VentanaHoy extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 4, 0);
         pnlHoy.add(lblMedicacionHoy, gridBagConstraints);
 
+        sclpnlListaTomas.setBackground(new java.awt.Color(255, 255, 255));
+        sclpnlListaTomas.setHorizontalScrollBar(null);
+        sclpnlListaTomas.setMaximumSize(null);
+        sclpnlListaTomas.setOpaque(false);
+
         pnlListaTomas.setBackground(new java.awt.Color(255, 255, 255));
         pnlListaTomas.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 12, 10, 12));
         pnlListaTomas.setAlignmentX(0.0F);
         pnlListaTomas.setMaximumSize(new java.awt.Dimension(32767, 121));
         pnlListaTomas.setMinimumSize(new java.awt.Dimension(100, 121));
         pnlListaTomas.setLayout(new javax.swing.BoxLayout(pnlListaTomas, javax.swing.BoxLayout.Y_AXIS));
+        sclpnlListaTomas.setViewportView(pnlListaTomas);
+        pnlListaTomas.getAccessibleContext().setAccessibleName("");
+
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        pnlHoy.add(pnlListaTomas, gridBagConstraints);
-        pnlListaTomas.getAccessibleContext().setAccessibleName("");
+        pnlHoy.add(sclpnlListaTomas, gridBagConstraints);
 
         lblProximasCitas.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
         lblProximasCitas.setText("PRÓXIMAS CITAS");
@@ -589,6 +595,7 @@ public class VentanaHoy extends javax.swing.JFrame {
     private javax.swing.JPanel pnlTarjetaCita1;
     private javax.swing.JPanel pnlTarjetaCita2;
     private javax.swing.JScrollPane sclHoy;
+    private javax.swing.JScrollPane sclpnlListaTomas;
     // End of variables declaration//GEN-END:variables
 
     /**
@@ -610,7 +617,7 @@ public class VentanaHoy extends javax.swing.JFrame {
                 //Esto se ejecuta en el hilo de la UI (EDT) cuando doInBackground termina
                 try {
                     List<RegistroTomaDTO> listaTomas = get();
-                    pnlHoy.removeAll(); //Limpiar el panel antes de pintar
+                    pnlListaTomas.removeAll(); //Limpiar el panel antes de pintar
 
                     for (RegistroTomaDTO dto : listaTomas) {
                         Medicamento tarjeta = new Medicamento();
@@ -629,13 +636,21 @@ public class VentanaHoy extends javax.swing.JFrame {
                         });
 
                         //Añadir la tarjeta al panel de la ventana
-                        pnlHoy.add(tarjeta);
+                        pnlListaTomas.add(tarjeta);
+                        
+                        //Espacio entre tarjetas para que no se vean pegadas
+                        pnlListaTomas.add(javax.swing.Box.createRigidArea(new java.awt.Dimension(0, 12)));
                     }
                     
                     //Refrescar el panel para ver las nuevas tarjetas
-                    pnlHoy.revalidate();
-                    pnlHoy.repaint();
+                    pnlListaTomas.revalidate();
+                    pnlListaTomas.repaint();
 
+                    //Refrescar el JScrollPane para que aparezca la barra de scroll si es necesario
+                    sclpnlListaTomas.revalidate();
+                    sclpnlListaTomas.repaint();
+                    sclpnlListaTomas.getVerticalScrollBar().setValue(0); //Que empiece arriba del todo
+                    
                 } catch (Exception e) {
                     System.err.println("Error al cargar las tomas: " + e.getMessage());
                 }
