@@ -113,7 +113,7 @@ ORDER BY nombre]]>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{dosis_mg} + " mg"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat("0.##", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format($F{dosis_mg}) + " mg"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
 				<reportElement x="405" y="0" width="150" height="28" uuid="3cbd6a88-221a-4d3d-87a0-c7e0e62725ed">
