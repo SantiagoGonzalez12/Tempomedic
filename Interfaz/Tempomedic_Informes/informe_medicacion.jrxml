@@ -30,29 +30,36 @@ ORDER BY nombre]]>
 		<band height="75" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement x="0" y="0" width="555" height="34" uuid="8ec2a32b-ffe7-4897-8e9d-872b27890bbd">
+				<reportElement x="70" y="6" width="485" height="30" forecolor="#3B6A76" uuid="8ec2a32b-ffe7-4897-8e9d-872b27890bbd">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="22" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Informe de medicación]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="0" y="38" width="555" height="24" uuid="24797252-9abd-4109-91e6-1bdeaf2d96df">
+				<reportElement x="70" y="38" width="485" height="24" uuid="24797252-9abd-4109-91e6-1bdeaf2d96df">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Generado el " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm", new java.util.Locale("es", "ES")).format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<image onErrorType="Blank">
+				<reportElement x="0" y="5" width="60" height="60" uuid="7b7233c3-d7ef-4285-bd37-2286642815eb">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement>
-					<font size="12"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Generado el " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm", new java.util.Locale("es", "ES")).format(new java.util.Date())]]></textFieldExpression>
-			</textField>
+				<imageExpression><![CDATA["img/logo_tempomedic.png"]]></imageExpression>
+			</image>
 		</band>
 	</title>
 	<pageHeader>
@@ -71,7 +78,7 @@ ORDER BY nombre]]>
 				<text><![CDATA[Tempomedic · Listado de medicamentos]]></text>
 			</staticText>
 			<line>
-				<reportElement x="0" y="24" width="555" height="1" uuid="206acb32-02e8-411a-b4d6-e16dc68d5eda">
+				<reportElement x="0" y="24" width="555" height="1" forecolor="#3B6A76" uuid="206acb32-02e8-411a-b4d6-e16dc68d5eda">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -84,7 +91,7 @@ ORDER BY nombre]]>
 		<band height="44" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="0" width="40" height="30" forecolor="#FFFFFF" backcolor="#1F3A5F" uuid="3402fd89-4612-432c-8cbd-372c541d8561">
+				<reportElement mode="Opaque" x="0" y="0" width="40" height="30" forecolor="#FFFFFF" backcolor="#3B6A76" uuid="3402fd89-4612-432c-8cbd-372c541d8561">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
@@ -95,7 +102,7 @@ ORDER BY nombre]]>
 				<text><![CDATA[Nº]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="40" y="0" width="245" height="30" forecolor="#FFFFFF" backcolor="#1F3A5F" uuid="ec44e21c-7080-455b-86c7-574ce12f56ee">
+				<reportElement mode="Opaque" x="40" y="0" width="245" height="30" forecolor="#FFFFFF" backcolor="#3B6A76" uuid="ec44e21c-7080-455b-86c7-574ce12f56ee">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box padding="4"/>
@@ -105,7 +112,7 @@ ORDER BY nombre]]>
 				<text><![CDATA[Medicamento]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="285" y="0" width="120" height="30" forecolor="#FFFFFF" backcolor="#1F3A5F" uuid="eb06b6a5-4505-4907-82bd-1dfb00d04d5a">
+				<reportElement mode="Opaque" x="285" y="0" width="120" height="30" forecolor="#FFFFFF" backcolor="#3B6A76" uuid="eb06b6a5-4505-4907-82bd-1dfb00d04d5a">
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -116,7 +123,7 @@ ORDER BY nombre]]>
 				<text><![CDATA[Dosis]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="405" y="0" width="150" height="30" forecolor="#FFFFFF" backcolor="#1F3A5F" uuid="30978b29-158c-494f-a56a-72cab6aa1157">
+				<reportElement mode="Opaque" x="405" y="0" width="150" height="30" forecolor="#FFFFFF" backcolor="#3B6A76" uuid="30978b29-158c-494f-a56a-72cab6aa1157">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box padding="4"/>
