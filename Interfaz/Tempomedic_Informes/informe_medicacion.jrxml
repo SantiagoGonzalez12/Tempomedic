@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="informe_medicacion" pageWidth="595" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b1cb50c9-9a9e-4f83-b7fd-0e0c28c889fc">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="informe_medicacion" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b1cb50c9-9a9e-4f83-b7fd-0e0c28c889fc">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Neon_Tempomedic"/>
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="ID_USUARIO" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[SELECT nombre, dosis_mg, frecuencia_horas
-FROM medicamento 
+FROM medicamento
+WHERE usuario_id = CAST(NULLIF($P{ID_USUARIO}, '') AS uuid)
 ORDER BY nombre]]>
 	</queryString>
 	<field name="nombre" class="java.lang.String">
@@ -240,25 +242,8 @@ ORDER BY nombre]]>
 				<textElement verticalAlignment="Middle">
 					<font size="12" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Total de medicamentos: " + $V{REPORT_COUNT}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT} == 0 ? "Total de medicamentos: 0. No tienes medicamentos registrados." : "Total de medicamentos: " + $V{REPORT_COUNT}]]></textFieldExpression>
 			</textField>
 		</band>
 	</summary>
-	<noData>
-		<band height="60">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<staticText>
-				<reportElement x="0" y="10" width="555" height="40" uuid="7e88cd3e-bee8-4216-b789-e04d74c41295">
-					<property name="com.jaspersoft.studio.unit.x" value="px"/>
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="14" isBold="true"/>
-				</textElement>
-				<text><![CDATA[No tienes medicamentos registrados]]></text>
-			</staticText>
-		</band>
-	</noData>
 </jasperReport>
