@@ -93,7 +93,7 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 		<band height="44" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="0" width="40" height="30" forecolor="#FFFFFF" backcolor="#3B6A76" uuid="3402fd89-4612-432c-8cbd-372c541d8561">
+				<reportElement mode="Opaque" x="0" y="0" width="150" height="30" forecolor="#FFFFFF" backcolor="#3B6A76" uuid="3402fd89-4612-432c-8cbd-372c541d8561">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
@@ -101,11 +101,12 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				<textElement verticalAlignment="Middle">
 					<font size="12" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Nº]]></text>
+				<text><![CDATA[Fecha y hora]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="40" y="0" width="245" height="30" forecolor="#FFFFFF" backcolor="#3B6A76" uuid="ec44e21c-7080-455b-86c7-574ce12f56ee">
+				<reportElement mode="Opaque" x="150" y="0" width="245" height="30" forecolor="#FFFFFF" backcolor="#3B6A76" uuid="ec44e21c-7080-455b-86c7-574ce12f56ee">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<box padding="4"/>
 				<textElement verticalAlignment="Middle">
@@ -114,25 +115,15 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				<text><![CDATA[Medicamento]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="285" y="0" width="120" height="30" forecolor="#FFFFFF" backcolor="#3B6A76" uuid="eb06b6a5-4505-4907-82bd-1dfb00d04d5a">
-					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				<reportElement mode="Opaque" x="395" y="0" width="160" height="30" forecolor="#FFFFFF" backcolor="#3B6A76" uuid="eb06b6a5-4505-4907-82bd-1dfb00d04d5a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<box padding="4"/>
 				<textElement verticalAlignment="Middle">
 					<font size="12" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Dosis]]></text>
-			</staticText>
-			<staticText>
-				<reportElement mode="Opaque" x="405" y="0" width="150" height="30" forecolor="#FFFFFF" backcolor="#3B6A76" uuid="30978b29-158c-494f-a56a-72cab6aa1157">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box padding="4"/>
-				<textElement verticalAlignment="Middle">
-					<font size="12" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Frecuencia]]></text>
+				<text><![CDATA[Estado]]></text>
 			</staticText>
 		</band>
 	</columnHeader>
@@ -140,10 +131,11 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 		<band height="28" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="40" y="0" width="245" height="28" uuid="b8812920-8ba4-4eae-8341-79643af79ead">
+				<reportElement x="150" y="0" width="245" height="28" uuid="b8812920-8ba4-4eae-8341-79643af79ead">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d1b92bf2-903e-4f29-8dd3-84d5bb8f4cf8"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<box padding="4"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -152,36 +144,28 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="0" y="0" width="40" height="28" uuid="7ef8f5dc-622c-431d-94e8-482183fd1007">
+				<reportElement x="0" y="0" width="150" height="28" uuid="7ef8f5dc-622c-431d-94e8-482183fd1007">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box padding="4"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm", new java.util.Locale("es", "ES")).format($F{fecha_hora_programada})]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="285" y="0" width="120" height="28" uuid="746c2fbd-e4f7-47df-93dc-7f60ce630b4e">
+				<reportElement x="395" y="0" width="160" height="28" uuid="746c2fbd-e4f7-47df-93dc-7f60ce630b4e">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="054015ea-85b2-49a1-a45d-9865b6522ebb"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box padding="4"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new java.text.DecimalFormat("0.##", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format($F{dosis_mg}) + " mg"]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="405" y="0" width="150" height="28" uuid="3cbd6a88-221a-4d3d-87a0-c7e0e62725ed">
-					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a2f848a9-3112-4572-acd5-456e5922bffa"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box padding="4"/>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font size="12"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Cada " + $F{frecuencia_horas} + " h"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["tomada".equals($F{estado}) ? "Tomada" : "pospuesta".equals($F{estado}) ? "Pospuesta" : "omitida".equals($F{estado}) ? "Omitida" : "Pendiente"]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
