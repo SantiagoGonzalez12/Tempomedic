@@ -310,6 +310,7 @@ public class VentanaHoy extends javax.swing.JFrame {
         pnlListaTomas.setAlignmentX(0.0F);
         pnlListaTomas.setMaximumSize(new java.awt.Dimension(32767, 121));
         pnlListaTomas.setMinimumSize(new java.awt.Dimension(100, 121));
+        pnlListaTomas.setPreferredSize(new java.awt.Dimension(800, 100));
         pnlListaTomas.setLayout(new javax.swing.BoxLayout(pnlListaTomas, javax.swing.BoxLayout.Y_AXIS));
         sclpnlListaTomas.setViewportView(pnlListaTomas);
         pnlListaTomas.getAccessibleContext().setAccessibleName("");

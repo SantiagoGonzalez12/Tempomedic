@@ -54,7 +54,7 @@ public class ConexionBD {
                     Properties props = new Properties();
                     FileInputStream fis = null;
                     try {
-                        fis = new FileInputStream("bd.properties");
+                        fis = new FileInputStream("bd.properties.txt");
                         props.load(fis);
                         
                         url = props.getProperty("bd.url");
