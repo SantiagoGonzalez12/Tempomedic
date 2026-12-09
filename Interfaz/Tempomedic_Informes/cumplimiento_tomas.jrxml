@@ -25,6 +25,26 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 		<property name="com.jaspersoft.studio.field.name" value="estado"/>
 		<property name="com.jaspersoft.studio.field.label" value="estado"/>
 	</field>
+	<variable name="TOMADAS" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA["tomada".equals($F{estado}) ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="POSPUESTAS" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA["pospuesta".equals($F{estado}) ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="OMITIDAS" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA["omitida".equals($F{estado}) ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="PENDIENTES" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA["pendiente".equals($F{estado}) ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="JUZGADAS" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA["pendiente".equals($F{estado}) ? 0 : 1]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -213,10 +233,10 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 		</band>
 	</pageFooter>
 	<summary>
-		<band height="45" splitType="Stretch">
+		<band height="150" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField>
-				<reportElement mode="Opaque" x="0" y="8" width="555" height="28" forecolor="#1A1A1A" backcolor="#BAD1D9" uuid="8d0e8d99-2076-4a02-9299-f336434c665e">
+				<reportElement mode="Opaque" x="0" y="110" width="555" height="28" forecolor="#1A1A1A" backcolor="#BAD1D9" uuid="8d0e8d99-2076-4a02-9299-f336434c665e">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -226,7 +246,43 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				<textElement verticalAlignment="Middle">
 					<font size="12" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$V{REPORT_COUNT} == 0 ? "Total de medicamentos: 0. No tienes medicamentos registrados." : "Total de medicamentos: " + $V{REPORT_COUNT}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT} == 0 ? "Sin tomas registradas: no hay cumplimiento que calcular." : $V{JUZGADAS} == 0 ? "Cumplimiento: aún no hay tomas para valorar." : "Cumplimiento: " + new java.text.DecimalFormat("0.#", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format(100.0 * $V{TOMADAS} / $V{JUZGADAS}) + " %"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="6" width="555" height="24" uuid="02650cb0-8047-41e7-ac0e-9c48e1c63420">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA["Tomadas: " + $V{TOMADAS}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="30" width="555" height="24" uuid="d470dcd9-79fd-435d-ab36-35ca7364351f">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA["Pospuestas: " + $V{POSPUESTAS}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="54" width="555" height="24" uuid="3555440f-f810-4b55-a669-badf96466c74">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA["Omitidas: " + $V{OMITIDAS}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="78" width="555" height="24" uuid="e637e722-da0d-428e-a179-3634c19260b5">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA["Pendientes (no cuentan para el cumplimiento): " + $V{PENDIENTES}]]></textFieldExpression>
 			</textField>
 		</band>
 	</summary>
