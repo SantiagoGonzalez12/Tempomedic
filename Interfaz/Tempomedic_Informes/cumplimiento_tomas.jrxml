@@ -246,7 +246,7 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				<textElement verticalAlignment="Middle">
 					<font size="12" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$V{REPORT_COUNT} == 0 ? "Sin tomas registradas: no hay cumplimiento que calcular." : $V{JUZGADAS} == 0 ? "Cumplimiento: aún no hay tomas para valorar." : "Cumplimiento: " + new java.text.DecimalFormat("0.#", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format(100.0 * $V{TOMADAS} / $V{JUZGADAS}) + " %"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT} == 0 ? "Sin tomas registradas." : $V{JUZGADAS} == 0 ? "Cumplimiento: aún no hay tomas para valorar." : "Cumplimiento: " + new java.text.DecimalFormat("0.#", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format(100.0 * $V{TOMADAS} / $V{JUZGADAS}) + " %"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="0" y="6" width="555" height="24" uuid="02650cb0-8047-41e7-ac0e-9c48e1c63420">
@@ -255,6 +255,9 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Tomadas: " + $V{TOMADAS}]]></textFieldExpression>
 			</textField>
 			<textField>
@@ -264,6 +267,9 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Pospuestas: " + $V{POSPUESTAS}]]></textFieldExpression>
 			</textField>
 			<textField>
@@ -273,6 +279,9 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Omitidas: " + $V{OMITIDAS}]]></textFieldExpression>
 			</textField>
 			<textField>
@@ -282,6 +291,9 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Pendientes (no cuentan para el cumplimiento): " + $V{PENDIENTES}]]></textFieldExpression>
 			</textField>
 		</band>
