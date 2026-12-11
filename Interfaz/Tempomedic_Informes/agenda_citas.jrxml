@@ -131,37 +131,41 @@ ORDER BY fecha_hora]]>
 		<band height="28" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="40" y="0" width="245" height="28" uuid="b8812920-8ba4-4eae-8341-79643af79ead">
+				<reportElement x="150" y="0" width="190" height="28" uuid="b8812920-8ba4-4eae-8341-79643af79ead">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d1b92bf2-903e-4f29-8dd3-84d5bb8f4cf8"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<box padding="4"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{especialidad}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="0" y="0" width="40" height="28" uuid="7ef8f5dc-622c-431d-94e8-482183fd1007">
+				<reportElement x="0" y="0" width="150" height="28" uuid="7ef8f5dc-622c-431d-94e8-482183fd1007">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box padding="4"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm", new java.util.Locale("es", "ES")).format($F{fecha_hora})]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="285" y="0" width="120" height="28" uuid="746c2fbd-e4f7-47df-93dc-7f60ce630b4e">
+				<reportElement x="340" y="0" width="215" height="28" uuid="746c2fbd-e4f7-47df-93dc-7f60ce630b4e">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="054015ea-85b2-49a1-a45d-9865b6522ebb"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<box padding="4"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new java.text.DecimalFormat("0.##", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format($F{dosis_mg}) + " mg"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{centro}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
@@ -222,7 +226,7 @@ ORDER BY fecha_hora]]>
 				<textElement verticalAlignment="Middle">
 					<font size="12" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$V{REPORT_COUNT} == 0 ? "Total de medicamentos: 0. No tienes medicamentos registrados." : "Total de medicamentos: " + $V{REPORT_COUNT}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT} == 0 ? "Sin citas registradas." : "Total de citas: " + $V{REPORT_COUNT}]]></textFieldExpression>
 			</textField>
 		</band>
 	</summary>
