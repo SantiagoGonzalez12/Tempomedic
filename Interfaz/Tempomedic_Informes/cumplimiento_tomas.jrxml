@@ -63,8 +63,8 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				</textElement>
 				<text><![CDATA[Informe de cumplimiento]]></text>
 			</staticText>
-			<textField>
-				<reportElement x="70" y="38" width="485" height="24" uuid="24797252-9abd-4109-91e6-1bdeaf2d96df">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" x="70" y="38" width="485" height="24" uuid="24797252-9abd-4109-91e6-1bdeaf2d96df">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -88,7 +88,7 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 		<band height="54" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement x="0" y="0" width="555" height="22" uuid="fa8c7278-84fe-4acd-9799-7b43c71fd518">
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="0" y="0" width="555" height="22" uuid="fa8c7278-84fe-4acd-9799-7b43c71fd518">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -151,7 +151,7 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 		<band height="28" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="150" y="0" width="245" height="28" uuid="b8812920-8ba4-4eae-8341-79643af79ead">
+				<reportElement positionType="Float" x="150" y="0" width="245" height="28" uuid="b8812920-8ba4-4eae-8341-79643af79ead">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d1b92bf2-903e-4f29-8dd3-84d5bb8f4cf8"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -164,7 +164,7 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="0" y="0" width="150" height="28" uuid="7ef8f5dc-622c-431d-94e8-482183fd1007">
+				<reportElement positionType="Float" x="0" y="0" width="150" height="28" uuid="7ef8f5dc-622c-431d-94e8-482183fd1007">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -175,7 +175,7 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm", new java.util.Locale("es", "ES")).format($F{fecha_hora_programada})]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="395" y="0" width="160" height="28" uuid="746c2fbd-e4f7-47df-93dc-7f60ce630b4e">
+				<reportElement positionType="Float" x="395" y="0" width="160" height="28" uuid="746c2fbd-e4f7-47df-93dc-7f60ce630b4e">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="054015ea-85b2-49a1-a45d-9865b6522ebb"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -201,7 +201,7 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				</reportElement>
 			</line>
 			<staticText>
-				<reportElement x="0" y="4" width="300" height="20" uuid="cfdbc711-36c1-4016-b450-339d903eb071">
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="0" y="4" width="300" height="20" uuid="cfdbc711-36c1-4016-b450-339d903eb071">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -211,7 +211,7 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				<text><![CDATA[Documento generado por Tempomedic]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="405" y="4" width="100" height="20" uuid="cf68249f-fcf0-4dcd-8602-b2e58dc14dff">
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="405" y="4" width="100" height="20" uuid="cf68249f-fcf0-4dcd-8602-b2e58dc14dff">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -221,7 +221,7 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " de"]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="505" y="4" width="50" height="20" uuid="4d516636-6e09-4e3b-b13f-741066fd1b4c">
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="505" y="4" width="50" height="20" uuid="4d516636-6e09-4e3b-b13f-741066fd1b4c">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -235,8 +235,8 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 	<summary>
 		<band height="150" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField>
-				<reportElement mode="Opaque" x="0" y="110" width="555" height="28" forecolor="#1A1A1A" backcolor="#BAD1D9" uuid="8d0e8d99-2076-4a02-9299-f336434c665e">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="110" width="555" height="28" forecolor="#1A1A1A" backcolor="#BAD1D9" uuid="8d0e8d99-2076-4a02-9299-f336434c665e">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -248,8 +248,8 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{REPORT_COUNT} == 0 ? "Sin tomas registradas." : $V{JUZGADAS} == 0 ? "Cumplimiento: aún no hay tomas para valorar." : "Cumplimiento: " + new java.text.DecimalFormat("0.#", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format(100.0 * $V{TOMADAS} / $V{JUZGADAS}) + " %"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="0" y="6" width="555" height="24" uuid="02650cb0-8047-41e7-ac0e-9c48e1c63420">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" x="0" y="6" width="555" height="24" uuid="02650cb0-8047-41e7-ac0e-9c48e1c63420">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -260,8 +260,8 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				</textElement>
 				<textFieldExpression><![CDATA["Tomadas: " + $V{TOMADAS}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="0" y="30" width="555" height="24" uuid="d470dcd9-79fd-435d-ab36-35ca7364351f">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" x="0" y="30" width="555" height="24" uuid="d470dcd9-79fd-435d-ab36-35ca7364351f">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -272,8 +272,8 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				</textElement>
 				<textFieldExpression><![CDATA["Pospuestas: " + $V{POSPUESTAS}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="0" y="54" width="555" height="24" uuid="3555440f-f810-4b55-a669-badf96466c74">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" x="0" y="54" width="555" height="24" uuid="3555440f-f810-4b55-a669-badf96466c74">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -284,8 +284,8 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				</textElement>
 				<textFieldExpression><![CDATA["Omitidas: " + $V{OMITIDAS}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="0" y="78" width="555" height="24" uuid="e637e722-da0d-428e-a179-3634c19260b5">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" x="0" y="78" width="555" height="24" uuid="e637e722-da0d-428e-a179-3634c19260b5">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>

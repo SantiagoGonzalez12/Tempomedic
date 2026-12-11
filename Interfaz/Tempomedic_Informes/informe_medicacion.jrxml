@@ -43,8 +43,8 @@ ORDER BY nombre]]>
 				</textElement>
 				<text><![CDATA[Informe de medicación]]></text>
 			</staticText>
-			<textField>
-				<reportElement x="70" y="38" width="485" height="24" uuid="24797252-9abd-4109-91e6-1bdeaf2d96df">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" x="70" y="38" width="485" height="24" uuid="24797252-9abd-4109-91e6-1bdeaf2d96df">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -140,7 +140,7 @@ ORDER BY nombre]]>
 		<band height="28" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="40" y="0" width="245" height="28" uuid="b8812920-8ba4-4eae-8341-79643af79ead">
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="40" y="0" width="245" height="28" uuid="b8812920-8ba4-4eae-8341-79643af79ead">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d1b92bf2-903e-4f29-8dd3-84d5bb8f4cf8"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -152,7 +152,7 @@ ORDER BY nombre]]>
 				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="0" y="0" width="40" height="28" uuid="7ef8f5dc-622c-431d-94e8-482183fd1007">
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="0" y="0" width="40" height="28" uuid="7ef8f5dc-622c-431d-94e8-482183fd1007">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box padding="4"/>
@@ -162,7 +162,7 @@ ORDER BY nombre]]>
 				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="285" y="0" width="120" height="28" uuid="746c2fbd-e4f7-47df-93dc-7f60ce630b4e">
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="285" y="0" width="120" height="28" uuid="746c2fbd-e4f7-47df-93dc-7f60ce630b4e">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="054015ea-85b2-49a1-a45d-9865b6522ebb"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -173,7 +173,7 @@ ORDER BY nombre]]>
 				<textFieldExpression><![CDATA[new java.text.DecimalFormat("0.##", new java.text.DecimalFormatSymbols(new java.util.Locale("es", "ES"))).format($F{dosis_mg}) + " mg"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="405" y="0" width="150" height="28" uuid="3cbd6a88-221a-4d3d-87a0-c7e0e62725ed">
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="405" y="0" width="150" height="28" uuid="3cbd6a88-221a-4d3d-87a0-c7e0e62725ed">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a2f848a9-3112-4572-acd5-456e5922bffa"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -231,8 +231,8 @@ ORDER BY nombre]]>
 	<summary>
 		<band height="45" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField>
-				<reportElement mode="Opaque" x="0" y="8" width="555" height="28" forecolor="#1A1A1A" backcolor="#BAD1D9" uuid="8d0e8d99-2076-4a02-9299-f336434c665e">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="8" width="555" height="28" forecolor="#1A1A1A" backcolor="#BAD1D9" uuid="8d0e8d99-2076-4a02-9299-f336434c665e">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
