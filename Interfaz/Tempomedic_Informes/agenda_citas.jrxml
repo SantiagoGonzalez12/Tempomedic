@@ -25,6 +25,10 @@ ORDER BY fecha_hora]]>
 		<property name="com.jaspersoft.studio.field.label" value="centro"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="cita"/>
 	</field>
+	<variable name="PROXIMAS" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{fecha_hora}.after(new java.util.Date()) ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -213,10 +217,10 @@ ORDER BY fecha_hora]]>
 		</band>
 	</pageFooter>
 	<summary>
-		<band height="45" splitType="Stretch">
+		<band height="66" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField>
-				<reportElement mode="Opaque" x="0" y="8" width="555" height="28" forecolor="#1A1A1A" backcolor="#BAD1D9" uuid="8d0e8d99-2076-4a02-9299-f336434c665e">
+				<reportElement mode="Opaque" x="0" y="6" width="555" height="24" forecolor="#1A1A1A" backcolor="#BAD1D9" uuid="8d0e8d99-2076-4a02-9299-f336434c665e">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -227,6 +231,20 @@ ORDER BY fecha_hora]]>
 					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{REPORT_COUNT} == 0 ? "Sin citas registradas." : "Total de citas: " + $V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="0" y="34" width="555" height="24" forecolor="#1A1A1A" backcolor="#BAD1D9" uuid="14c2b620-e621-4d60-82fa-2dcd8e7e6f69">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$V{REPORT_COUNT} > 0]]></printWhenExpression>
+				</reportElement>
+				<box padding="4"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Citas próximas: " + $V{PROXIMAS}]]></textFieldExpression>
 			</textField>
 		</band>
 	</summary>
