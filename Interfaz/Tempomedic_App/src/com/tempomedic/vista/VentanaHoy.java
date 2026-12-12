@@ -301,6 +301,7 @@ public class VentanaHoy extends javax.swing.JFrame {
         pnlHoy.add(lblMedicacionHoy, gridBagConstraints);
 
         sclpnlListaTomas.setBackground(new java.awt.Color(255, 255, 255));
+        sclpnlListaTomas.setBorder(null);
         sclpnlListaTomas.setHorizontalScrollBar(null);
         sclpnlListaTomas.setMaximumSize(null);
         sclpnlListaTomas.setOpaque(false);
