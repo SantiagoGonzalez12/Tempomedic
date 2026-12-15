@@ -139,4 +139,30 @@ object Validadores {
         MessageDigest.getInstance("SHA-256")
             .digest(texto.toByteArray(Charsets.UTF_8))
             .joinToString("") { "%02x".format(it) }
+
+    // ---------------------------------------------------------- medicamentos
+
+    /** El intervalo horario entre tomas debe ser estrictamente mayor que cero (1..24 h). */
+    fun esIntervaloHorarioValido(intervaloHoras: Int?): Boolean =
+        intervaloHoras != null && intervaloHoras in 1..24
+
+    /** Parsea y valida un intervalo horario introducido como texto (admite signo negativo para detectarlo). */
+    fun parsearIntervaloHorario(texto: String): Int? {
+        val limpio = texto.trim()
+        if (limpio.isEmpty()) return null
+        val valor = limpio.toIntOrNull() ?: return null
+        return if (esIntervaloHorarioValido(valor)) valor else null
+    }
+
+    /** Comprueba todos los campos obligatorios del alta de medicamento. */
+    fun esMedicamentoValido(
+        nombre: String,
+        dosis: String,
+        intervaloHoras: Int?,
+        digitosHora: String
+    ): Boolean =
+        nombre.isNotBlank() &&
+                dosis.isNotBlank() &&
+                esIntervaloHorarioValido(intervaloHoras) &&
+                esHoraValida(digitosHora)
 }

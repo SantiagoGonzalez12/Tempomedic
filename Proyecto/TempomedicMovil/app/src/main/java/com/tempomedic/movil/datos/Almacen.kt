@@ -64,11 +64,17 @@ class Almacen(context: Context) {
     // ----------------------------------------------------------- medicamentos
 
     fun cargarMedicamentos(): List<Medicamento> = leerLista(MEDICAMENTOS) { o ->
+        val horas = if (o.has("intervaloHoras")) {
+            o.getInt("intervaloHoras")
+        } else {
+            // Compatibilidad con registros previos guardados con el enum Frecuencia
+            Frecuencia.valueOf(o.getString("frecuencia")).horas
+        }
         Medicamento(
             id = o.getLong("id"),
             nombre = o.getString("nombre"),
             dosis = o.getString("dosis"),
-            frecuencia = Frecuencia.valueOf(o.getString("frecuencia")),
+            intervaloHoras = horas,
             primeraToma = LocalTime.parse(o.getString("primeraToma")),
             aviso = TipoAviso.valueOf(o.getString("aviso"))
         )
@@ -79,7 +85,7 @@ class Almacen(context: Context) {
             .put("id", m.id)
             .put("nombre", m.nombre)
             .put("dosis", m.dosis)
-            .put("frecuencia", m.frecuencia.name)
+            .put("intervaloHoras", m.intervaloHoras)
             .put("primeraToma", m.primeraToma.toString())
             .put("aviso", m.aviso.name)
     }
