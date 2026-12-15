@@ -3,6 +3,33 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="cumplimiento_tomas" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b1cb50c9-9a9e-4f83-b7fd-0e0c28c889fc">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Neon_Tempomedic"/>
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<subDataset name="ResumenEstados" uuid="c27dfdcc-d70a-45b5-bc94-e0f2b85ea82f">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Neon_Tempomedic"/>
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<parameter name="ID_USUARIO" class="java.lang.String"/>
+		<queryString>
+			<![CDATA[SELECT CASE rt.estado::text
+         WHEN 'tomada' THEN 'Tomada'
+         WHEN 'pospuesta' THEN 'Pospuesta'
+         WHEN 'omitida' THEN 'Omitida'
+         ELSE 'Pendiente'
+       END AS estado,
+       COUNT(*) AS total
+FROM registro_toma rt
+JOIN medicamento m ON m.id = rt.medicamento_id
+WHERE m.usuario_id = CAST(NULLIF($P{ID_USUARIO}, '') AS uuid)
+GROUP BY rt.estado
+ORDER BY rt.estado]]>
+		</queryString>
+		<field name="estado" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="estado"/>
+			<property name="com.jaspersoft.studio.field.label" value="estado"/>
+		</field>
+		<field name="total" class="java.lang.Long">
+			<property name="com.jaspersoft.studio.field.name" value="total"/>
+			<property name="com.jaspersoft.studio.field.label" value="total"/>
+		</field>
+	</subDataset>
 	<parameter name="ID_USUARIO" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[SELECT rt.fecha_hora_programada, m.nombre, rt.estado::text AS estado
@@ -233,7 +260,7 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 		</band>
 	</pageFooter>
 	<summary>
-		<band height="150" splitType="Stretch">
+		<band height="300" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="StretchHeight">
 				<reportElement positionType="Float" mode="Opaque" x="0" y="110" width="555" height="28" forecolor="#1A1A1A" backcolor="#BAD1D9" uuid="8d0e8d99-2076-4a02-9299-f336434c665e">
@@ -296,6 +323,48 @@ ORDER BY rt.fecha_hora_programada, m.nombre]]>
 				</textElement>
 				<textFieldExpression><![CDATA["Pendientes (no cuentan para el cumplimiento): " + $V{PENDIENTES}]]></textFieldExpression>
 			</textField>
+			<barChart>
+				<chart isShowLegend="false" evaluationTime="Report">
+					<reportElement positionType="Float" x="0" y="150" width="555" height="150" uuid="52b31139-27e0-4cbc-a19d-1060b469e1de">
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$V{REPORT_COUNT} > 0]]></printWhenExpression>
+					</reportElement>
+					<chartTitle/>
+					<chartSubtitle/>
+					<chartLegend/>
+				</chart>
+				<categoryDataset>
+					<dataset>
+						<datasetRun subDataset="ResumenEstados" uuid="8bff348b-b49f-4ed5-a16c-887b1895decf">
+							<datasetParameter name="ID_USUARIO">
+								<datasetParameterExpression><![CDATA[$P{ID_USUARIO}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+					</dataset>
+					<categorySeries>
+						<seriesExpression><![CDATA["Tomas"]]></seriesExpression>
+						<categoryExpression><![CDATA[$F{estado}]]></categoryExpression>
+						<valueExpression><![CDATA[$F{total}]]></valueExpression>
+						<labelExpression><![CDATA[$F{total}.toString()]]></labelExpression>
+					</categorySeries>
+				</categoryDataset>
+				<barPlot isShowLabels="true">
+					<plot>
+						<seriesColor seriesOrder="0" color="#3B6A76"/>
+					</plot>
+					<itemLabel/>
+					<categoryAxisFormat>
+						<axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000"/>
+					</categoryAxisFormat>
+					<valueAxisFormat>
+						<axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000"/>
+					</valueAxisFormat>
+				</barPlot>
+			</barChart>
 		</band>
 	</summary>
 </jasperReport>
