@@ -8,6 +8,12 @@ import com.tempomedic.vista.eventos.EfectosVisuales;
 import com.tempomedic.vista.eventos.InteraccionListener;
 import com.tempomedic.vista.eventos.NotificadorInteracciones;
 import com.tempomedic.vista.eventos.TipoInteraccion;
+import com.tempomedic.informes.ServicioInformes;
+import java.awt.Cursor;
+import java.util.concurrent.ExecutionException;
+import javax.swing.JOptionPane;
+import javax.swing.SwingWorker;
+import net.sf.jasperreports.engine.JasperPrint;
 
 /**
  *
@@ -824,6 +830,7 @@ public class VentanaCitas extends javax.swing.JFrame {
 
     private void btnInformeCitaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInformeCitaActionPerformed
         notificador.notificar(this, TipoInteraccion.ACCION, "btnInformeCita");
+        generarInformeCitas();
     }//GEN-LAST:event_btnInformeCitaActionPerformed
 
     private void btnInformeCitaMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnInformeCitaMouseExited
@@ -845,7 +852,50 @@ public class VentanaCitas extends javax.swing.JFrame {
         notificador.notificar(this, TipoInteraccion.FOCO_GANADO, "btnInformeCita");
         EfectosVisuales.ganarFoco(btnInformeCita);
     }//GEN-LAST:event_btnInformeCitaFocusGained
+    
+    /**
+     * Genera en segundo plano el informe JasperReports de agenda de citas del
+     * usuario configurado en {@link com.tempomedic.vista.informes.UsuarioInforme}
+     * y lo muestra en un visor modal.
+     */
+    private void generarInformeCitas() {
+        btnInformeCita.setEnabled(false);
+        setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
 
+        SwingWorker<JasperPrint, Void> trabajador = new SwingWorker<>() {
+            @Override
+            protected JasperPrint doInBackground() throws Exception {
+                return ServicioInformes.generarInformeUsuario("agenda_citas", null);
+            }
+
+            @Override
+            protected void done() {
+                setCursor(Cursor.getDefaultCursor());
+                btnInformeCita.setEnabled(true);
+                try {
+                    JasperPrint informe = get();
+                    ServicioInformes.mostrarVisor(
+                            VentanaCitas.this,
+                            "Informe · Agenda de citas",
+                            informe
+                    );
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                } catch (ExecutionException ex) {
+                    Throwable causa = ex.getCause() != null ? ex.getCause() : ex;
+                    logger.log(java.util.logging.Level.SEVERE, "Error al generar el informe de citas", causa);
+                    JOptionPane.showMessageDialog(
+                            VentanaCitas.this,
+                            "No se pudo generar el informe de citas:\n" + causa.getMessage(),
+                            "Error al generar informe",
+                            JOptionPane.ERROR_MESSAGE
+                    );
+                }
+            }
+        };
+        trabajador.execute();
+    }
+    
     /**
      * @param args the command line arguments
      */
