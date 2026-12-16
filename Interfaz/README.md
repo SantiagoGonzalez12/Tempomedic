@@ -5,7 +5,6 @@
 > Aplicación de escritorio en Java (Swing, patrón MVC) para gestionar medicación y citas médicas: recordatorios por notificación o alarma y registro de tomas. Proyecto Intermodular DAM, módulo Desarrollo de Interfaces (DII).
 
 ![Estado](https://img.shields.io/badge/Estado-En%20desarrollo-yellow)
-![Sprint](https://img.shields.io/badge/Sprint-2%3A%20Interfaces%20(DII)-blue)
 
 Repositorio principal: <https://github.com/SantiagoGonzalez12/Tempomedic>
 
@@ -32,7 +31,7 @@ Olvidar una toma de medicación o perder de vista una cita médica es fácil cua
 
 **Tempomedic** centraliza medicación y citas en un solo sitio, con avisos que el usuario elige: una notificación discreta, una alarma con sonido o ambas.
 
-**Qué incluye la interfaz (Sprint 2):**
+**Qué incluye la interfaz:**
 
 - 10 ventanas Swing maquetadas con NetBeans Matisse a partir del diseño de Figma: Iniciar sesión, Crear cuenta, Recuperar contraseña, Bloqueo por PIN, Hoy, Medicamentos, Añadir medicamento, Citas, Pedir cita y Ajustes.
 - Navegación mediante menú lateral (sidebar) con icono y texto.
@@ -178,6 +177,13 @@ Se analizaron aplicaciones similares (MedControl, Recordatorio de Medicamentos 2
 - **Módulo de medicación y recordatorios:** registrar tratamiento (fármaco, dosis, horas), avisar por notificación o alarma y marcar cada toma como *Tomada* u *Omitida*, con registro diario de cumplimiento.
 - **Módulo de agenda de citas:** formulario con especialidad, fecha, hora y lugar, con recordatorios previos a la cita.
 - **Criterio común:** datos guardados de forma local. La gestión de inventario, perfiles familiares, documentos adjuntos e integraciones queda para iteraciones posteriores.
+
+### 5.8 Plantillas informe PDF
+
+- **Plantilla Cumplimiento Tomas**: https://github.com/SantiagoGonzalez12/Tempomedic/blob/feature/DII-HU4.1-informe-medicacion/Interfaz/Tempomedic_Informes/CapturasPruebas/Prueba_Informe_Cumplimiento_03.png  
+- **Cumpliiento Tomas con gráfico**: https://github.com/SantiagoGonzalez12/Tempomedic/blob/feature/DII-HU4.1-informe-medicacion/Interfaz/Tempomedic_Informes/CapturasPruebas/Prueba_Informe_Cumplimiento_Grafica.png?raw=true  
+- **Plantilla Informe Citas**: https://github.com/SantiagoGonzalez12/Tempomedic/blob/feature/DII-HU4.1-informe-medicacion/Interfaz/Tempomedic_Informes/CapturasPruebas/Prueba_Informe_Citas_03.png  
+- **Plantilla Medicacion**: https://github.com/SantiagoGonzalez12/Tempomedic/blob/feature/DII-HU4.1-informe-medicacion/Interfaz/Tempomedic_Informes/CapturasPruebas/Prueba_Informe_Medicacion_04.png    
 
 ## 6. Objetivos de la interfaz (UI/UX)
 
