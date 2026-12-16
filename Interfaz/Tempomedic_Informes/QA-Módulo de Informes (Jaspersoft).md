@@ -5,7 +5,7 @@
 * **`cumplimiento_tomas.jrxml`**: Informe de adherencia entre `FECHA_INICIO` y `FECHA_FIN` para un `ID_USUARIO`, con desglose de estados (`Tomada`, `Pospuesta`, `Omitida`, `Pendiente`), cálculo porcentual de cumplimiento y gráfico de barras sincronizado.
 * **`agenda_citas.jrxml`**: Listado cronológico de próximas citas médicas filtradas por rango temporal y `ID_USUARIO`, con recuento total, próximas citas y control de periodos sin citas.
 
-\#\#\# Evidencias de pruebas (QA)  
+### Evidencias de pruebas (QA)  
 
 #### Informe de medicación (`informe_medicacion.jrxml`)
 ![Prueba medicación 01](CapturasPruebas/Prueba_Informe_Medicacion_01.png)
