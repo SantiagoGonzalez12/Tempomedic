@@ -37,21 +37,25 @@ import java.time.LocalTime
 fun PantallaNuevoMedicamento(
     existente: Medicamento?,
     avisoPorDefecto: TipoAviso,
-    onGuardar: (nombre: String, dosis: String, frecuencia: Frecuencia, primeraToma: LocalTime, aviso: TipoAviso) -> Unit,
+    onGuardar: (nombre: String, dosis: String, intervaloHoras: Int, primeraToma: LocalTime, aviso: TipoAviso) -> Unit,
     onVolver: () -> Unit
 ) {
     var nombre by rememberSaveable { mutableStateOf(existente?.nombre ?: "") }
     var dosis by rememberSaveable { mutableStateOf(existente?.dosis ?: "") }
-    var frecuencia by rememberSaveable { mutableStateOf(existente?.frecuencia ?: Frecuencia.CADA_8_HORAS) }
+    var intervaloTexto by rememberSaveable { mutableStateOf(existente?.intervaloHoras?.toString() ?: "") }
     var hora by rememberSaveable { mutableStateOf(existente?.primeraToma?.let(Validadores::digitosDeHora) ?: "") }
     var aviso by rememberSaveable { mutableStateOf(existente?.aviso ?: avisoPorDefecto) }
     var intentado by rememberSaveable { mutableStateOf(false) }
 
+    val intervaloValido = Validadores.parsearIntervaloHorario(intervaloTexto)
+
     fun guardar() {
         intentado = true
         val primeraToma = Validadores.parsearHora(hora)
-        if (nombre.isNotBlank() && dosis.isNotBlank() && primeraToma != null) {
-            onGuardar(nombre.trim(), dosis.trim(), frecuencia, primeraToma, aviso)
+        if (Validadores.esMedicamentoValido(nombre, dosis, intervaloValido, hora) &&
+            intervaloValido != null && primeraToma != null
+        ) {
+            onGuardar(nombre.trim(), dosis.trim(), intervaloValido, primeraToma, aviso)
         }
     }
 
@@ -60,25 +64,38 @@ fun PantallaNuevoMedicamento(
         CampoTextoTempomedic(
             valor = nombre,
             onValorChange = { nombre = it },
-            etiqueta = "Nombre",
+            etiqueta = "Nombre *",
             placeholder = "Ibuprofeno",
             esValido = { it.isNotBlank() },
-            mensajeError = "Indica el nombre del medicamento",
+            mensajeError = "El nombre del medicamento es obligatorio",
             mostrarErrores = intentado,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Next)
         )
         CampoTextoTempomedic(
             valor = dosis,
             onValorChange = { dosis = it },
-            etiqueta = "Dosis",
+            etiqueta = "Dosis *",
             placeholder = "400 mg",
             esValido = { it.isNotBlank() },
-            mensajeError = "Indica la dosis",
+            mensajeError = "La dosis es obligatoria",
             mostrarErrores = intentado,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next)
         )
-        Desplegable("Frecuencia", Frecuencia.entries, frecuencia, { it.texto }, { frecuencia = it })
-        CampoHora(hora, { hora = it }, etiqueta = "Primera toma", mostrarErrores = intentado)
+        CampoTextoTempomedic(
+            valor = intervaloTexto,
+            onValorChange = { intervaloTexto = it },
+            etiqueta = "Intervalo horario (horas) *",
+            placeholder = "Cada cuántas horas (ej. 8)",
+            esValido = { Validadores.parsearIntervaloHorario(it) != null },
+            mensajeError = "Introduce un intervalo mayor que 0 (de 1 a 24 horas)",
+            validarAlEscribir = true,
+            mostrarErrores = intentado,
+            keyboardOptions = KeyboardOptions(
+                keyboardType = androidx.compose.ui.text.input.KeyboardType.Number,
+                imeAction = ImeAction.Next
+            )
+        )
+        CampoHora(hora, { hora = it }, etiqueta = "Primera toma *", mostrarErrores = intentado)
         TituloSeccion("Aviso")
         SelectorOpciones(TipoAviso.entries, aviso, { it.texto }, { aviso = it })
         BotonPrincipal("Guardar", { guardar() })

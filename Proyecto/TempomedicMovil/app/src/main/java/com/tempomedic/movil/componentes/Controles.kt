@@ -51,6 +51,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tempomedic.movil.R
 import com.tempomedic.movil.ui.tema.ColoresTempomedic
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 
 /* Controles comunes de las pantallas (botones, selectores, cabeceras). */
 
@@ -82,7 +88,8 @@ fun BotonSecundario(texto: String, onClick: () -> Unit, modifier: Modifier = Mod
             texto,
             color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center
         )
     }
@@ -112,7 +119,9 @@ fun Enlace(texto: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
 /**
  * Grupo de opciones excluyentes con el aspecto de los bocetos
  * ("● Notificación  ○ Alarma  ○ Ambos").
+ * Se adapta en columna cuando la escala de fuente es alta (>= 1.25x) para evitar cortes de texto en pantallas estrechas.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun <T> SelectorOpciones(
     opciones: List<T>,
@@ -123,28 +132,57 @@ fun <T> SelectorOpciones(
 ) {
     val c = MaterialTheme.colorScheme
     val forma = RoundedCornerShape(14.dp)
-    Row(
-        modifier.fillMaxWidth().selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        opciones.forEach { opcion ->
-            val elegida = opcion == seleccion
-            Box(
-                Modifier
-                    .weight(1f)
-                    .heightIn(min = 52.dp)
-                    .background(if (elegida) c.primary else c.surfaceVariant, forma)
-                    .border(if (elegida) 3.dp else 2.dp, c.outline, forma)
-                    .selectable(selected = elegida, role = Role.RadioButton) { onSeleccion(opcion) }
-                    .padding(horizontal = 6.dp, vertical = 8.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = (if (elegida) "● " else "○ ") + texto(opcion),
-                    color = if (elegida) c.onPrimary else c.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodyLarge,
-                    textAlign = TextAlign.Center
-                )
+    val apilarVertical = LocalDensity.current.fontScale >= 1.25f
+
+    if (apilarVertical) {
+        Column(
+            modifier = modifier.fillMaxWidth().selectableGroup(),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            opciones.forEach { opcion ->
+                val elegida = opcion == seleccion
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 52.dp)
+                        .background(if (elegida) c.primary else c.surfaceVariant, forma)
+                        .border(if (elegida) 3.dp else 2.dp, c.outline, forma)
+                        .selectable(selected = elegida, role = Role.RadioButton) { onSeleccion(opcion) }
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    contentAlignment = Alignment.CenterStart
+                ) {
+                    Text(
+                        text = (if (elegida) "● " else "○ ") + texto(opcion),
+                        color = if (elegida) c.onPrimary else c.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
+            }
+        }
+    } else {
+        Row(
+            modifier.fillMaxWidth().selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            opciones.forEach { opcion ->
+                val elegida = opcion == seleccion
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = 52.dp)
+                        .background(if (elegida) c.primary else c.surfaceVariant, forma)
+                        .border(if (elegida) 3.dp else 2.dp, c.outline, forma)
+                        .selectable(selected = elegida, role = Role.RadioButton) { onSeleccion(opcion) }
+                        .padding(horizontal = 6.dp, vertical = 8.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = (if (elegida) "● " else "○ ") + texto(opcion),
+                        color = if (elegida) c.onPrimary else c.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyLarge,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
         }
     }
@@ -222,7 +260,9 @@ fun CasillaVerificacion(texto: String, marcada: Boolean, onCambio: (Boolean) -> 
 fun TituloSeccion(texto: String, modifier: Modifier = Modifier) {
     Text(
         texto.uppercase(),
-        modifier = modifier.padding(top = 8.dp, bottom = 8.dp),
+        modifier = modifier
+            .padding(top = 8.dp, bottom = 8.dp)
+            .semantics { heading() },
         style = MaterialTheme.typography.titleSmall,
         fontWeight = FontWeight.Bold
     )

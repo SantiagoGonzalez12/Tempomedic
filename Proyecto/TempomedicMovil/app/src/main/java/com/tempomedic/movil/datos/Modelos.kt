@@ -40,14 +40,14 @@ data class Medicamento(
     val id: Long,
     val nombre: String,
     val dosis: String,
-    val frecuencia: Frecuencia,
+    val intervaloHoras: Int,
     val primeraToma: LocalTime,
     val aviso: TipoAviso
 ) {
     /** Horas de toma de un día, desde la primera toma hasta medianoche. */
     fun horasDelDia(): List<LocalTime> {
         val inicio = primeraToma.toSecondOfDay() / 60
-        val paso = frecuencia.horas * 60
+        val paso = intervaloHoras.coerceAtLeast(1) * 60
         return generateSequence(inicio) { it + paso }
             .takeWhile { it < 24 * 60 }
             .map { LocalTime.of(it / 60, it % 60) }
@@ -61,10 +61,12 @@ data class Medicamento(
         else ahora.toLocalDate().plusDays(1).atTime(horasDelDia().first())
     }
 
-    /** Texto de la pauta, como en el boceto: "Cada 8 horas" o "Diaria · 09:00". */
-    fun textoPauta(): String =
-        if (frecuencia == Frecuencia.DIARIA) "${frecuencia.texto} · ${primeraToma.texto()}"
-        else frecuencia.texto
+    /** Texto de la pauta: "Cada 8 horas", "Cada 1 hora" o "Diaria · 09:00" si es 24 h. */
+    fun textoPauta(): String = when (intervaloHoras) {
+        24 -> "Diaria · ${primeraToma.texto()}"
+        1 -> "Cada 1 hora"
+        else -> "Cada $intervaloHoras horas"
+    }
 
     /** "14:00" si es hoy, "mañana 09:00" si es mañana. */
     fun textoProximaToma(ahora: LocalDateTime): String {

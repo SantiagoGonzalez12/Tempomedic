@@ -44,6 +44,9 @@ import com.tempomedic.movil.ui.pantallas.PantallaPedirCita
 import com.tempomedic.movil.ui.pantallas.PantallaRecuperarContrasena
 import com.tempomedic.movil.ui.tema.ColoresTempomedic
 import kotlinx.coroutines.launch
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 
 /** Rutas de navegación (una por boceto). */
 object Rutas {
@@ -264,8 +267,17 @@ private fun BarraInferior(rutaActual: String?, onIr: (String) -> Unit) {
             NavigationBarItem(
                 selected = p.ruta == rutaActual,
                 onClick = { if (p.ruta != rutaActual) onIr(p.ruta) },
-                icon = { Icon(p.icono, contentDescription = null) },
-                label = { Text(p.texto, maxLines = 1) },
+                icon = { Icon(p.icono, contentDescription = p.texto) },
+                label = {
+                    Text(
+                        text = p.texto,
+                        fontSize = 11.sp,
+                        maxLines = 2,
+                        softWrap = true,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center
+                    )
+                },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = Color.Black,
                     selectedTextColor = Color.Black,

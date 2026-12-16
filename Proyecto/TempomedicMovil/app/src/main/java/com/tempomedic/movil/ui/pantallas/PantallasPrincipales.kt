@@ -236,7 +236,23 @@ fun PantallaAjustes(
         SelectorOpciones(TipoAviso.entries, vm.avisoPorDefecto, { it.texto }, vm::cambiarAviso)
 
         TituloSeccion("Tamaño de texto")
-        SelectorOpciones(TamanoTexto.entries, vm.tamanoTexto, { it.texto }, vm::cambiarTamano)
+        SelectorOpciones(
+            opciones = TamanoTexto.entries,
+            seleccion = vm.tamanoTexto,
+            texto = { it.texto },
+            onSeleccion = { nuevoTamano ->
+                vm.cambiarTamano(nuevoTamano)
+                avisar("Tamaño de texto: ${nuevoTamano.texto} (${(nuevoTamano.escala * 100).toInt()} %)")
+            }
+        )
+        TarjetaTempomedic {
+            val porcentaje = (vm.tamanoTexto.escala * 100).toInt()
+            Text(
+                text = "Vista previa ($porcentaje %): Paracetamol 650 mg · Próxima toma a las 14:00.",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
 
         TituloSeccion("Tema")
         SelectorOpciones(TemaApp.entries, vm.tema, { it.texto }, vm::cambiarTema)

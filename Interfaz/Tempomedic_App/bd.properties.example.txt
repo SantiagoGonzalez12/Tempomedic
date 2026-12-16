@@ -4,6 +4,7 @@ brecha de seguridad, se deben de hacer los siguientes pasos:
 1. Crear en la raíz de Tempomedic_App el archivo de texto
     bd.properties este debe de contener la siguiente estructura
 bd.url=jdbc:postgresql://url
+bd.bbdd=nombre_BBDD
 bd.usuario=usuario_neon
 bd.password=CONTRASEÑA_AQUI
 
@@ -13,8 +14,9 @@ bd.password=CONTRASEÑA_AQUI
     cuadro que encima pone "Connection string".
 
 3. De lo que pone en el cuadro
-    3.1. Para sacar la URL, hay que pillar todo lo que hay detras
-        del @
-    3.2. Para el usuario, es lo que esta entre la // y los :
-    3.3. Para la contraseña, es lo que esta entre los : y @, puede
-        aparecer con ***, para verla pulsa el boton "Show password"
+    3.1. Para sacar la URL, hay que pillar todo lo que hay dentro
+        del PGHOST=''
+    3.2. Para la bbdd, es lo que viene dentro de PGDATABASE=''
+    3.3. Para el usuario, es lo que viene dentro de PGUSER=''
+    3.4. Para la contraseña, es lo que esta dentro de PGPASSWORD='', puede
+        aparecer con ***, para verla pulsa el boton "Show password".

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1632" width="1600" height="1632" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<title>Diagrama de casos de uso UML - Tempomedic</title><desc>Actores: Usuario, Servicio de correo, Sensor biométrico (simulado), Sistema de avisos. Sistema: Tempomedic.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#000" stroke-width="1.5"/></marker></defs>
+<rect width="1600" height="1632" fill="#fff"/>
+<text x="800.0" y="40" text-anchor="middle" font-size="24" font-weight="bold">Tempomedic · Diagrama de casos de uso</text>
+<rect x="330" y="64" width="920" height="1552" fill="#fff" stroke="#000" stroke-width="2.5"/>
+<text x="350" y="90" font-size="18" font-weight="bold">«sistema» Tempomedic</text>
+<rect x="350" y="108" width="880" height="240" fill="#f4f4f4" stroke="#555" stroke-dasharray="6 4"/>
+<text x="360" y="125" font-size="14" font-weight="bold" fill="#222">Paquete: Acceso y seguridad</text>
+<rect x="350" y="358" width="880" height="294" fill="#f4f4f4" stroke="#555" stroke-dasharray="6 4"/>
+<text x="360" y="375" font-size="14" font-weight="bold" fill="#222">Paquete: Hoy</text>
+<rect x="350" y="662" width="880" height="240" fill="#f4f4f4" stroke="#555" stroke-dasharray="6 4"/>
+<text x="360" y="679" font-size="14" font-weight="bold" fill="#222">Paquete: Medicamentos</text>
+<rect x="350" y="912" width="880" height="240" fill="#f4f4f4" stroke="#555" stroke-dasharray="6 4"/>
+<text x="360" y="929" font-size="14" font-weight="bold" fill="#222">Paquete: Citas</text>
+<rect x="350" y="1162" width="880" height="402" fill="#f4f4f4" stroke="#555" stroke-dasharray="6 4"/>
+<text x="360" y="1179" font-size="14" font-weight="bold" fill="#222">Paquete: Ajustes</text>
+<line x1="172" y1="812.0" x2="410" y2="156" stroke="#000" stroke-width="1.2"/>
+<line x1="172" y1="812.0" x2="410" y2="210" stroke="#000" stroke-width="1.2"/>
+<line x1="172" y1="812.0" x2="410" y2="264" stroke="#000" stroke-width="1.2"/>
+<line x1="172" y1="812.0" x2="410" y2="318" stroke="#000" stroke-width="1.2"/>
+<line x1="172" y1="812.0" x2="410" y2="406" stroke="#000" stroke-width="1.2"/>
+<line x1="172" y1="812.0" x2="410" y2="622" stroke="#000" stroke-width="1.2"/>
+<line x1="172" y1="812.0" x2="410" y2="710" stroke="#000" stroke-width="1.2"/>
+<line x1="172" y1="812.0" x2="410" y2="960" stroke="#000" stroke-width="1.2"/>
+<line x1="172" y1="812.0" x2="410" y2="1210" stroke="#000" stroke-width="1.2"/>
+<line x1="172" y1="812.0" x2="410" y2="1264" stroke="#000" stroke-width="1.2"/>
+<line x1="172" y1="812.0" x2="410" y2="1318" stroke="#000" stroke-width="1.2"/>
+<line x1="172" y1="812.0" x2="410" y2="1372" stroke="#000" stroke-width="1.2"/>
+<line x1="172" y1="812.0" x2="410" y2="1426" stroke="#000" stroke-width="1.2"/>
+<line x1="172" y1="812.0" x2="410" y2="1480" stroke="#000" stroke-width="1.2"/>
+<line x1="172" y1="812.0" x2="410" y2="1534" stroke="#000" stroke-width="1.2"/>
+<line x1="860" y1="210" x2="710" y2="210" stroke="#000" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<text x="815" y="204" text-anchor="middle" font-size="12" font-style="italic">«extend»</text>
+<line x1="710" y1="764" x2="860" y2="764" stroke="#000" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<text x="815" y="758" text-anchor="middle" font-size="12" font-style="italic">«include»</text>
+<line x1="710" y1="1014" x2="860" y2="1014" stroke="#000" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<text x="815" y="1008" text-anchor="middle" font-size="12" font-style="italic">«include»</text>
+<line x1="710" y1="1534" x2="860" y2="1534" stroke="#000" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<text x="815" y="1528" text-anchor="middle" font-size="12" font-style="italic">«include»</text>
+<path d="M666.1 445.2 C716.1 445.2 716.1 420.8 666.1 420.8" fill="none" stroke="#000" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<path d="M666.1 499.2 C746.1 499.2 746.1 420.8 666.1 420.8" fill="none" stroke="#000" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<path d="M666.1 553.2 C776.1 553.2 776.1 420.8 666.1 420.8" fill="none" stroke="#000" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<path d="M666.1 749.2 C716.1 749.2 716.1 724.8 666.1 724.8" fill="none" stroke="#000" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<path d="M666.1 803.2 C746.1 803.2 746.1 724.8 666.1 724.8" fill="none" stroke="#000" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<path d="M666.1 857.2 C776.1 857.2 776.1 724.8 666.1 724.8" fill="none" stroke="#000" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<path d="M666.1 999.2 C716.1 999.2 716.1 974.8 666.1 974.8" fill="none" stroke="#000" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<path d="M666.1 1053.2 C746.1 1053.2 746.1 974.8 666.1 974.8" fill="none" stroke="#000" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<path d="M666.1 1107.2 C776.1 1107.2 776.1 974.8 666.1 974.8" fill="none" stroke="#000" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<text x="756.6" y="518.0" font-size="12" font-style="italic">«extend»</text>
+<text x="756.6" y="822.0" font-size="12" font-style="italic">«extend»</text>
+<text x="756.6" y="1072.0" font-size="12" font-style="italic">«extend»</text>
+<ellipse cx="560" cy="156" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="161" text-anchor="middle" font-size="14">CU-01 · Crear cuenta</text>
+<ellipse cx="560" cy="210" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="215" text-anchor="middle" font-size="14">CU-02 · Iniciar sesión</text>
+<ellipse cx="560" cy="264" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="269" text-anchor="middle" font-size="14">CU-04 · Desbloquear con PIN</text>
+<ellipse cx="560" cy="318" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="323" text-anchor="middle" font-size="14">CU-05 · Desbloquear con biometría</text>
+<ellipse cx="560" cy="406" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="411" text-anchor="middle" font-size="14">CU-06 · Consultar vista «Hoy»</text>
+<ellipse cx="560" cy="460" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="465" text-anchor="middle" font-size="14">CU-07 · Marcar toma como tomada</text>
+<ellipse cx="560" cy="514" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="519" text-anchor="middle" font-size="14">CU-08 · Posponer toma</text>
+<ellipse cx="560" cy="568" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="573" text-anchor="middle" font-size="14">CU-09 · Omitir toma</text>
+<ellipse cx="560" cy="622" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="627" text-anchor="middle" font-size="14">CU-10 · Recibir aviso de toma</text>
+<ellipse cx="560" cy="710" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="715" text-anchor="middle" font-size="14">CU-11 · Consultar medicamentos</text>
+<ellipse cx="560" cy="764" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="769" text-anchor="middle" font-size="14">CU-12 · Añadir medicamento</text>
+<ellipse cx="560" cy="818" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="823" text-anchor="middle" font-size="14">CU-13 · Editar medicamento</text>
+<ellipse cx="560" cy="872" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="877" text-anchor="middle" font-size="14">CU-14 · Eliminar medicamento</text>
+<ellipse cx="560" cy="960" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="965" text-anchor="middle" font-size="14">CU-15 · Consultar citas</text>
+<ellipse cx="560" cy="1014" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="1019" text-anchor="middle" font-size="14">CU-16 · Pedir cita</text>
+<ellipse cx="560" cy="1068" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="1073" text-anchor="middle" font-size="14">CU-17 · Editar cita</text>
+<ellipse cx="560" cy="1122" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="1127" text-anchor="middle" font-size="14">CU-18 · Cancelar cita</text>
+<ellipse cx="560" cy="1210" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="1215" text-anchor="middle" font-size="14">CU-19 · Configurar aviso por defecto</text>
+<ellipse cx="560" cy="1264" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="1269" text-anchor="middle" font-size="14">CU-20 · Cambiar tamaño de texto</text>
+<ellipse cx="560" cy="1318" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="1323" text-anchor="middle" font-size="14">CU-21 · Cambiar tema</text>
+<ellipse cx="560" cy="1372" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="1377" text-anchor="middle" font-size="14">CU-22 · Activar/desactivar PIN</text>
+<ellipse cx="560" cy="1426" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="1431" text-anchor="middle" font-size="14">CU-23 · Activar/desactivar biometría</text>
+<ellipse cx="560" cy="1480" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="1485" text-anchor="middle" font-size="14">CU-24 · Cerrar sesión</text>
+<ellipse cx="560" cy="1534" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="560" y="1539" text-anchor="middle" font-size="14">CU-25 · Eliminar cuenta</text>
+<ellipse cx="1010" cy="210" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="1010" y="215" text-anchor="middle" font-size="14">CU-03 · Recuperar contraseña</text>
+<ellipse cx="1010" cy="764" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="1010" y="769" text-anchor="middle" font-size="14">CU-26 · Elegir tipo de aviso</text>
+<ellipse cx="1010" cy="1014" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="1010" y="1019" text-anchor="middle" font-size="14">CU-27 · Seleccionar centro</text>
+<ellipse cx="1010" cy="1534" rx="150" ry="21" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<text x="1010" y="1539" text-anchor="middle" font-size="14">CU-28 · Confirmar eliminación</text>
+<g stroke="#000" stroke-width="2" fill="none"><circle cx="150" cy="788.0" r="12"/><line x1="150" y1="800.0" x2="150" y2="832.0"/><line x1="128" y1="812.0" x2="172" y2="812.0"/><line x1="150" y1="832.0" x2="132" y2="860.0"/><line x1="150" y1="832.0" x2="168" y2="860.0"/></g><text x="150" y="880.0" text-anchor="middle" font-size="14" font-weight="bold">Usuario</text>
+<line x1="1388" y1="204" x2="1160" y2="210" stroke="#000" stroke-width="1.2"/>
+<g stroke="#000" stroke-width="2" fill="none"><circle cx="1410" cy="180" r="12"/><line x1="1410" y1="192" x2="1410" y2="224"/><line x1="1388" y1="204" x2="1432" y2="204"/><line x1="1410" y1="224" x2="1392" y2="252"/><line x1="1410" y1="224" x2="1428" y2="252"/></g><text x="1410" y="272" text-anchor="middle" font-size="14" font-weight="bold">Servicio de correo</text>
+<line x1="1388" y1="362" x2="710" y2="318" stroke="#000" stroke-width="1.2"/>
+<g stroke="#000" stroke-width="2" fill="none"><circle cx="1410" cy="338" r="12"/><line x1="1410" y1="350" x2="1410" y2="382"/><line x1="1388" y1="362" x2="1432" y2="362"/><line x1="1410" y1="382" x2="1392" y2="410"/><line x1="1410" y1="382" x2="1428" y2="410"/></g><text x="1410" y="430" text-anchor="middle" font-size="14" font-weight="bold">Sensor biométrico</text><text x="1410" y="447" text-anchor="middle" font-size="14" font-weight="bold">(simulado)</text>
+<line x1="1388" y1="616" x2="710" y2="622" stroke="#000" stroke-width="1.2"/>
+<g stroke="#000" stroke-width="2" fill="none"><circle cx="1410" cy="592" r="12"/><line x1="1410" y1="604" x2="1410" y2="636"/><line x1="1388" y1="616" x2="1432" y2="616"/><line x1="1410" y1="636" x2="1392" y2="664"/><line x1="1410" y1="636" x2="1428" y2="664"/></g><text x="1410" y="684" text-anchor="middle" font-size="14" font-weight="bold">Sistema de avisos</text><text x="1410" y="701" text-anchor="middle" font-size="14" font-weight="bold">(notificaciones/alarma)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkMjliY2MyZC1mZjczLTRlYzUtYjIwYy05M2FhM2NlMThiOGMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKBHgu66jOek2XbXSGJ7SfwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkYTJhMWQ0MC01ZGJjLTQ3MmMtYWJhNy05NGI0OWZjNzczYWVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoeqjIhayqNQ48oJjui5BoAwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghvtg1xzU3RvinT21mhiUzPhrYAJkxqMa5RyiH1fyLyOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGkosCMWexsH1jf8KXbyCp0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIE9lWLcHMkW82wOpnPAz6vwPN3gbvrOTQvfCmweHswMkZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTCoZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQyOWJjYzJkLWZmNzMtNGVjNS1iMjBjLTkzYWEzY2UxOGI4Yy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjEzYTE4MTkwLTdlNzQtNGMwNy1iNWJiLTkwNTkwMGVmOWUzZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCG+2DXHNTdG+KdPbWaGJTM+GtgAmTGoxrlHKIfV/IvI6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggXYJA5kMXbRVz8XQSFsZ11a6IHo+3BG3/oF5AJknYg9OiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggwZYfugALBYRrVujceFY/F5JBB47xLBxgqOUgHcFBU+Z0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGZ8C28uAO9BT2G9c6R3F+PBWyTaez5xggrbSW2DiTByU4d8BGiGFigqWG8Q3omDoOFdkMpyZNpxuGHGEj/O0s4=</c2pa:manifest></metadata></svg>

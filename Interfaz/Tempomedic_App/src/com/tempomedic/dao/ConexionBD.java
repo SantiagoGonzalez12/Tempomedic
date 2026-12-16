@@ -46,6 +46,7 @@ public class ConexionBD {
         if (conexion == null) {
             try {
                 String url = System.getenv("BD_URL");
+                String bd = System.getenv("BD_DB");
                 String usuario = System.getenv("BD_USER");
                 String pass = System.getenv("BD_PASSWORD");
                 
@@ -54,10 +55,11 @@ public class ConexionBD {
                     Properties props = new Properties();
                     FileInputStream fis = null;
                     try {
-                        fis = new FileInputStream("bd.properties");
+                        fis = new FileInputStream("bd.properties.txt");
                         props.load(fis);
                         
                         url = props.getProperty("bd.url");
+                        bd = props.getProperty("bd.bbdd");
                         usuario = props.getProperty("bd.usuario");
                         pass = props.getProperty("bd.password");
                     } catch (IOException ioe) {
@@ -74,11 +76,15 @@ public class ConexionBD {
                     }
                 }
                 
+                //Unir a la URL el nombre de la BD y el parámetro SSL
+                if (url != null && bd != null) {
+                    url = url.trim() + bd.trim() + "?sslmode=require";
+                }
+                
                 //Cargar el driver de PostgreSQL
                 Class.forName("org.postgresql.Driver");
                 //Establecer la conexión
-                conexion = DriverManager.getConnection(url, usuario, pass
-                );
+                conexion = DriverManager.getConnection(url, usuario, pass);
                 System.out.println("Conexión establecida con Neon.");
             } catch (ClassNotFoundException cnfe) {
                 System.err.println("Error: no se encontró el driver de PostgreSQL.");

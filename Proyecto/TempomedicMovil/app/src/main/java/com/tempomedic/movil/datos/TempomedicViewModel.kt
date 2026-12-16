@@ -158,10 +158,10 @@ class TempomedicViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Alta (id = null) o edición de un medicamento. */
     fun guardarMedicamento(
-        id: Long?, nombre: String, dosis: String, frecuencia: Frecuencia,
+        id: Long?, nombre: String, dosis: String, intervaloHoras: Int,
         primeraToma: LocalTime, aviso: TipoAviso
     ) {
-        val nuevo = Medicamento(id ?: siguienteId(), nombre, dosis, frecuencia, primeraToma, aviso)
+        val nuevo = Medicamento(id ?: siguienteId(), nombre, dosis, intervaloHoras, primeraToma, aviso)
         val i = medicamentos.indexOfFirst { it.id == nuevo.id }
         if (i >= 0) medicamentos[i] = nuevo else medicamentos.add(nuevo)
         almacen.guardarMedicamentos(medicamentos)
@@ -205,9 +205,9 @@ class TempomedicViewModel(app: Application) : AndroidViewModel(app) {
         medicamentos.clear()
         medicamentos.addAll(
             listOf(
-                Medicamento(1, "Paracetamol", "650 mg", Frecuencia.CADA_8_HORAS, LocalTime.of(6, 0), TipoAviso.NOTIFICACION),
-                Medicamento(2, "Omeprazol", "20 mg", Frecuencia.DIARIA, LocalTime.of(9, 0), TipoAviso.NOTIFICACION),
-                Medicamento(3, "Ibuprofeno", "400 mg", Frecuencia.CADA_12_HORAS, LocalTime.of(9, 0), TipoAviso.ALARMA)
+                Medicamento(1, "Paracetamol", "650 mg", 8, LocalTime.of(6, 0), TipoAviso.NOTIFICACION),
+                Medicamento(2, "Omeprazol", "20 mg", 24, LocalTime.of(9, 0), TipoAviso.NOTIFICACION),
+                Medicamento(3, "Ibuprofeno", "400 mg", 12, LocalTime.of(9, 0), TipoAviso.ALARMA)
             )
         )
         citas.clear()
