@@ -727,7 +727,7 @@ is divided into following sections:
                         <jvmarg value="-ea"/>
                         <arg line="${testng.debug.mode}"/>
                         <arg line="-d ${build.test.results.dir}"/>
-                        <arg line="-verbose 5"/>
+                        <arg line="-listener org.testng.reporters.VerboseReporter"/>
                         <arg line="${testng.cmd.args}"/>
                     </customizeDebuggee>
                 </j2seproject3:debug>

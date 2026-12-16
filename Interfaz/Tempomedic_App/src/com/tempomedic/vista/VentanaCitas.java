@@ -70,6 +70,7 @@ public class VentanaCitas extends javax.swing.JFrame {
         btnCancelarCita1 = new javax.swing.JButton();
         pnlAcciones = new javax.swing.JPanel();
         btnPedirCita = new javax.swing.JButton();
+        btnInformeCita = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("VentanaCitas");
@@ -506,7 +507,7 @@ public class VentanaCitas extends javax.swing.JFrame {
         pnlAcciones.setBackground(new java.awt.Color(255, 255, 255));
         pnlAcciones.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 18, 18, 18));
         pnlAcciones.setOpaque(false);
-        pnlAcciones.setLayout(new java.awt.BorderLayout());
+        pnlAcciones.setLayout(new java.awt.GridBagLayout());
 
         btnPedirCita.setBackground(new java.awt.Color(59, 106, 118));
         btnPedirCita.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
@@ -514,7 +515,7 @@ public class VentanaCitas extends javax.swing.JFrame {
         btnPedirCita.setText("Pedir cita");
         btnPedirCita.setBorderPainted(false);
         btnPedirCita.setFocusPainted(false);
-        btnPedirCita.setPreferredSize(new java.awt.Dimension(800, 45));
+        btnPedirCita.setPreferredSize(new java.awt.Dimension(100, 45));
         btnPedirCita.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
                 btnPedirCitaFocusGained(evt);
@@ -532,7 +533,44 @@ public class VentanaCitas extends javax.swing.JFrame {
             }
         });
         btnPedirCita.addActionListener(this::btnPedirCitaActionPerformed);
-        pnlAcciones.add(btnPedirCita, java.awt.BorderLayout.CENTER);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 0.7;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 12);
+        pnlAcciones.add(btnPedirCita, gridBagConstraints);
+
+        btnInformeCita.setBackground(new java.awt.Color(59, 106, 118));
+        btnInformeCita.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        btnInformeCita.setForeground(new java.awt.Color(255, 255, 255));
+        btnInformeCita.setText("Generar informe");
+        btnInformeCita.setBorderPainted(false);
+        btnInformeCita.setFocusPainted(false);
+        btnInformeCita.setPreferredSize(new java.awt.Dimension(100, 45));
+        btnInformeCita.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                btnInformeCitaFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                btnInformeCitaFocusLost(evt);
+            }
+        });
+        btnInformeCita.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btnInformeCitaMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btnInformeCitaMouseExited(evt);
+            }
+        });
+        btnInformeCita.addActionListener(this::btnInformeCitaActionPerformed);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 0.3;
+        pnlAcciones.add(btnInformeCita, gridBagConstraints);
 
         pnlContenido.add(pnlAcciones, java.awt.BorderLayout.SOUTH);
 
@@ -784,6 +822,30 @@ public class VentanaCitas extends javax.swing.JFrame {
         notificador.notificar(this, TipoInteraccion.ACCION, "btnAjustes");
     }//GEN-LAST:event_btnAjustesActionPerformed
 
+    private void btnInformeCitaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInformeCitaActionPerformed
+        notificador.notificar(this, TipoInteraccion.ACCION, "btnInformeCita");
+    }//GEN-LAST:event_btnInformeCitaActionPerformed
+
+    private void btnInformeCitaMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnInformeCitaMouseExited
+        notificador.notificar(this, TipoInteraccion.RATON_SALE, "btnInformeCita");
+        EfectosVisuales.salir(btnInformeCita);
+    }//GEN-LAST:event_btnInformeCitaMouseExited
+
+    private void btnInformeCitaMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnInformeCitaMouseEntered
+        notificador.notificar(this, TipoInteraccion.RATON_ENTRA, "btnInformeCita");
+        EfectosVisuales.entrar(btnInformeCita);
+    }//GEN-LAST:event_btnInformeCitaMouseEntered
+
+    private void btnInformeCitaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnInformeCitaFocusLost
+        notificador.notificar(this, TipoInteraccion.FOCO_PERDIDO, "btnInformeCita");
+        EfectosVisuales.perderFoco(btnInformeCita);
+    }//GEN-LAST:event_btnInformeCitaFocusLost
+
+    private void btnInformeCitaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_btnInformeCitaFocusGained
+        notificador.notificar(this, TipoInteraccion.FOCO_GANADO, "btnInformeCita");
+        EfectosVisuales.ganarFoco(btnInformeCita);
+    }//GEN-LAST:event_btnInformeCitaFocusGained
+
     /**
      * @param args the command line arguments
      */
@@ -817,6 +879,7 @@ public class VentanaCitas extends javax.swing.JFrame {
     private javax.swing.JButton btnEditar;
     private javax.swing.JButton btnEditar1;
     private javax.swing.JButton btnHoy;
+    private javax.swing.JButton btnInformeCita;
     private javax.swing.JButton btnMedicamentos;
     private javax.swing.JButton btnPedirCita;
     private javax.swing.Box.Filler filler1;
