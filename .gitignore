@@ -4,3 +4,5 @@
 /Interfaz/Tempomedic_App/dist/
 bd.properties
 bd.properties.txt
+/Tempomedic_App/target/
+/Tempomedic_AppMaven/target/
