@@ -5,6 +5,11 @@
 package com.tempomedic.vista;
 
 import java.awt.event.KeyEvent;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
+import java.util.List;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComponent;
 import javax.swing.JSpinner;
 import javax.swing.KeyStroke;
@@ -23,10 +28,138 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
     public DialogoFiltrosCumplimiento(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        initComponents();
         configurarDialogo();
         pack();
         setLocationRelativeTo(parent);
+    }
+    
+    /**
+    * Configura formato de fechas, valores por defecto y atajos de teclado.
+    */
+    private void configurarDialogo() {
+       spnFechaInicio.setEditor(new JSpinner.DateEditor(spnFechaInicio, "dd/MM/yyyy"));
+       spnFechaFin.setEditor(new JSpinner.DateEditor(spnFechaFin, "dd/MM/yyyy"));
+
+       LocalDate hoy = LocalDate.now();
+       spnFechaFin.setValue(aDate(hoy));
+       spnFechaInicio.setValue(aDate(hoy.minusMonths(1)));
+
+       lblMensaje.setText(" ");
+       getRootPane().setDefaultButton(btnGenerarInforme);
+       getRootPane().registerKeyboardAction(
+           e -> dispose(),
+           KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0),
+           JComponent.WHEN_IN_FOCUSED_WINDOW);
+    }
+    
+    /** Texto de la opción por defecto del desplegable de medicamentos. */
+    public static final String OPCION_TODOS = "Todos los medicamentos";
+
+    /** Indica si el usuario cerró el diálogo pulsando "Generar informe". */
+    private boolean aceptado;
+    
+    /**
+    * Convierte una fecha local en el tipo que usa el modelo del JSpinner.
+    *
+    * @param fecha fecha a convertir.
+    * @return la misma fecha a las 00:00 de la zona horaria del sistema.
+    */
+    private static Date aDate(LocalDate fecha) {
+        return Date.from(fecha.atStartOfDay(ZoneId.systemDefault()).toInstant());
+    }
+
+    /**
+     * Lee el valor de un selector de fecha como fecha local.
+     *
+     * @param selector spinner con modelo de fecha.
+     * @return la fecha seleccionada, sin hora.
+     */
+    private static LocalDate leerFecha(JSpinner selector) {
+        return ((Date) selector.getValue()).toInstant()
+                .atZone(ZoneId.systemDefault()).toLocalDate();
+    }
+
+    /**
+     * Activa o desactiva los selectores de fecha según el checkbox
+     * "Todo el histórico" y limpia el mensaje anterior.
+     */
+    private void actualizarEstadoFechas() {
+        boolean usarRango = !chkTodoHistorico.isSelected();
+        spnFechaInicio.setEnabled(usarRango);
+        spnFechaFin.setEnabled(usarRango);
+        lblMensaje.setText(" ");
+    }
+
+    /**
+     * Comprueba que el rango de fechas sea coherente. Si no lo es, muestra un
+     * mensaje de texto y devuelve el foco al selector de fecha fin.
+     *
+     * @return {@code true} si los filtros son válidos.
+     */
+    private boolean validarFiltros() {
+        if (chkTodoHistorico.isSelected()) {
+            return true;
+        }
+        if (leerFecha(spnFechaFin).isBefore(leerFecha(spnFechaInicio))) {
+            lblMensaje.setText("Error: la fecha de fin no puede ser anterior a la fecha de inicio.");
+            spnFechaFin.requestFocusInWindow();
+            return false;
+        }
+        lblMensaje.setText(" ");
+        return true;
+    }
+    
+    /**
+    * Indica si el usuario confirmó los filtros con "Generar informe".
+    *
+    * @return {@code false} si cerró con Cancelar, Esc o la X de la ventana.
+    */
+    public boolean isAceptado() {
+        return aceptado;
+    }
+
+    /**
+     * Devuelve la fecha de inicio del filtro.
+     *
+     * @return la fecha de inicio, o {@code null} si se eligió "Todo el histórico".
+     */
+    public LocalDate getFechaInicio() {
+        return chkTodoHistorico.isSelected() ? null : leerFecha(spnFechaInicio);
+    }
+
+    /**
+     * Devuelve la fecha de fin del filtro.
+     *
+     * @return la fecha de fin, o {@code null} si se eligió "Todo el histórico".
+     */
+    public LocalDate getFechaFin() {
+        return chkTodoHistorico.isSelected() ? null : leerFecha(spnFechaFin);
+    }
+
+    /**
+     * Devuelve el medicamento elegido en el desplegable.
+     *
+     * @return el nombre del medicamento, o {@code null} si se eligió
+     *         "Todos los medicamentos".
+     */
+    public String getMedicamentoSeleccionado() {
+        String elegido = (String) cmbMedicamento.getSelectedItem();
+        return OPCION_TODOS.equals(elegido) ? null : elegido;
+    }
+
+    /**
+     * Rellena el desplegable con los medicamentos del usuario, manteniendo
+     * la opción "Todos los medicamentos" como primera.
+     *
+     * @param nombres nombres de los medicamentos a mostrar.
+     */
+    public void cargarMedicamentos(List<String> nombres) {
+        DefaultComboBoxModel<String> modelo = new DefaultComboBoxModel<>();
+        modelo.addElement(OPCION_TODOS);
+        for (String nombre : nombres) {
+            modelo.addElement(nombre);
+        }
+        cmbMedicamento.setModel(modelo);
     }
     
     /**
@@ -68,7 +201,6 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
         getContentPane().add(lblFechaInicio, gridBagConstraints);
 
         spnFechaInicio.setModel(new javax.swing.SpinnerDateModel());
-        spnFechaInicio.setPreferredSize(new java.awt.Dimension(150, 36));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
@@ -90,7 +222,6 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
         getContentPane().add(lblFechaFin, gridBagConstraints);
 
         spnFechaFin.setModel(new javax.swing.SpinnerDateModel());
-        spnFechaFin.setPreferredSize(new java.awt.Dimension(150, 36));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -148,15 +279,13 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
 
         btnCancelar.setMnemonic('C');
         btnCancelar.setText("Cancelar");
-        btnCancelar.setMinimumSize(new java.awt.Dimension(110, 44));
-        btnCancelar.setPreferredSize(new java.awt.Dimension(110, 44));
+        btnCancelar.setMargin(new java.awt.Insets(10, 20, 10, 20));
         btnCancelar.addActionListener(this::btnCancelarActionPerformed);
         pnlBotones.add(btnCancelar);
 
         btnGenerarInforme.setMnemonic('G');
         btnGenerarInforme.setText("Generar informe");
-        btnGenerarInforme.setMinimumSize(new java.awt.Dimension(160, 44));
-        btnGenerarInforme.setPreferredSize(new java.awt.Dimension(160, 44));
+        btnGenerarInforme.setMargin(new java.awt.Insets(10, 20, 10, 20));
         btnGenerarInforme.addActionListener(this::btnGenerarInformeActionPerformed);
         pnlBotones.add(btnGenerarInforme);
 
@@ -173,27 +302,16 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
     
-    /**
-    * Configura el formato de fecha y el comportamiento de teclado del diálogo.
-    */
-   private void configurarDialogo() {
-       spnFechaInicio.setEditor(new JSpinner.DateEditor(spnFechaInicio, "dd/MM/yyyy"));
-       spnFechaFin.setEditor(new JSpinner.DateEditor(spnFechaFin, "dd/MM/yyyy"));
-       // Enter activa "Generar informe"
-       getRootPane().setDefaultButton(btnGenerarInforme);
-       // Esc cierra el diálogo
-       getRootPane().registerKeyboardAction(
-           e -> dispose(),
-           KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0),
-           JComponent.WHEN_IN_FOCUSED_WINDOW);
-   }
-    
     private void btnGenerarInformeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarInformeActionPerformed
-        // TODO add your handling code here:
+        if (!validarFiltros()) {
+            return;
+        }
+        aceptado = true;
+        dispose();
     }//GEN-LAST:event_btnGenerarInformeActionPerformed
 
     private void chkTodoHistoricoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkTodoHistoricoActionPerformed
-        // TODO add your handling code here:
+        actualizarEstadoFechas();
     }//GEN-LAST:event_chkTodoHistoricoActionPerformed
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
@@ -228,7 +346,7 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
                 DialogoFiltrosCumplimiento dialog = new DialogoFiltrosCumplimiento(new javax.swing.JFrame(), true);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
-                    public void windowClosing(java.awt.event.WindowEvent e) {
+                    public void windowClosed(java.awt.event.WindowEvent e) {
                         System.exit(0);
                     }
                 });

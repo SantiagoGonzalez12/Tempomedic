@@ -999,6 +999,10 @@ public class VentanaMedicamentos extends javax.swing.JFrame {
     private void btnGenerarInformeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarInformeActionPerformed
         DialogoFiltrosCumplimiento dialogo = new DialogoFiltrosCumplimiento(this, true);
         dialogo.setVisible(true);
+        if (dialogo.isAceptado()) {
+            // TODO (siguiente sprint): generar el informe con dialogo.getFechaInicio(), dialogo.getFechaFin()
+            // y dialogo.getMedicamentoSeleccionado()
+        }
     }//GEN-LAST:event_btnGenerarInformeActionPerformed
 
     /**
