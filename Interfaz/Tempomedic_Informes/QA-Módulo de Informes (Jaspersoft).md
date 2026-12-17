@@ -1,9 +1,9 @@
 ## Módulo de Informes (Jaspersoft)
 
 ### Informes implementados
-* **`informe_medicacion.jrxml`**: Listado de medicación activa filtrada por `ID_USUARIO` (UUID). Incluye soporte de accesibilidad tipográfica (`Normal`, `Grande` y `Muy grande`), ajuste automático de línea para nombres largos y aviso limpio cuando el usuario tiene 0 medicamentos registrados.
+* **`informe_medicacion.jrxml`**: Listado de medicación y aviso limpio cuando el usuario tiene 0 medicamentos registrados.
 * **`cumplimiento_tomas.jrxml`**: Informe de adherencia entre `FECHA_INICIO` y `FECHA_FIN` para un `ID_USUARIO`, con desglose de estados (`Tomada`, `Pospuesta`, `Omitida`, `Pendiente`), cálculo porcentual de cumplimiento y gráfico de barras sincronizado.
-* **`agenda_citas.jrxml`**: Listado cronológico de próximas citas médicas filtradas por rango temporal y `ID_USUARIO`, con recuento total, próximas citas y control de periodos sin citas.
+* **`agenda_citas.jrxml`**: Listado cronológico de próximas citas médicas filtradas por rango temporal, con recuento total, próximas citas y control de periodos sin citas.
 
 ### Evidencias de pruebas (QA)  
 
