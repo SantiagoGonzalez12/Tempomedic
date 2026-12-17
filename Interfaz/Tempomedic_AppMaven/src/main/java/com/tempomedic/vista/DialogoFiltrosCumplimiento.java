@@ -15,8 +15,14 @@ import javax.swing.JSpinner;
 import javax.swing.KeyStroke;
 
 /**
+ * Diálogo modal para elegir los filtros del informe de cumplimiento: rango de fechas (inicio y fin), medicamento concreto o todos, y la opción de
+ * incluir todo el histórico.
+ *
+ * El diálogo no genera el informe: solo recoge los filtros. Quien lo abre debe consultar {@link #isAceptado()} al cerrarse y leer después los valores
+ * con los getters.
  *
  * @author Santiago González
+ * @version 1.0
  */
 public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
     
