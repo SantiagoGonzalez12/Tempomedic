@@ -178,6 +178,7 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
+        pnlContenido = new javax.swing.JPanel();
         lblFechaInicio = new javax.swing.JLabel();
         spnFechaInicio = new javax.swing.JSpinner();
         lblFechaFin = new javax.swing.JLabel();
@@ -192,11 +193,17 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Filtros de cumplimiento");
+        setBackground(new java.awt.Color(186, 209, 217));
         setMinimumSize(new java.awt.Dimension(480, 300));
         setModal(true);
-        getContentPane().setLayout(new java.awt.GridBagLayout());
+
+        pnlContenido.setBackground(new java.awt.Color(186, 209, 217));
+        pnlContenido.setPreferredSize(new java.awt.Dimension(400, 306));
+        pnlContenido.setLayout(new java.awt.GridBagLayout());
 
         lblFechaInicio.setDisplayedMnemonic('I');
+        lblFechaInicio.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
+        lblFechaInicio.setForeground(new java.awt.Color(59, 106, 118));
         lblFechaInicio.setLabelFor(spnFechaInicio);
         lblFechaInicio.setText("Fecha inicio");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -204,8 +211,9 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
         gridBagConstraints.gridy = 0;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.insets = new java.awt.Insets(16, 16, 8, 8);
-        getContentPane().add(lblFechaInicio, gridBagConstraints);
+        pnlContenido.add(lblFechaInicio, gridBagConstraints);
 
+        spnFechaInicio.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         spnFechaInicio.setModel(new javax.swing.SpinnerDateModel());
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
@@ -215,9 +223,11 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(16, 0, 8, 16);
-        getContentPane().add(spnFechaInicio, gridBagConstraints);
+        pnlContenido.add(spnFechaInicio, gridBagConstraints);
 
         lblFechaFin.setDisplayedMnemonic('F');
+        lblFechaFin.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
+        lblFechaFin.setForeground(new java.awt.Color(59, 106, 118));
         lblFechaFin.setLabelFor(spnFechaFin);
         lblFechaFin.setText("Fecha fin");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -225,8 +235,9 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
         gridBagConstraints.gridy = 1;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.insets = new java.awt.Insets(0, 16, 8, 8);
-        getContentPane().add(lblFechaFin, gridBagConstraints);
+        pnlContenido.add(lblFechaFin, gridBagConstraints);
 
+        spnFechaFin.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         spnFechaFin.setModel(new javax.swing.SpinnerDateModel());
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
@@ -236,9 +247,11 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 8, 16);
-        getContentPane().add(spnFechaFin, gridBagConstraints);
+        pnlContenido.add(spnFechaFin, gridBagConstraints);
 
         lblMedicamento.setDisplayedMnemonic('M');
+        lblMedicamento.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
+        lblMedicamento.setForeground(new java.awt.Color(59, 106, 118));
         lblMedicamento.setLabelFor(cmbMedicamento);
         lblMedicamento.setText("Medicamento");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -246,8 +259,10 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
         gridBagConstraints.gridy = 2;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.insets = new java.awt.Insets(0, 16, 8, 8);
-        getContentPane().add(lblMedicamento, gridBagConstraints);
+        pnlContenido.add(lblMedicamento, gridBagConstraints);
 
+        cmbMedicamento.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        cmbMedicamento.setForeground(new java.awt.Color(59, 106, 118));
         cmbMedicamento.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todos los medicamentos" }));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
@@ -257,8 +272,10 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 8, 16);
-        getContentPane().add(cmbMedicamento, gridBagConstraints);
+        pnlContenido.add(cmbMedicamento, gridBagConstraints);
 
+        chkTodoHistorico.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        chkTodoHistorico.setForeground(new java.awt.Color(59, 106, 118));
         chkTodoHistorico.setMnemonic('T');
         chkTodoHistorico.setText("Todo el histórico");
         chkTodoHistorico.addActionListener(this::chkTodoHistoricoActionPerformed);
@@ -268,7 +285,7 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.insets = new java.awt.Insets(0, 16, 8, 16);
-        getContentPane().add(chkTodoHistorico, gridBagConstraints);
+        pnlContenido.add(chkTodoHistorico, gridBagConstraints);
 
         lblMensaje.setText(" ");
         lblMensaje.setMinimumSize(new java.awt.Dimension(10, 24));
@@ -279,16 +296,23 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.insets = new java.awt.Insets(0, 16, 8, 16);
-        getContentPane().add(lblMensaje, gridBagConstraints);
+        pnlContenido.add(lblMensaje, gridBagConstraints);
 
+        pnlBotones.setBackground(new java.awt.Color(186, 209, 217));
         pnlBotones.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 12, 0));
 
+        btnCancelar.setBackground(new java.awt.Color(59, 106, 118));
+        btnCancelar.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        btnCancelar.setForeground(new java.awt.Color(255, 255, 255));
         btnCancelar.setMnemonic('C');
         btnCancelar.setText("Cancelar");
         btnCancelar.setMargin(new java.awt.Insets(10, 20, 10, 20));
         btnCancelar.addActionListener(this::btnCancelarActionPerformed);
         pnlBotones.add(btnCancelar);
 
+        btnGenerarInforme.setBackground(new java.awt.Color(59, 106, 118));
+        btnGenerarInforme.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        btnGenerarInforme.setForeground(new java.awt.Color(255, 255, 255));
         btnGenerarInforme.setMnemonic('G');
         btnGenerarInforme.setText("Generar informe");
         btnGenerarInforme.setMargin(new java.awt.Insets(10, 20, 10, 20));
@@ -303,7 +327,9 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.PAGE_END;
         gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(8, 16, 16, 16);
-        getContentPane().add(pnlBotones, gridBagConstraints);
+        pnlContenido.add(pnlBotones, gridBagConstraints);
+
+        getContentPane().add(pnlContenido, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -371,6 +397,7 @@ public class DialogoFiltrosCumplimiento extends javax.swing.JDialog {
     private javax.swing.JLabel lblMedicamento;
     private javax.swing.JLabel lblMensaje;
     private javax.swing.JPanel pnlBotones;
+    private javax.swing.JPanel pnlContenido;
     private javax.swing.JSpinner spnFechaFin;
     private javax.swing.JSpinner spnFechaInicio;
     // End of variables declaration//GEN-END:variables
