@@ -185,6 +185,15 @@ Se analizaron aplicaciones similares (MedControl, Recordatorio de Medicamentos 2
 - **Plantilla Informe Citas**: https://github.com/SantiagoGonzalez12/Tempomedic/blob/feature/DII-HU4.1-informe-medicacion/Interfaz/Tempomedic_Informes/CapturasPruebas/Prueba_Informe_Citas_03.png  
 - **Plantilla Medicacion**: https://github.com/SantiagoGonzalez12/Tempomedic/blob/feature/DII-HU4.1-informe-medicacion/Interfaz/Tempomedic_Informes/CapturasPruebas/Prueba_Informe_Medicacion_04.png    
 
+### 5.9 Migración de ant a maven
+
+Se ha migrado y configurado la estructura de Tempomedic_AppMaven para garantizar que el proyecto compile y arranque correctamente en Windows, Linux y macOS sin configuración manual adicional:
+
+- **Estructura estándar Maven (src/main/java y src/main/resources):** Reubicación de activos gráficos (icons y logos) dentro de src/main/resources/com/tempomedic/ para su carga correcta en tiempo de ejecución desde el classpath.
+- **Repositorio local portable (repo/):** Empaquetado e integración de las librerías locales (LibComponentesTempomedic, TimingFramework y swing-time-picker) dentro de la carpeta repo/ en la raíz del proyecto, eliminando dependencias de rutas absolutas o <scope>system</scope>.
+- **Dependencias principales en pom.xml:** Configuradas las dependencias de mysql-connector-j y jasperreports, ajustando la versión de compilación a Java 21.
+- **Punto de entrada (com.tempomedic.Launcher):** Configurado como clase principal en exec-maven-plugin para lanzar la aplicación Swing (VentanaInicioSesion) evitando conflictos con el runtime de JavaFX.
+
 ## 6. Objetivos de la interfaz (UI/UX)
 
 - **Dashboard diario ("Hoy"):** tomas pendientes o completadas y próximas citas en una sola vista, con botones directos *Tomada*, *Posponer* y *Omitida*.
