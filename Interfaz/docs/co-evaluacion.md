@@ -27,4 +27,4 @@ Notas que creemos que nos merecemos según el trabajo ejercido en cada Sprint en
 | Alba Durán | - |
 | Jorge Espejo | - |
 | María Dolores Barba | 9 |
-| Santiago González | - |
+| Santiago González | 10 |
