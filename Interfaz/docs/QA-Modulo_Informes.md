@@ -1,0 +1,24 @@
+# Módulo de Informes (Jaspersoft)
+
+## Informes implementados
+
+* **`informe_medicacion.jrxml`**: Listado de medicación y aviso limpio cuando el usuario tiene 0 medicamentos registrados.
+* **`cumplimiento_tomas.jrxml`**: Informe de adherencia entre `FECHA_INICIO` y `FECHA_FIN` para un `ID_USUARIO`, con desglose de estados (`Tomada`, `Pospuesta`, `Omitida`, `Pendiente`), cálculo porcentual de cumplimiento y gráfico de barras sincronizado.
+* **`agenda_citas.jrxml`**: Listado cronológico de próximas citas médicas filtradas por rango temporal, con recuento total, próximas citas y control de periodos sin citas.
+
+## Evidencias de pruebas (QA)  
+
+### Informe de medicación (`informe_medicacion.jrxml`)
+
+![Prueba medicación 03](img/informes/Prueba_Informe_Medicacion_03.png)
+![Prueba medicación sin registros](img/informes/Prueba_Informe_Medicacion_04.png)
+
+### Informe de cumplimiento (`cumplimiento_tomas.jrxml`)
+
+![Prueba cumplimiento gráfica](img/informes/Prueba_Informe_Cumplimiento_Grafica.png)
+![Prueba cumplimiento sin tomas](img/informes/Prueba_Informe_Cumplimiento_03.png)
+
+### Agenda de citas (`agenda_citas.jrxml`)
+
+![Prueba citas 02](img/informes/Prueba_Informe_Citas_02.png)
+![Prueba citas 03](img/informes/Prueba_Informe_Citas_03.png)
