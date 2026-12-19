@@ -1108,10 +1108,39 @@ Si pulsas `Tomada` los botones desaparecen, en los otros casos no.
   * **Escenario 2 (Error / Borde):** Dado que el paciente tiene una toma programada, cuando no confirma la ingesta tras pasar el margen de tiempo establecido, entonces el sistema emite una alerta de dosis omitida, la marca en rojo en el registro diario y conserva el historial previo sin alteraciones.
 * **Requisitos vinculados:** RF-08, RNF-01, RNF-03, RN-06
 
-
 ### 4.6. Priorización de requisitos
 
+Se va a utilizar la matriz MOSCOW. Es una herramienta de priorización ampliamente utilizada en la gestión de proyectos y el desarrollo de productos. Su nombre proviene de las primeras letras de las categorías que la componen: Must Have (Obligatorio), Should Have (Debería tener), Could Have (Podría tener) y Won't Have (No tendrá). Cada una de estas categorías tiene un propósito específico en el proceso de toma de decisiones [43].
+
+| ID Requisito / HU | Prioridad MoSCoW | Valor de Negocio (1-5) | Esfuerzo / Complejidad (1-5) | Sprint Objetivo | Justificación |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| **RF-01** *(Acceso - Registro)* | **Must** | 5 | 2 | Sprint 5 | Requisito habilitador indispensable para crear cuentas únicas (RN-01) y aislar datos médicos por usuario. |
+| **RF-02 / HU-04** *(Acceso - Sesión)* | **Must** | 5 | 2 | Sprint 5 | Control de inicio y cierre de sesión seguro; necesario antes de habilitar cualquier funcionalidad privada. |
+| **RF-05 / HU-02** *(Medicación Core - Alta)* | **Must** | 5 | 3 | Sprint 5 | Núcleo funcional (MVP) de Tempomedic: registro de fármacos, dosis y generación automática de alertas periódicas (RN-03). |
+| **RF-08 / HU-05** *(Adherencia terapéutica)* | **Must** | 5 | 4 | Sprint 6 | Cierra el flujo principal de valor mediante confirmación de tomas y marcado automático como *"Omitida"* por SYS-01 (RN-06). |
+| **RF-06 / HU-03** *(Medicación Core - Baja)* | **Should** | 4 | 2 | Sprint 6 | Permite eliminar tratamientos finalizados y anular alertas pendientes (RN-04), aportando alto valor operativo tras tener el alta activa. |
+| **RF-03 / HU-01** *(Citas Médicas)* | **Should** | 4 | 3 | Sprint 6 | Complementa el seguimiento farmacológico con recordatorios de citas futuras (RN-02) reutilizando el motor de avisos. |
+| **RF-07 / HU-04** *(Perfil y Baja RGPD)* | **Should** | 4 | 2 | Sprint 6 | Obligatorio para cumplimiento normativo RGPD (borrado físico definitivo previa reautenticación, RN-05) antes del cierre del producto. |
+| **RF-04 / HU-01** *(Accesibilidad visual)* | **Could** | 3 | 2 | Sprint 7 | Mejora de accesibilidad (escalado dinámico de fuente) de gran utilidad para personas mayores, abordable tras estabilizar el MVP. |
+| **Integración receta electrónica / SMS externos** | **Won't** | 2 | 5 | Fuera de alcance (v2.0) | Descartado en este ciclo académico para evitar *scope creep* y asegurar la entrega estable antes de la Formación Dual (22/02/2027). |
+
 ### 4.7. Matriz de trazabilidad de requisitos
+
+| ID Req. | Tipo | ID HU / CU | Regla de Negocio | Componente / Módulo | Entidad BD / Endpoint | Caso de Prueba Previsto |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **RF-01** | Funcional | — *(Habilitador de acceso)* | RN-01 | AuthModule | `usuarios` / `POST /api/v1/auth/register` | CP-01 (Registro válido con correo único y rechazo por duplicado) |
+| **RF-02** | Funcional | HU-01, HU-04 | — | AuthModule | `usuarios`, `sesiones` / `POST /api/v1/auth/login`, `POST /api/v1/auth/logout` | CP-02 (Inicio de sesión válido y revocación efectiva al cerrar sesión) |
+| **RF-03** | Funcional | HU-01 | RN-02 | AppointmentsModule | `citas` / `POST /api/v1/citas` | CP-03 (Alta de cita futura con notificación y bloqueo de fecha pasada/vacía) |
+| **RF-04** | Funcional | HU-01 | — | AccessibilityUI | Preferencias de usuario / `PATCH /api/v1/usuarios/preferencias` | CP-04 (Escalado dinámico de fuente sin solapamientos ni cortes) |
+| **RF-05** | Funcional | HU-02 | RN-03 | MedicationModule | `medicamentos`, `alertas` / `POST /api/v1/medicamentos` | CP-05 (Registro de fármaco con alertas periódicas y bloqueo si intervalo ≤ 0) |
+| **RF-06** | Funcional | HU-03 | RN-04 | MedicationModule | `medicamentos`, `alertas` / `DELETE /api/v1/medicamentos/{id}` | CP-06 (Baja confirmada con cancelación de alertas y conservación si se cancela) |
+| **RF-07** | Funcional | HU-04 | RN-05 | ProfileModule | `usuarios` / `DELETE /api/v1/usuarios/me` | CP-07 (Reautenticación con contraseña, borrado físico en cascada y redirección) |
+| **RF-08** | Funcional | HU-05 | RN-06 | AdherenceModule / Scheduler (`SYS-01`) | `tomas` / `PATCH /api/v1/tomas/{id}/confirmar` | CP-08 (Confirmación "Tomado" con marca de tiempo y marcado automático "Omitida") |
+| **RNF-01** | No Funcional | HU-02, HU-03, HU-05 | — | API Backend / Scheduler | Endpoints críticos (`/api/v1/...`) | CP-REND-01 (Tiempo de respuesta ≤ 300 ms en percentil 95) |
+| **RNF-02** | No Funcional | HU-04 | — | Security Middleware | `usuarios.password_hash` / HTTPS TLS 1.2+ | CP-SEG-01 (Verificación de hash bcrypt/Argon2 y cifrado en tránsito) |
+| **RNF-03** | No Funcional | HU-01, HU-05 | — | Frontend UI | Interfaz global responsive | CP-ACC-01 (Auditoría WCAG 2.1 AA y Lighthouse ≥ 90) |
+| **RNF-04** | No Funcional | HU-01, HU-02 | — | Frontend UI | Vistas web principales | CP-COMP-01 (Matriz cross-browser: Chrome, Firefox, Edge y Safari) |
+| **RNF-05** | No Funcional | Todas | — | Repositorio Git / CI | `SantiagoGonzalez12/Tempomedic` | CP-MANT-01 (100 % de cambios vía Pull Request aprobada y linters) |
 
 ## 5. DISEÑO DE LA SOLUCIÓN
 
@@ -1247,3 +1276,5 @@ Si pulsas `Tomada` los botones desaparecen, en los otros casos no.
 [41] "¿Cuánto cuesta la ayuda a domicilio en Sevilla en 2026?". Salutte. Consultado: el 4 de noviembre de 2026. [En línea]. Disponible en: <https://salutteayudadomicilio.com/cuanto-cuesta-la-ayuda-a-domicilio-en-sevilla-en-2026/>
 
 [42] "Lo que Cuesta Enfermarse". meskeia. Consultado: el 4 de noviembre de 2026. [En línea]. Disponible en: <https://meskeia.com/visualizador-coste-sanidad/>
+
+[43] "Método MOSCOW". THIGA media. Consultado: el 18 de diciembre de 2026. [En línea]. Disponible en: <https://www.media.thiga.co/es/glosario/matriz-moscow-descarga> 
