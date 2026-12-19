@@ -40,7 +40,20 @@ Al gestionar datos de salud en *Tempomedic*, la funcionalidad debe cumplir con l
 * \[ \] Introducir una contraseña incorrecta y verificar que aparece el mensaje de error y los datos siguen intactos.  
 * \[ \] Pulsar Cancelar en el diálogo de confirmación y comprobar que la sesión y la cuenta no se alteran
 
-### **6\. Enlaces normativas y artículos** 
+### **6\.  Documentación del proceso de eliminación de cuenta
+1. **Inicio desde el perfil:** El usuario, con sesión iniciada, entra en la configuración de su perfil y pulsa el botón **«Eliminar cuenta»**.
+2. **Confirmación y reautenticación:** Se muestra un diálogo de advertencia indicando que el borrado es irreversible, junto con un campo para introducir la **contraseña actual** y los botones *Cancelar* y *Confirmar*.
+   * Si pulsa **Cancelar**, se cierra y la cuenta sigue intacta.
+3. **Validación de la contraseña:** El sistema comprueba que la contraseña no esté vacía y que coincida con la guardada en la base de datos.
+   * Si es **incorrecta**, se muestra un mensaje de error de autenticación y se mantiene la cuenta y sus datos sin cambios.
+4. **Borrado físico en base de datos:** Si es **correcta**, se ejecuta el `DELETE` del usuario para eliminar definitivamente tanto su cuenta como todos sus datos médicos.
+5. **Cierre de sesión y redirección:** Tras confirmar el borrado, se limpia la sesión del usuario, se cierra la ventana actual y se redirige a la pantalla de inicio de sesión.
+
+### 6.1 Diagrama de flujo
+
+![Diagrama de flujo de eliminación de cuenta](img/flujoEliminacionCuenta.png)
+
+### **7\. Enlaces normativas y artículos** 
 
 \[1\] GDPR-Text, «Artículo 9 RGPD – Tratamiento de categorías especiales de datos personales». \[En línea\]. Disponible en: https\://gdpr-text.com/es/read/article-9/. \[Accedido: 19-dic-2026\].
 
