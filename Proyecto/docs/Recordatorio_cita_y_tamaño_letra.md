@@ -2,7 +2,7 @@
 
 El flujo cubre los dos escenarios de la historia de usuario (HU-01): el camino feliz (fecha futura válida) y el error/borde (fecha pasada o campo vacío).
 
-(imagen diagrama de flujo)
+![Diagrama de flujo](img/LogicaFormulario.png)
 
 ## 1.1 Explicación detallada de la lógica
 
