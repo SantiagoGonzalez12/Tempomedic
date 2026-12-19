@@ -1029,13 +1029,51 @@ Si pulsas `Tomada` los botones desaparecen, en los otros casos no.
 
 ### 4.1. Identificación de usuarios y perfiles
 
+| ID Perfil | Nombre del Perfil / Actor | Tipo | Descripción y Objetivos Principales | Nivel de Privilegios / Alcance |
+| :--- | :--- | :--- | :--- | :--- |
+| USR-01 | Usuario sin cuenta | Humano | No hay contenido público: solo puede registrarse o iniciar sesión. | Solo lectura en recursos públicos. |
+| USR-02 | Usuario registrado | Humano | Opera sobre las funcionalidades principales de negocio, gestiona su perfil y consulta su historial. | Lectura y escritura limitada a sus propios recursos. |
+| SYS-01 | Planificador de avisos | Sistema | Es quien dispara notificaciones y alarmas y marca las tomas como omitidas, que es lo que usa RF-08. | Acceso restringido a endpoints autenticados por clave/token. |
+| USR-03 | Administrador del sistema | Humano | Gestiona el mantenimiento operativo de la plataforma, el catálogo maestro de centros médicos y la supervisión del servicio. | Acceso autenticado a configuración y catálogos maestros; sin acceso a datos médicos privados de los usuarios (RGPD). |
+
 ### 4.2. Requisitos funcionales
+
+| ID | Módulo / Área | Descripción del Requisito Funcional | Perfil(es) | Criterio de Verificación |
+| :--- | :--- | :--- | :--- | :--- |
+| RF-01 | Acceso | El sistema permitirá el registro de nuevos usuarios mediante correo electrónico único y contraseña robusta. | USR-01 | Inserción efectiva en tabla usuarios con contraseña cifrada (bcrypt/Argon2id) y respuesta HTTP 201 Created (o HTTP 409 si el correo ya existe). |
+| RF-02 | Acceso | El sistema permitirá iniciar y cerrar sesión validando credenciales y manteniendo el estado de forma segura. | USR-01, USR-02, USR-03 | Emisión de sesión/token válido con respuesta HTTP 200 OK tras credenciales correctas (HTTP 401 si fallan) y revocación efectiva en servidor/BD al cerrar sesión (HTTP 200/204). |
+| RF-03 | Citas Médicas | El sistema permitirá programar recordatorios de citas médicas con fecha, hora y notificación asociada. | USR-02, SYS-01 | Registro persistido en tabla citas_medicas con respuesta HTTP 201 Created y disparo automático de notificación en la fecha/hora configuradas. |
+| RF-04 | Accesibilidad | El sistema permitirá modificar dinámicamente el tamaño de fuente global de la interfaz de usuario. | USR-02 | Persistencia de la preferencia de escala en perfil/almacenamiento con respuesta HTTP 200 OK (o estado local) y reescalado efectivo de todos los textos sin solapamientos ni pérdida de legibilidad. |
+| RF-05 | Medicación (Core) | El sistema permitirá registrar tratamientos farmacológicos indicando nombre, dosis e intervalo horario recurrente. | USR-02 | Persistencia en tabla medicamentos y generación automática de las tomas programadas en tomas_programadas con respuesta HTTP 201 Created. |
+| RF-06 | Medicación (Core) | El sistema permitirá eliminar medicamentos activos previa confirmación del usuario, cancelando sus alertas futuras. | USR-02 | Eliminación o baja del registro activo en medicamentos y cancelación de sus tomas pendientes en BD con respuesta HTTP 200 OK / 204 No Content, sin emisión de alertas posteriores. |
+| RF-07 | Perfil y Cuenta | El sistema permitirá al usuario eliminar definitivamente su cuenta y datos médicos previa verificación de su contraseña actual. | USR-02 | Borrado físico en cascada de registros personales y médicos en BD (usuarios, medicamentos, citas_medicas, tomas_programadas), revocación de sesión y respuesta HTTP 200 OK / 204 No Content con redirección al inicio. |
+| RF-08 | Adherencia | El sistema permitirá confirmar la toma de cada dosis programada y marcará automáticamente como
 
 ### 4.3. Requisitos no funcionales
 
+| ID | Categoría | Descripción del Requisito No Funcional | Métrica / Umbral Objetivo | Método de Comprobación |
+| :--- | :--- | :--- | :--- | :--- |
+| RNF-01 | Rendimiento | Tiempo de respuesta de los endpoints críticos de la API bajo carga normal. | 300ms (percentil 95). | Pruebas con Postman / k6 / DevTools… |
+| RNF-02 | Seguridad | Todas las comunicaciones entre cliente y servidor viajarán cifradas y las contraseñas nunca se almacenarán en texto plano. | HTTPS/TLS 1.2+ obligatorio; hash bcrypt o Argon2… | Auditoría de cabeceras y revisión de BD. |
+| RNF-03 | Usabilidad y Accesibilidad | La interfaz será responsive y cumplirá las pautas de accesibilidad web (en coherencia con el módulo 0615). | Conformidad WCAG 2.1 nivel AA; Lighthouse 90. | Auditoría WAVE / Chrome Lighthouse. |
+| RNF-04 | Compatibilidad | Funcionamiento consistente en las últimas versiones estables de los navegadores principales. | Chrome, Firefox, Edge y Safari (móvil/escritorio). | Matriz de pruebas cross-browser. |
+| RNF-05 | Mantenibilidad | Código modular, documentado y sujeto a control de versiones con revisión por pares. | 100 % de cambios vía Pull Request aprobado. | Historial de GitHub y linters. |
+
 ### 4.4. Reglas de negocio
 
+| ID | Regla de Negocio | Descripción | RF Asociado |
+| :--- | :--- | :--- | :--- |
+| RN-01 | Unicidad de cuenta | No pueden existir dos cuentas activas con la misma dirección de correo electrónico. | RF-01 |
+| RN-02 | Validación temporal de citas | No se permitirá guardar recordatorios de citas con fechas pasadas ni con el campo de fecha vacío. | RF-03 |
+| RN-03 | Integridad de pauta horaria | Todo medicamento registrado debe tener un nombre no vacío y un intervalo horario estrictamente mayor que cero (> 0). | RF-05 |
+| RN-04 | Cancelación de alarmas al eliminar | La eliminación confirmada de un medicamento anulará de forma inmediata todas sus notificaciones pendientes; si se cancela la acción, se mantendrán intactas. | RF-06 |
+| RN-05 | Re Autenticación y borrado físico | La baja de cuenta exigirá validar la contraseña actual del usuario e implicará el borrado físico definitivo de todos sus datos personales y médicos. | RF-07 |
+| RN-06 | Umbral de dosis omitida | Toda toma programada que no sea confirmada dentro del margen de tiempo establecido pasará automáticamente a estado "Omitida" sin alterar el historial previo. | RF-08 |
+
 ### 4.5. Casos de uso o historias de usuario
+
+
+
 
 ### 4.6. Priorización de requisitos
 
