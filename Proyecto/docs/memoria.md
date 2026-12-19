@@ -1072,7 +1072,41 @@ Si pulsas `Tomada` los botones desaparecen, en los otros casos no.
 
 ### 4.5. Casos de uso o historias de usuario
 
+#### HU-01 — Recordatorio de cita y ajuste de tamaño de letra
+* **Descripción:** Como persona mayor con problemas de vista, quiero recordar una cita y cambiar el tamaño de letra para no forzar la visión.
+* **Criterios de Aceptación:**
+  * **Escenario 1 (Camino feliz):** Dado que el usuario ha iniciado sesión en la aplicación, cuando accede a los ajustes de visualización y selecciona un tamaño de fuente mayor o configura un recordatorio para su cita médica, entonces la interfaz aumenta el tamaño de todos los textos y programa una notificación de aviso para la fecha y hora indicadas.
+  * **Escenario 2 (Error / Borde):** Dado que el usuario está configurando un recordatorio de cita, cuando intenta guardar la cita introduciendo una fecha pasada o dejando el campo de fecha vacío, entonces el sistema muestra un mensaje de error controlado ("Por favor, introduce una fecha válida y futura") y mantiene los datos previos sin guardar el registro incorrecto.
+* **Requisitos vinculados:** RF-02, RF-03, RF-04, RNF-03, RNF-04, RN-02
 
+#### HU-02 — Añadir medicamento con frecuencia horaria
+* **Descripción:** Como persona con enfermedad puntual, quiero añadir un medicamento para tomarme cada x horas.
+* **Criterios de Aceptación:**
+  * **Escenario 1 (Camino feliz):** Dado que el usuario se encuentra en la sección de "Mis medicamentos", cuando pulsa en añadir nuevo tratamiento e introduce el nombre del fármaco, la dosis y el intervalo de horas (por ejemplo, cada 8 horas), entonces el sistema guarda el medicamento y programa las alarmas periódicas correspondientes.
+  * **Escenario 2 (Error / Borde):** Dado que el usuario está registrando un nuevo medicamento, cuando introduce un intervalo de horas inválido (como 0 o un número negativo) o deja el nombre en blanco, entonces el sistema bloquea el guardado, muestra un mensaje de error claro y conserva los campos ya rellenados para su corrección.
+* **Requisitos vinculados:** RF-05, RNF-01, RNF-04, RN-03
+
+#### HU-03 — Eliminar medicamento finalizado
+* **Descripción:** Como persona ya curada, quiero borrar un medicamento para dejar limpio el espacio.
+* **Criterios de Aceptación:**
+  * **Escenario 1 (Camino feliz):** Dado que el usuario tiene un medicamento activo en su listado, cuando selecciona la opción de eliminar sobre dicho fármaco y confirma la acción en el cuadro de diálogo, entonces el medicamento desaparece de su lista activa y se cancelan sus futuros recordatorios.
+  * **Escenario 2 (Error / Borde):** Dado que el usuario pulsa por error el botón de eliminar un medicamento, cuando aparece la ventana de confirmación y pulsa "Cancelar" (o se pierde la conexión durante el borrado), entonces el sistema aborta la operación, mantiene el medicamento intacto en el listado y preserva sus alarmas configuradas.
+* **Requisitos vinculados:** RF-06, RNF-01, RN-04
+
+#### HU-04 — Eliminación de cuenta y datos personales
+* **Descripción:** Como persona que ya no usa la aplicación, quiero borrar mi cuenta para eliminar mis datos.
+* **Criterios de Aceptación:**
+  * **Escenario 1 (Camino feliz):** Dado que el usuario ha iniciado sesión y accede a la configuración de su perfil, cuando seleccione "Eliminar cuenta", introduce su contraseña actual para verificar su identidad y confirma el borrado definitivo, entonces el sistema elimina todos sus datos personales y médicos de la base de datos y cierra su sesión redirigiendo a la pantalla de inicio.
+  * **Escenario 2 (Error / Borde):** Dado que el usuario intenta eliminar su cuenta desde los ajustes de perfil, cuando introduce una contraseña incorrecta para confirmar la acción, entonces el sistema deniega el borrado, muestra un mensaje de error de autenticación y mantiene la cuenta y todos sus datos intactos.
+* **Requisitos vinculados:** RF-02, RF-07, RNF-02, RN-05
+* **Notas:** Ver regla general de protección de datos. Legalidad de la aplicación para borrar los datos.
+
+#### HU-05 — Control estricto de medicación crónica
+* **Descripción:** Como paciente con enfermedad crónica, quiero llevar un control estricto de mi medicación para evitar complicaciones a largo plazo u olvidos.
+* **Criterios de Aceptación:**
+  * **Escenario 1 (Camino feliz):** Dado que el paciente tiene un tratamiento crónico configurado en la aplicación, cuando llega la hora de una toma y marca el medicamento como "Tomado" en la notificación o en su panel diario, entonces el sistema registra la adherencia con fecha y hora exactas y actualiza su historial de cumplimiento.
+  * **Escenario 2 (Error / Borde):** Dado que el paciente tiene una toma programada, cuando no confirma la ingesta tras pasar el margen de tiempo establecido, entonces el sistema emite una alerta de dosis omitida, la marca en rojo en el registro diario y conserva el historial previo sin alteraciones.
+* **Requisitos vinculados:** RF-08, RNF-01, RNF-03, RN-06
 
 
 ### 4.6. Priorización de requisitos
