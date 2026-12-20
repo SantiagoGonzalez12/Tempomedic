@@ -16,11 +16,11 @@ Puntos clave:
 
 ![Diagrama de flujo del job SYS-01](img/Proceso_omitidas.png)
 
-*Figura 1. Flujo principal del job SYS-01: búsqueda de candidatas, actualización condicional a `omitida` y emisión de alerta.*
+*Flujo principal del job SYS-01: búsqueda de candidatas, actualización condicional a `omitida` y emisión de alerta.*
 
 ![Diagrama de estados de registro_toma](img/Estados_toma.png)
 
-*Figura 2. Transiciones de estado de una toma. SYS-01 solo actúa sobre `pendiente` y `pospuesta`; las tomas `tomada` y `omitida` no se modifican (historial intacto, RN-06).*
+*Transiciones de estado de una toma. SYS-01 solo actúa sobre `pendiente` y `pospuesta`; las tomas `tomada` y `omitida` no se modifican (historial intacto, RN-06).*
 
 # 3. Decisiones técnicas
 
