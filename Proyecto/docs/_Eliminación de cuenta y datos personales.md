@@ -51,7 +51,7 @@ Al gestionar datos de salud en *Tempomedic*, la funcionalidad debe cumplir con l
 
 ### 6.1 Diagrama de flujo
 
-![Diagrama de flujo de eliminación de cuenta](img/flujoEliminacionCuenta.png)
+![Diagrama de flujo de eliminación de cuenta](img/flujoEliminacionCuenta.jpeg)
 
 ### **7\. Enlaces normativas y artículos** 
 
